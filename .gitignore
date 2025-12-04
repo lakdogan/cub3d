@@ -1,0 +1,26 @@
+# Build artifacts
+*.o
+*.a
+obj/
+
+# Binaries
+cub3d
+
+# MLX internals
+mlx/obj/
+mlx/*.o
+
+# Libft build artifacts
+libft_old/ofiles/
+libft_old/*.a
+libft_old/.built
+libft_old/gc_basic_test
+libft_old/gc_test
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# macOS
+.DS_Store
