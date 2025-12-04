@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 16:56:31 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/04 18:44:50 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,26 @@ typedef struct s_data
 {
 	void	*mlx;
 	void	*window;
+	t_textures textures;
+	t_map map;
 }	t_data;
+
+typedef struct s_textures
+{
+	void *north;
+	void *south;
+	void *east;
+	void *west;
+	void *floor;
+	void *ceiling;
+} t_textures;
+
+typedef struct s_map
+{
+	char **grid; //temp
+	int width;
+	int height;
+} t_map;
 
 /**
  * main.c

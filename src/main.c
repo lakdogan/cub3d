@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:04 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 18:19:07 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/04 18:50:46 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,11 @@ void parse_input(char *input)
 	close(fd);
 }
 
+void validate_map(char * input, t_data *data)
+{
+	
+}
+
 /**
  * @note Main should be brief, handles parsing for map args
  * then we need to make sure we get proper errors printed.
@@ -78,6 +83,7 @@ void parse_input(char *input)
 int	main(int argc, char *argv[])
 {
 	char *input = NULL;
+	t_data	data;
 
 	if (argc != 2)
 	{
@@ -87,13 +93,14 @@ int	main(int argc, char *argv[])
 	else
 		input = argv[1];
 	parse_input(input);
+	validate_map(input, &data);
+	//validate the map. if the map is broken then we exit here.
+	//if validate map is good, we load the textures, map and player start.
 
-	// call the parsing function here
-
+	printf("North: %s\n", data.textures.north);
 
 
 	
-	// t_data	data;
 
 	
 	
