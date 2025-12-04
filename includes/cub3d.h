@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/03 16:18:51 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/04 16:56:31 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include <mlx.h>
+# include <fcntl.h>
 
 # define WIN_WIDTH 1600
 # define WIN_HEIGHT 900
