@@ -6,15 +6,14 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:06:43 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/03 16:13:34 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/04 19:39:53 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 /**
- * Handles key press events.
- * Closes window when ESC is pressed.
+ * Closes window when ESC is pressed
  */
 int	handle_keypress(int keycode, t_data *data)
 {

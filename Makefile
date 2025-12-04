@@ -18,7 +18,10 @@ LIBFT_FLAGS = -L$(LIBFT_DIR) -lft_ftpf_gnl
 
 all: mlx_build libft_build $(NAME)
 	@echo "Build Complete"
-	@echo "start with ./cub3d"
+	@echo "run with ./cub3d <map filepath>"
+
+# 	Fire Font-s is nice for printing i guess.
+
 
 mlx_build:
 	@$(MAKE) --no-print-directory -C $(MLX_DIR) > /dev/null 2>&1
