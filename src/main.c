@@ -3,14 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:04 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 19:39:25 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/04 23:15:18 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+// ---- TODO: DELETE LIBFT_OLD AND REPLACE WITH LIBFT IN THE END OF THE PROJECT
+
+
 
 /**
  * Need to load textures for mlx later
@@ -31,22 +35,18 @@
  */
 int	main(int argc, char *argv[])
 {
-	char *input = NULL;
 	t_data	data;
-
-	if (argc != 2)
-	{
-		printf("%s", "ERROR: try ./cub3d maps/test.cub\n");
-		return (0); //need cleaner exit instead of this.
-	}
 	
-	input = argv[1];
-
-	if (!parse_input(input))
-		return (0); // i should do this more cleanly by handling exit inside the function.
+	// short-circuit evaluation the functions execute from left to right but in this case from top to bottom
+	if (init_data(&data, argc, argv) == ERROR 
+	|| validation(&data) == ERROR 
+	|| !parse_map_path_string(&data)
+	|| 	validate_map(&data) //gotta finish this, but we check that map is not broken.
+	) // validation of argc, when error case then it will send an error msg depending on the validation error type, also it will increment the validation case by one and return so we can call the validation for map and it will pass the first if & else if cases
+		return (EXIT_FAILURE);
+ // i should do this more cleanly by handling exit inside the function.
 	
-	validate_map(input, &data); //gotta finish this, but we check that map is not broken.
-
+	
 	//FUNCTION: initialize the game if validate map worked
 	//FUNCTION: load textures
 	//mlx_loop_hook forthe game loop and the data we loaded
@@ -58,5 +58,5 @@ int	main(int argc, char *argv[])
 	// mlx_hook(data.window, 17, 0, handle_close, &data);
 	// printf("//DEBUG: Window opened, press ESC or click X to close.\n");
 	// mlx_loop(data.mlx);
-	return (0);
+	return (EXIT_SUCCESS);
 }

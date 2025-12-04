@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 19:27:40 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 19:45:55 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/04 22:50:10 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,14 @@
  * for checking that the argument is actually .cub 
  * (Just in case user actually tries this)
  */
-static int check_cub_extension(char *input)
+static int check_cub_extension(t_data *data)
 {
     int length;
 
-    length = ft_strlen(input);
+    length = ft_strlen(data->map_path_string);
     if (length < 4)
         return (0);
-    if (ft_strncmp(input + length - 4, ".cub", 4) == 0)
+    if (ft_strncmp(data->map_path_string + length - 4, ".cub", 4) == 0)
         return (1);
     return(0);
 }
@@ -43,49 +43,29 @@ static int check_cub_extension(char *input)
  * moved that logic to validate the map. so if map is found, we then go and check if 
  * the map is properly written and later add checks to make sure there are walls on all sides.
  */
-int parse_input(char *input)
+int parse_map_path_string(t_data *data)
 {
 	int fd;
 
-	if (input == NULL)
+	if (data->map_path_string == NULL)
 	{
 		printf("%s", "No map was selected\n");
 		return (0);
 	}
-    if (!check_cub_extension(input))
+    if (!check_cub_extension(data))
     {
         printf("Stop doing that...\n");
         return (0);
     }
-	fd = open(input, O_RDONLY);
+	fd = open(data->map_path_string, O_RDONLY);
 	if (fd < 0)
 	{
-		printf("File not found: %s\n", input);
+		printf("File not found: %s\n", data->map_path_string);
 		return (0);
 	}
-	printf("File found: %s\n", input);
+	printf("File found: %s\n", data->map_path_string);
 	close(fd);
 	return (1);
 }
 
-void validate_map(char *input, t_data *data)
-{
-	int fd;
-	char *line;
 
-	fd = open(input, O_RDONLY);
-	if (fd < 0)
-		return ;
-	line = get_next_line(fd);
-	while (line)
-	{
-		if (ft_strncmp(line, "NO ", 3) == 0)
-			data->textures.north = ft_strtrim(line + 3, " \n");
-        //else the other textures basically. 
-		free(line);
-		line = get_next_line(fd);
-        //maybe i need to include a helper function here or separate call
-        //in main to validate the map is correctly made with all walls.
-    }
-	close(fd);
-}
