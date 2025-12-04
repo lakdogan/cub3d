@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 23:13:55 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/04 23:36:32 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@
 # define INVALID_MAP 3
 # define USAGE "ERROR: try ./cub3d maps/test.cub\n"
 
-// constants for the validation which the static int will use, so we can recall the function and continue processing
+// constants for the validation which the integer data.validation_case will use, so we can recall the main validation function and continue processing
 # define VALIDATE_ARGC 0
 # define NEXT 1
 # define CASE_VALIDATION_PASSED 0
