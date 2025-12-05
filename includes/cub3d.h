@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 23:36:32 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/05 21:46:16 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <mlx.h>
 # include <fcntl.h>
 # include <libft.h>
+# include <garbage_collector.h>
 
 # define WIN_WIDTH 1600
 # define WIN_HEIGHT 900
@@ -38,6 +39,8 @@
 # define NEXT 1
 # define CASE_VALIDATION_PASSED 0
 # define VALID 2
+
+
 
 /**
  * @note This version of @param s_textures is void because mlx needs to render as a void *
@@ -71,6 +74,7 @@ typedef struct s_data
 	int		validation_case;
 	int		argc;
 	char	*map_path_string;
+	t_gc	*gc;
 	t_textures textures;
 	t_map map;
 }	t_data;
