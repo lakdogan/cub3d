@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/05 21:46:16 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/07 10:52:08 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 
 # include <stdlib.h>
 # include <stdio.h>
-# include <mlx.h>
+# include "MLX42/MLX42.h"
 # include <fcntl.h>
 # include <libft.h>
-# include <garbage_collector.h>
+# include "garbage_collector.h"
 
 # define WIN_WIDTH 1600
 # define WIN_HEIGHT 900

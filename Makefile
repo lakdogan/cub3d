@@ -2,51 +2,74 @@ NAME        = cub3d
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
 
+# Project directories
 SRC_DIR     = src
 OBJ_DIR     = obj
 INC_DIR     = includes
-MLX_DIR     = mlx
-LIBFT_DIR   = libft_old
 
-SRCS        = $(wildcard $(SRC_DIR)/*.c)
+# MLX42 directories
+MLX_DIR         = MLX42
+MLX_BUILD_DIR   = $(MLX_DIR)/build
+MLX_INC         = $(MLX_DIR)/include
+MLX_LIB         = $(MLX_BUILD_DIR)/libmlx42.a
+
+# Libft directories
+LIBFT_DIR       = libft_old
+LIBFT_LIB       = $(LIBFT_DIR)/libft_ftpf_gnl.a
+
+# Garbage collector include directory
+GARBAGE_INC_DIR = $(LIBFT_DIR)/garbage_collector/inc
+
+# Collect all .c files recursively
+SRCS        = $(shell find $(SRC_DIR) -name '*.c')
 OBJS        = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
-MLX         = $(MLX_DIR)/libmlx.a
-LIBFT       = $(LIBFT_DIR)/libft_ftpf_gnl.a
-MLX_FLAGS   = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+# Linker flags
+MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
 LIBFT_FLAGS = -L$(LIBFT_DIR) -lft_ftpf_gnl
 
 all: mlx_build libft_build $(NAME)
-	@echo "Build Complete"
-	@echo "run with ./cub3d <map filepath>"
+	@echo "Build complete."
+	@echo "Run with: ./cub3d <map file>"
 
-# 	Fire Font-s is nice for printing i guess.
-
-
+# Build MLX42 using CMake
 mlx_build:
-	@$(MAKE) --no-print-directory -C $(MLX_DIR) > /dev/null 2>&1
+	@if [ ! -f "$(MLX_LIB)" ]; then \
+		cmake -S $(MLX_DIR) -B $(MLX_BUILD_DIR); \
+	fi
+	@cmake --build $(MLX_BUILD_DIR) -j4
 
+# Build libft
 libft_build:
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) > /dev/null 2>&1
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)
 
+# Link the final executable
 $(NAME): $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	@$(CC) $(CFLAGS) -I$(INC_DIR) -I$(MLX_DIR) -I$(LIBFT_DIR)/inc -c $< -o $@
+# Compile .c -> .o
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) \
+		-I$(INC_DIR) \
+		-I$(MLX_INC) \
+		-I$(LIBFT_DIR)/inc \
+		-I$(GARBAGE_INC_DIR) \
+		-c $< -o $@
 
-$(OBJ_DIR):
-	@mkdir -p $(OBJ_DIR)
-
+# Remove object files
 clean:
-	@$(MAKE) --no-print-directory -C $(MLX_DIR) clean > /dev/null 2>&1
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) clean > /dev/null 2>&1
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) clean
 	@rm -rf $(OBJ_DIR)
 
+# Remove objects and binary
 fclean: clean
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean > /dev/null 2>&1
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean
 	@rm -f $(NAME)
+	# Uncomment if you want to remove MLX build as well:
+	# @rm -rf $(MLX_BUILD_DIR)
 
+# Full rebuild
 re: fclean all
 
 .PHONY: all clean fclean re mlx_build libft_build
