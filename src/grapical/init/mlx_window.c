@@ -1,90 +1,40 @@
-#include <cub3d.h>
+#include "cub3d.h"
+#include "graphical.h"
 
-// -----------------------------------------------------------------------------
-// Codam Coding College, Amsterdam @ 2022-2023 by W2Wizard.
-// See README in the root project for more information.
-// -----------------------------------------------------------------------------
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
-
-
-#define WIDTH 512
-#define HEIGHT 512
-
-static mlx_image_t* image;
-
-// -----------------------------------------------------------------------------
-
-int32_t ft_pixel(int32_t r, int32_t g, int32_t b, int32_t a)
+int32_t	mlx_start(t_data *data)
 {
-    return (r << 24 | g << 16 | b << 8 | a);
-}
+	int	posX;
+	int	posY;
 
-void ft_randomize(void* param)
-{
-	(void)param;
-	for (uint32_t i = 0; i < image->width; ++i)
-	{
-		for (uint32_t y = 0; y < image->height; ++y)
-		{
-			uint32_t color = ft_pixel(
-				rand() % 0xFF, // R
-				rand() % 0xFF, // G
-				rand() % 0xFF, // B
-				rand() % 0xFF  // A
-			);
-			mlx_put_pixel(image, i, y, color);
-		}
-	}
-}
-
-void ft_hook(void* param)
-{
-	mlx_t* mlx = param;
-
-	if (mlx_is_key_down(mlx, MLX_KEY_ESCAPE))
-		mlx_close_window(mlx);
-	if (mlx_is_key_down(mlx, MLX_KEY_UP))
-		image->instances[0].y -= 5;
-	if (mlx_is_key_down(mlx, MLX_KEY_DOWN))
-		image->instances[0].y += 5;
-	if (mlx_is_key_down(mlx, MLX_KEY_LEFT))
-		image->instances[0].x -= 5;
-	if (mlx_is_key_down(mlx, MLX_KEY_RIGHT))
-		image->instances[0].x += 5;
-}
-
-// -----------------------------------------------------------------------------
-
-int32_t mlx_start(void)
-{
-	mlx_t* mlx;
-
-	// Gotta error check this stuff
-	if (!(mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true)))
+	// init mlx window
+	if (!(data->mlx.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true)))
 	{
 		puts(mlx_strerror(mlx_errno));
-		return(EXIT_FAILURE);
+		return (EXIT_FAILURE);
 	}
-	if (!(image = mlx_new_image(mlx, 128, 128)))
+	// init mlx img
+	if (!(data->mlx.frame.img = mlx_new_image(data->mlx.mlx, WIDTH, HEIGHT)))
 	{
-		mlx_close_window(mlx);
+		mlx_close_window(data->mlx.mlx);
 		puts(mlx_strerror(mlx_errno));
-		return(EXIT_FAILURE);
+		return (EXIT_FAILURE);
 	}
-	if (mlx_image_to_window(mlx, image, 0, 0) == -1)
+	// center image on the window
+	posX = (WIDTH - data->mlx.frame.img->width) / 2;
+	posY = (HEIGHT - data->mlx.frame.img->height) / 2;
+	if (mlx_image_to_window(data->mlx.mlx, data->mlx.frame.img, posX, posY) ==
+		-1)
 	{
-		mlx_close_window(mlx);
+		mlx_close_window(data->mlx.mlx);
 		puts(mlx_strerror(mlx_errno));
-		return(EXIT_FAILURE);
+		return (EXIT_FAILURE);
 	}
+	init_player(data);
+
 	
-	mlx_loop_hook(mlx, ft_randomize, mlx);
-	mlx_loop_hook(mlx, ft_hook, mlx);
-
-	mlx_loop(mlx);
-	mlx_terminate(mlx);
+	mlx_loop_hook(data->mlx.mlx, game_loop, data);
+	mlx_loop_hook(data->mlx.mlx, ft_hook, data);
+	mlx_loop(data->mlx.mlx);
+	mlx_terminate(data->mlx.mlx);
 	return (EXIT_SUCCESS);
 }

@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:04 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/07 11:19:34 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/07 12:36:24 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	main(int argc, char *argv[])
 {
 	t_data	data;
 	
-	mlx_start();
+	mlx_start(&data);
 	// short-circuit evaluation the functions execute from left to right but in this case from top to bottom
 	if (init_data(&data, argc, argv) == ERROR 
 	|| validation(&data) == ERROR 
