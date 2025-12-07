@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:04 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/04 23:15:18 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/07 11:19:34 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ int	main(int argc, char *argv[])
 {
 	t_data	data;
 	
+	mlx_start();
 	// short-circuit evaluation the functions execute from left to right but in this case from top to bottom
 	if (init_data(&data, argc, argv) == ERROR 
 	|| validation(&data) == ERROR 
@@ -45,7 +46,6 @@ int	main(int argc, char *argv[])
 	) // validation of argc, when error case then it will send an error msg depending on the validation error type, also it will increment the validation case by one and return so we can call the validation for map and it will pass the first if & else if cases
 		return (EXIT_FAILURE);
  // i should do this more cleanly by handling exit inside the function.
-	
 	
 	//FUNCTION: initialize the game if validate map worked
 	//FUNCTION: load textures
