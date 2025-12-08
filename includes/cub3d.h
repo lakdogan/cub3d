@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/05 21:46:16 by lakdogan         ###   ########.fr       */
+/*   Updated: 2025/12/08 13:21:07 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <mlx.h>
 # include <fcntl.h>
 # include <libft.h>
-# include <garbage_collector.h>
+// # include <garbage_collector.h>
 
 # define WIN_WIDTH 1600
 # define WIN_HEIGHT 900
@@ -74,7 +74,7 @@ typedef struct s_data
 	int		validation_case;
 	int		argc;
 	char	*map_path_string;
-	t_gc	*gc;
+	// t_gc	*gc;
 	t_textures textures;
 	t_map map;
 }	t_data;

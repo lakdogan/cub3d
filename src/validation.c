@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validation.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/04 21:02:23 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/04 23:16:37 by lakdogan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "cub3d.h"
 
 static int validate_argc(t_data *data)
@@ -40,7 +28,16 @@ int validate_map(t_data *data)
 	{
 		if (ft_strncmp(line, "NO ", 3) == 0)
 			data->textures.north = ft_strtrim(line + 3, " \n");
-        //else the other textures basically. 
+        else if (ft_strncmp(line, "SO ", 3) == 0)
+            data->textures.south = ft_strtrim(line + 3, " \n");
+        else if (ft_strncmp(line, "EA ", 3) == 0)
+            data->textures.east= ft_strtrim(line + 3, " \n");
+        else if (ft_strncmp(line, "WE ", 3) == 0)
+            data->textures.west = ft_strtrim(line + 3, " \n");
+        else if (ft_strncmp(line, "F ", 3) == 0)
+            data->textures.floor = ft_strtrim(line + 2, " \n");
+        else if (ft_strncmp(line, "C ", 3) == 0)
+            data->textures.ceiling = ft_strtrim(line + 2, " \n");
 		free(line);
 		line = get_next_line(fd);
         //maybe i need to include a helper function here or separate call

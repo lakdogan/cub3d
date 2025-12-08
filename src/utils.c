@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/04 21:20:31 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/04 23:18:29 by lakdogan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "cub3d.h"
 
 /**
@@ -35,4 +23,20 @@ void	validation_errors(t_data *data)
 void	send_error_msg(t_data *data)
 {
 	validation_errors(data);
+}
+
+void free_textures(t_data *data)
+{
+	if (data->textures.north)
+		free(data->textures.north);
+	if (data->textures.south)
+		free(data->textures.south);
+	if (data->textures.east)
+		free(data->textures.east);
+	if (data->textures.west)
+		free(data->textures.west);
+	if (data->textures.floor)
+		free(data->textures.floor);
+	if (data->textures.ceiling)
+		free(data->textures.ceiling);
 }
