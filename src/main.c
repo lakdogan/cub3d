@@ -55,12 +55,34 @@ static int handle_arguments(int argc, char *argv[])
 		j = 0;
 		while (data.map.grid[i][j])
 		{
-			if (data.map.grid[i][j] == 'N')
+			if (data.map.grid[i][j] == 'N' ||
+				data.map.grid[i][j] == 'E' ||
+				data.map.grid[i][j] == 'S' ||
+				data.map.grid[i][j] == 'W')
+			{
 				printf("Found Player start at : [%d][%d]\n", i, j);
+				data.player.x = i;
+				data.player.y = j;
+				if (data.map.grid[i][j] == 'N')
+					data.player.direction = 'N';
+				else if (data.map.grid[i][j] == 'E')
+					data.player.direction = 'E';
+				else if (data.map.grid[i][j] == 'S')
+					data.player.direction = 'S';
+				else if (data.map.grid[i][j] == 'W')
+					data.player.direction = 'W';
+			}
 			j++;
 		}
 		i++;
 	}
+
+	printf("Player Location X Saved as: [%f]\n", data.player.x);
+	printf("Player Location Y Saved as: [%f]\n", data.player.y);
+	printf("Player Direction saved as: [%c]\n", data.player.direction);
+
+
+
 	//would have to free from t_map directly in some kind of exit wrapper via the mlx
 	int index = 0;
 	while (data.map.grid[index])

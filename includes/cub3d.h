@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/08 16:46:23 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/08 18:56:34 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,22 @@ typedef struct s_map
 	int height;
 } t_map;
 
+/**
+ * double gives better tile movement compared to int. 
+ */
+typedef struct s_player
+{
+	double x;
+	double y;
+	char direction;
+} t_player;
+
 typedef struct s_data
 {
 	void *mlx;
 	void *window;
 	t_textures textures;
+	t_player player;
 	t_map map;
 }	t_data;
 
