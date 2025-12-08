@@ -1,28 +1,19 @@
 #include "cub3d.h"
 
-static int validate_argc(t_data *data)
-{
-    if (data->argc != VALID)
-    {
-        data->error = INVALID_ARGUMENT_COUNT;
-        return (ERROR);
-    }
-    return (VALID);
-}
-
-int validate_map(t_data *data)
+int validate_texture_path(char *input, t_data *data)
 {
 	int fd;
 	char *line;
 
-	fd = open(data->map_path_string, O_RDONLY);
+	fd = open(input, O_RDONLY);
 	if (fd < 0)
-		return (ERROR);
+		return (0);
 	line = get_next_line(fd);
     if (!line)
     {
         close(fd);
-        return (ERROR);
+        printf("file was empty\n");
+        return (0);
     }
 	while (line)
 	{
@@ -34,27 +25,13 @@ int validate_map(t_data *data)
             data->textures.east= ft_strtrim(line + 3, " \n");
         else if (ft_strncmp(line, "WE ", 3) == 0)
             data->textures.west = ft_strtrim(line + 3, " \n");
-        else if (ft_strncmp(line, "F ", 3) == 0)
+        else if (ft_strncmp(line, "F ", 2) == 0)
             data->textures.floor = ft_strtrim(line + 2, " \n");
-        else if (ft_strncmp(line, "C ", 3) == 0)
+        else if (ft_strncmp(line, "C ", 2) == 0)
             data->textures.ceiling = ft_strtrim(line + 2, " \n");
 		free(line);
 		line = get_next_line(fd);
-        //maybe i need to include a helper function here or separate call
-        //in main to validate the map is correctly made with all walls.
     }
 	close(fd);
-    return(VALID);
-}
-
-int	validation(t_data *data)
-{
-	if (data->validation_case == VALIDATE_ARGC && validate_argc(data) == ERROR)
-		return (send_error_msg(data), ERROR);
-    else if (data->validation_case == VALIDATE_ARGC)
-    {
-        data->validation_case += NEXT;
-        return (CASE_VALIDATION_PASSED);
-    }
-    return(CASE_VALIDATION_PASSED);
+    return(0);
 }

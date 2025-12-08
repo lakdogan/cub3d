@@ -3,29 +3,20 @@
 /**
  * prints validation errors
  */
-void	validation_errors(t_data *data)
-{
-	if (data->error == INVALID_ARGUMENT_COUNT)
-		ft_printf("ERROR: to less or many arguments\n%s", USAGE);
-	if (data->error == INVALID_PATH)
-		ft_printf("ERROR: This path is invalid\n%s", USAGE);
-	if (data->error == INVALID_MAP)
-		ft_printf("ERROR: Map is invalid/broken\n%s", USAGE);
-}
+// void	print_error(t_data *data)
+// {
+// 	if (data->error == INVALID_ARGUMENT_COUNT)
+// 		ft_printf("ERROR: Invalid argument count\n");
+// 	if (data->error == INVALID_PATH)
+// 		ft_printf("ERROR: This path is invalid\n");
+// 	if (data->error == INVALID_MAP)
+// 		ft_printf("ERROR: Map is invalid/broken\n");
+// }
 
 /**
- * top level error msg dispatcher
- * calls function and maybe functions in future
- * to print error msg depending on
- * the integer value of
- * data.error
+ * If using with mlx, you would free this with mlx_destroy_image(data->mlx, data->textures.north);
  */
-void	send_error_msg(t_data *data)
-{
-	validation_errors(data);
-}
-
-void free_textures(t_data *data)
+void DEBUG_free_textures(t_data *data)
 {
 	if (data->textures.north)
 		free(data->textures.north);
@@ -39,4 +30,23 @@ void free_textures(t_data *data)
 		free(data->textures.floor);
 	if (data->textures.ceiling)
 		free(data->textures.ceiling);
+}
+
+/**
+ * If using with mlx, you would free this with mlx_destroy_image(data->mlx, data->textures.north);
+ */
+void free_textures(t_data *data)
+{
+	if (data->textures.north)
+		mlx_destroy_image(data->mlx, data->textures.north);
+	if (data->textures.south)
+		mlx_destroy_image(data->mlx, data->textures.south);
+	if (data->textures.east)
+		mlx_destroy_image(data->mlx, data->textures.east);
+	if (data->textures.west)
+		mlx_destroy_image(data->mlx, data->textures.west);
+	// if (data->textures.floor)
+	// 	mlx_destroy_image(data->mlx, data->textures.floor);
+	// if (data->textures.ceiling)
+	// 	mlx_destroy_image(data->mlx, data->textures.ceiling);
 }
