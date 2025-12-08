@@ -45,8 +45,8 @@ void free_textures(t_data *data)
 		mlx_destroy_image(data->mlx, data->textures.east);
 	if (data->textures.west)
 		mlx_destroy_image(data->mlx, data->textures.west);
-	// if (data->textures.floor)
-	// 	mlx_destroy_image(data->mlx, data->textures.floor);
-	// if (data->textures.ceiling)
-	// 	mlx_destroy_image(data->mlx, data->textures.ceiling);
+	if (data->textures.floor)
+		mlx_destroy_image(data->mlx, data->textures.floor);
+	if (data->textures.ceiling)
+		mlx_destroy_image(data->mlx, data->textures.ceiling);
 }

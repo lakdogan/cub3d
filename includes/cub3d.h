@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/08 15:21:07 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/08 16:46:23 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,15 +54,30 @@ typedef struct s_data
 /**
  * parsing.c - Handle argument parsing and error validation.
  */
+int 	check_cub_extension(char *filepath);
 int 	check_argc(int argc);
 int		check_argv(char *filepath);
+void 	parse_map_grid(char *filepath, t_data *data);
+
 
 
 /**
  * validate.c - Check if map has correct bounds and formatting.
  */
-int validate_texture_path(char *input, t_data *data);
-void validate_map_integrity(char *fd, t_data *data);
+int 	validate_texture_path(char *input, t_data *data);
+void 	validate_map_integrity(char *fd, t_data *data);
+int 	is_map(char *line); //test
+int 	count_lines(char *filepath); //test
+
+/**
+ * parsing_wrappers.c - just saving some lines by wrapping the exit logic.
+ * basically an error.c wrapper file im using to stay within norm func sizes.
+ */
+int 	open_file_wrapper(char *filepath);
+int 	filepath_wrapper(char *filepath);
+int 	extension_wrapper(char *filepath);
+int 	protect_line(char *line, int fd);
+
 
 /**
  * utils.c - Free functions for textures.

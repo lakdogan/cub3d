@@ -1,84 +1,31 @@
 #include "cub3d.h"
 
-
-// parse_map_grid(char *filepath, t_data *data)
-// {
-// 	int fd;
-// 	char *line;
-// 	int index;
-// }
-
-
-
 /**
- * BUG: we are able to do ./cub3d maps* and it suceeds. so we need to make wrapper
- * for checking that the argument is actually .cub 
- * (Just in case user actually tries this)
+ * print the map after it was parsed.
  */
-static int check_cub_extension(char *filepath)
+void DEBUG_print_map(t_data *data)
 {
-    int length;
+	int index;
 
-    length = ft_strlen(filepath);
-    if (length < 4)
-        return (0);
-    if (ft_strncmp(filepath + length - 4, ".cub", 4) == 0)
-        return (1);
-    return(0);
+	index = 0;
+
+	printf("Grid Height from t_data: %d\n", data->map.height);
+	printf("Grid Width from t_data: %d\n", data->map.width);
+	while (data->map.grid[index])
+	{
+		printf("[%d] %s\n", index, data->map.grid[index]);
+		index++;
+	}
+
 }
 
 /**
- * this is a very very simple parser to prove that I can print lines from the file.
- * it doesnt do anything basically. What we DO need is an @param s_game so we can populate
- * specific game values like textures and locations. then you render these with the raycaster.
+ * Parsing manager, separating my code style from levant since we write at different levels.
+ * Doing it this way is more natural for me and still safe.
  * 
- * @note Will need to either return this as s_game or do a nested function call. former
- * seems way neater because it would look better in the main and be easier to talk to people
- * about. without having to go DEEP into funciton calls within functions. Which is ideal.
- * 
- * @note update this for later but basically i removed GNL since i dont need to check
- * here if the file is filled proper. just need to match the argv[] with the file name.
- * moved that logic to validate the map. so if map is found, we then go and check if 
- * the map is properly written and later add checks to make sure there are walls on all sides.
- */
-int check_argv(char *filepath)
-{
-	int fd;
-
-	if (filepath == NULL)
-	{
-		printf("ERROR: No map was selected\n");
-		exit (EXIT_FAILURE);
-	}
-    if (!check_cub_extension(filepath))
-    {
-        printf("ERROR: file not found or missing .cub extension.\n");
-        exit (EXIT_FAILURE);
-    }
-	fd = open(filepath, O_RDONLY);
-	if (fd < 0)
-	{
-		printf("ERROR: File not found, %s\n", filepath);
-		exit (EXIT_FAILURE);
-	}
-	printf("SUCCESS: matching file found, %s\n", filepath);
-	close(fd);
-	return (1);
-}
-
-
-int check_argc(int argc)
-{
-	if (argc != 2)
-	{
-		printf("%s", "ERROR: Invalid argument count. \n");
-		exit (EXIT_FAILURE);
-	}
-	return (1);
-}
-
-/**
- * 
+ * @note for freeing textures, this needs to be handled when the mlx window actually exits.
+ * the debug function only is called if we attempt to validate the map borders and it fails without ever opening a window.
+ * otherwise i created a version that uses mlx to free the textures later on. same name withot debug in front.
  */
 static int handle_arguments(int argc, char *argv[])
 {
@@ -89,8 +36,39 @@ static int handle_arguments(int argc, char *argv[])
 	check_argc(argc);
 	check_argv(filepath);
 	validate_texture_path(filepath, &data);
-	// parse_map_grid(filepath, &data);
+	parse_map_grid(filepath, &data);
 	DEBUG_free_textures(&data);
+	DEBUG_print_map(&data);
+
+	//step through method. Sync with levant.
+	printf("Tile [3][0] is: [%c]\n", data.map.grid[3][0]);
+	printf("Tile [3][1] is: [%c]\n", data.map.grid[3][1]);
+	printf("Tile [3][2] is: [%c]\n", data.map.grid[3][2]);
+	printf("Tile [3][3] is: [%c]\n", data.map.grid[3][3]);
+	printf("Tile [3][4] is: [%c]\n", data.map.grid[3][4]);
+	printf("Tile [3][5] is: [%c]\n", data.map.grid[3][5]);
+
+	int i = 0;
+	int j;
+	while (data.map.grid[i])
+	{
+		j = 0;
+		while (data.map.grid[i][j])
+		{
+			if (data.map.grid[i][j] == 'N')
+				printf("Found Player start at : [%d][%d]\n", i, j);
+			j++;
+		}
+		i++;
+	}
+	//would have to free from t_map directly in some kind of exit wrapper via the mlx
+	int index = 0;
+	while (data.map.grid[index])
+	{
+		free(data.map.grid[index]);
+		index++;
+	}
+	free(data.map.grid);
 	return (1);
 }
 
