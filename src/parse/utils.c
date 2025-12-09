@@ -14,7 +14,7 @@
 // }
 
 /**
- * If using with mlx, you would free this with mlx_destroy_image(data->mlx, data->textures.north);
+ * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
  */
 void DEBUG_free_textures(t_data *data)
 {
@@ -33,22 +33,22 @@ void DEBUG_free_textures(t_data *data)
 }
 
 /**
- * If using with mlx, you would free this with mlx_destroy_image(data->mlx, data->textures.north);
+ * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
  */
 void free_textures(t_data *data)
 {
 	if (data->textures.north)
-		mlx_destroy_image(data->mlx, data->textures.north);
+		mlx_delete_image(data->mlx, data->textures.north);
 	if (data->textures.south)
-		mlx_destroy_image(data->mlx, data->textures.south);
+		mlx_delete_image(data->mlx, data->textures.south);
 	if (data->textures.east)
-		mlx_destroy_image(data->mlx, data->textures.east);
+		mlx_delete_image(data->mlx, data->textures.east);
 	if (data->textures.west)
-		mlx_destroy_image(data->mlx, data->textures.west);
+		mlx_delete_image(data->mlx, data->textures.west);
 	if (data->textures.floor)
-		mlx_destroy_image(data->mlx, data->textures.floor);
+		mlx_delete_image(data->mlx, data->textures.floor);
 	if (data->textures.ceiling)
-		mlx_destroy_image(data->mlx, data->textures.ceiling);
+		mlx_delete_image(data->mlx, data->textures.ceiling);
 }
 
 void DEBUG_print_data_structs(t_data *data)

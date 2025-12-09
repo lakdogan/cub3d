@@ -1,30 +1,26 @@
 NAME        = cub3d
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
-
-# Project directories
 SRC_DIR     = src
 OBJ_DIR     = obj
 INC_DIR     = includes
-
-# MLX42 directories
 MLX_DIR         = MLX42
 MLX_BUILD_DIR   = $(MLX_DIR)/build
 MLX_INC         = $(MLX_DIR)/include
 MLX_LIB         = $(MLX_BUILD_DIR)/libmlx42.a
-
-# Libft directories
 LIBFT_DIR       = libft_old
 LIBFT_LIB       = $(LIBFT_DIR)/libft_ftpf_gnl.a
-
-# Garbage collector include directory
 GARBAGE_INC_DIR = $(LIBFT_DIR)/garbage_collector/inc
 
-# Collect all .c files recursively
-SRCS        = $(shell find $(SRC_DIR) -name '*.c')
-OBJS        = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+SRCS = src/parse/main.c \
+       src/parse/player.c \
+       src/parse/parsing.c \
+       src/parse/parsing_wrappers.c \
+       src/parse/utils.c \
+       src/parse/validation.c
 
-# Linker flags
+OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
 MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
 LIBFT_FLAGS = -L$(LIBFT_DIR) -lft_ftpf_gnl
 
@@ -35,19 +31,17 @@ all: mlx_build libft_build $(NAME)
 # Build MLX42 using CMake
 mlx_build:
 	@if [ ! -f "$(MLX_LIB)" ]; then \
-		cmake -S $(MLX_DIR) -B $(MLX_BUILD_DIR); \
+		cmake -S $(MLX_DIR) -B $(MLX_BUILD_DIR) > /dev/null 2>&1; \
 	fi
-	@cmake --build $(MLX_BUILD_DIR) -j4
+	@cmake --build $(MLX_BUILD_DIR) -j4 > /dev/null 2>&1
 
 # Build libft
 libft_build:
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) > /dev/null 2>&1
 
-# Link the final executable
 $(NAME): $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
 
-# Compile .c -> .o
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) \
@@ -57,19 +51,14 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 		-I$(GARBAGE_INC_DIR) \
 		-c $< -o $@
 
-# Remove object files
 clean:
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) clean
 	@rm -rf $(OBJ_DIR)
 
-# Remove objects and binary
 fclean: clean
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean
 	@rm -f $(NAME)
-	# Uncomment if you want to remove MLX build as well:
-	# @rm -rf $(MLX_BUILD_DIR)
 
-# Full rebuild
 re: fclean all
 
 .PHONY: all clean fclean re mlx_build libft_build

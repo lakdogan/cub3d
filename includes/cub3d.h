@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/09 16:34:00 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/09 16:52:15 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include "MLX42/MLX42.h"
 # include "garbage_collector.h"
-# include "graphical.h"
 # include <fcntl.h>
 # include <libft.h>
 # include <stdio.h>
@@ -42,6 +41,19 @@
 # define CASE_VALIDATION_PASSED 0
 # define VALID 2
 
+
+/**
+ * double gives better tile movement compared to int. 
+ */
+typedef struct s_player
+{
+	float x;
+	float y;
+	float speed;
+	char  direction;
+} t_player;
+
+# include "graphical.h"
 /**
 
 	* @note This version of @param s_textures is void because mlx needs to render as a void
@@ -67,16 +79,6 @@ typedef struct s_map
 	int			width;
 	int			height;
 }				t_map;
-
-/**
- * double gives better tile movement compared to int. 
- */
-typedef struct s_player
-{
-	float x;
-	float y;
-	char direction;
-} t_player;
 
 typedef struct s_data
 {

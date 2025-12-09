@@ -8,19 +8,19 @@
 # include <stdint.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include "cub3d.h"
 
 // hardcoded width and height of the game window also used for the image
 # define WIDTH 512
 # define HEIGHT 512
 
-
 // player data
-typedef struct s_player 
-{
-	float					x;
-	float					y;
-	float				speed;
-}						t_player;
+// typedef struct s_player 
+// {
+// 	float					x;
+// 	float					y;
+// 	float				speed;
+// }						t_player;
 
 // img / map data
 typedef struct s_img
