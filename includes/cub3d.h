@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/08 18:56:34 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/09 15:15:24 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ typedef struct s_map
  */
 typedef struct s_player
 {
-	double x;
-	double y;
+	float x;
+	float y;
 	char direction;
 } t_player;
 
@@ -65,12 +65,17 @@ typedef struct s_data
 /**
  * parsing.c - Handle argument parsing and error validation.
  */
+int 	handle_arguments(int argc, char *argv[]);
 int 	check_cub_extension(char *filepath);
 int 	check_argc(int argc);
 int		check_argv(char *filepath);
 void 	parse_map_grid(char *filepath, t_data *data);
 
-
+/**
+ * player.c
+ */
+void store_start_location(int x, int y, t_data *data);
+int find_player(t_data *data);
 
 /**
  * validate.c - Check if map has correct bounds and formatting.
@@ -95,6 +100,10 @@ int 	protect_line(char *line, int fd);
  */
 void	free_textures(t_data *data);
 void	DEBUG_free_textures(t_data *data);
+void 	DEBUG_print_data_structs(t_data *data);
+void 	DEBUG_free_map_grid(t_data *data);
+void	DEBUG_print_map(t_data *data);
+
 
 
 #endif

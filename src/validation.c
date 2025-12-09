@@ -41,8 +41,9 @@ int is_map(char *line)
 		return (0);
 	}
 	index = 0;
-	while (line[index] == ' ') //check for tabs?
+	while (line[index] == ' ')
 	{
+		printf("skipping whitespace.\n");
 		index++;
 	}
 	if (line[index] == '1' || line[index] == '0')
