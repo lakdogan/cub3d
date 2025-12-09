@@ -1,63 +1,88 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validation.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/04 21:02:23 by lakdogan          #+#    #+#             */
-/*   Updated: 2025/12/04 23:16:37 by lakdogan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "cub3d.h"
 
-static int validate_argc(t_data *data)
+/**
+ * count how many map lines exist. this gives us height.
+ */
+int count_lines(char *filepath)
 {
-    if (data->argc != VALID)
+    int fd;
+    char *line;
+    int count;
+
+    printf("Getting Map Height...\n");
+
+    fd = open_file_wrapper(filepath);
+    count = 0;
+    line = get_next_line(fd);
+    while(line)
     {
-        data->error = INVALID_ARGUMENT_COUNT;
-        return (ERROR);
+        if (is_map(line))
+            count++;
+        free(line);
+        line = get_next_line(fd);
     }
-    return (VALID);
+    printf("Map is %d tiles high.\n", count);
+    close(fd);
+    return (count);
 }
 
-int validate_map(t_data *data)
+/**
+ * validate in the file if the line is a map line or not.
+ * all maps need to start with 1 0 or space. OR a spawn which
+ * i havent gotten to yet @todo
+ */
+int is_map(char *line)
+{
+	int index;
+
+	if (!line || !line[0])
+	{
+		printf("debug line issue: %s\n", line);
+		return (0);
+	}
+	index = 0;
+	while (line[index] == ' ')
+	{
+		printf("skipping whitespace.\n");
+		index++;
+	}
+	if (line[index] == '1' || line[index] == '0')
+	{
+		printf("wall found\n");
+		return (1);
+	}
+	return (0);
+}
+
+/**
+ * 
+ */
+int validate_texture_path(char *input, t_data *data)
 {
 	int fd;
 	char *line;
 
-	fd = open(data->map_path_string, O_RDONLY);
-	if (fd < 0)
-		return (ERROR);
+	fd = open_file_wrapper(input);
 	line = get_next_line(fd);
-    if (!line)
-    {
-        close(fd);
-        return (ERROR);
-    }
+    protect_line(line, fd);
 	while (line)
 	{
 		if (ft_strncmp(line, "NO ", 3) == 0)
 			data->textures.north = ft_strtrim(line + 3, " \n");
-        //else the other textures basically. 
+        else if (ft_strncmp(line, "SO ", 3) == 0)
+            data->textures.south = ft_strtrim(line + 3, " \n");
+        else if (ft_strncmp(line, "EA ", 3) == 0)
+            data->textures.east= ft_strtrim(line + 3, " \n");
+        else if (ft_strncmp(line, "WE ", 3) == 0)
+            data->textures.west = ft_strtrim(line + 3, " \n");
+        else if (ft_strncmp(line, "F ", 2) == 0)
+            data->textures.floor = ft_strtrim(line + 2, " \n");
+        else if (ft_strncmp(line, "C ", 2) == 0)
+            data->textures.ceiling = ft_strtrim(line + 2, " \n");
 		free(line);
 		line = get_next_line(fd);
-        //maybe i need to include a helper function here or separate call
-        //in main to validate the map is correctly made with all walls.
     }
 	close(fd);
-    return(VALID);
+    return(EXIT_SUCCESS);
 }
 
-int	validation(t_data *data)
-{
-	if (data->validation_case == VALIDATE_ARGC && validate_argc(data) == ERROR)
-		return (send_error_msg(data), ERROR);
-    else if (data->validation_case == VALIDATE_ARGC)
-    {
-        data->validation_case += NEXT;
-        return (CASE_VALIDATION_PASSED);
-    }
-    return(CASE_VALIDATION_PASSED);
-}
