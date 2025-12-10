@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:04 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/09 16:58:24 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/09 17:13:05 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,7 @@ int main(int argc, char *argv[])
  * @todo multiple blank lines in between map texture
  * @todo Map has no walkable tiles, and only spaces.
  * @todo Line says NO with nothing after, etc...
+ * @todo do F and C correctly
+ * @todo do RGB values correctly.
+ * 
  */

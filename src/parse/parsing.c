@@ -138,17 +138,6 @@ void parse_map_grid(char *filepath, t_data *data)
 
 }
 
-
-/**
- * @note simplified function call. remove main here before merging.
- */
-// int main(int argc, char *argv[])
-// {
-// 	handle_arguments(argc, argv);
-
-// 	return (0);
-// }
-
 /**
  * @todo No player found on map @note Completed by accident?
  * @todo Too many players on map @note completed
