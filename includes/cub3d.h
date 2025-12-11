@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/10 14:32:37 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/12/11 14:09:56 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,8 @@ typedef struct s_textures
 	void		*south;
 	void		*east;
 	void		*west;
-	void		*floor;
-	void		*ceiling;
+	int			floor;
+	int			ceiling;
 }				t_textures;
 
 /**

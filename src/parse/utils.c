@@ -80,4 +80,5 @@ void DEBUG_print_map(t_data *data)
 		printf("[%d] %s\n", index, data->map.grid[index]);
 		index++;
 	}
+	printf("Floor test: %d\n", data->textures.floor);
 }

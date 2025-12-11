@@ -3,8 +3,8 @@ SO ./textures/south.xpm
 EA ./textures/east.xpm
 WE ./textures/west.xpm
 
-F  ./textures/floor.xpm
-C. ./textures/ceiling.xpm
+F 220,100,0
+C 225,30,0
 
 111111
 100N01
