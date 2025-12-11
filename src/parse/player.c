@@ -1,7 +1,5 @@
 #include "cub3d.h"
 
-
-
 int validate_spawn_count(int spawn_count)
 {
     if (spawn_count != 1)
@@ -15,7 +13,6 @@ int validate_spawn_count(int spawn_count)
 /**
  * Assign direction
  */
-
 void store_start_location(int x, int y, t_data *data)
 {
 	printf("Found Player start at : [%d][%d]\n", x, y);

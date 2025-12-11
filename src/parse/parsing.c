@@ -1,6 +1,100 @@
 #include "cub3d.h"
 
 /**
+ * store RGB strings as int in RGB format.
+ * check for RBG within INT range 0-255.
+ * compact the color to contain all three colors in one for mlx pixel put.
+ * so @param color and bit shifts red into 16-23 green into 8-15 blue into 0-7.
+ */
+int parse_rgb(char *str)
+{
+	int r;
+	int g;
+	int b;
+	char **split;
+	int color;
+
+	split = ft_split(str, ',');
+	if (!split || !split[0] || !split[1] || !split [2] || split [3])
+	{
+		ft_free_split(split);
+		return (-1);
+	}
+	r = ft_atoi(split[0]);
+	g = ft_atoi(split[1]);
+	b = ft_atoi(split[2]);
+	ft_free_split(split);
+	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
+	{
+		printf("ERROR: RGB values out of range 0-255.\n");
+		return (-1);
+	}
+	color = (r << 16) | (g << 8) | b;
+	return(color);
+}
+
+// int is_color_valid(int fd, int color, char *line, char *format)
+// {
+// 	format = ft_strtrim(line + 2, "\n");
+// 	color = parse_rgb(format);
+// 	free(format);
+// 	if (color == -1)
+// 	{
+// 		close(fd);
+// 		free(line);
+// 		return (EXIT_FAILURE);
+// 	}
+// 	return (EXIT_SUCCESS);
+// }
+
+int validate_rgb_values(char *filepath, t_data *data)
+{
+	int fd;
+	int color;
+	char *line;
+	char *format;
+
+	fd = open_file_wrapper(filepath);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	while (line)
+	{
+		if (ft_strncmp(line, "F ", 2) == 0)
+		{
+			format = ft_strtrim(line + 2, "\n");
+			color = parse_rgb(format);
+			free(format);
+			if (color == -1)
+			{
+				close(fd);
+				free(line);
+				return (EXIT_FAILURE);
+			}
+			// is_color_valid(fd, color, line, format);
+			data->textures.floor = color;
+		}
+		else if (ft_strncmp(line, "C ", 2) == 0)
+		{
+			format = ft_strtrim(line + 2, "\n");
+			color = parse_rgb(format);
+			free(format);
+			if (color == -1)
+			{
+				close(fd);
+				free(line);
+				return (EXIT_FAILURE);
+			}
+			data->textures.ceiling = color;
+		}
+		free(line);
+		line = get_next_line(fd);
+	}
+	close(fd);
+	return (EXIT_SUCCESS);
+}
+
+
+/**
  * this is a very very simple parser to prove that I can print lines from the file.
  * it doesnt do anything basically. What we DO need is an @param s_game so we can populate
  * specific game values like textures and locations. then you render these with the raycaster.
@@ -19,25 +113,27 @@ int handle_arguments(int argc, char *argv[])
 	char *filepath;
 
 	filepath = argv[1];
-	t_data data;
+	t_data data = {0};
+
 	check_argc(argc);
 	check_argv(filepath);
 	validate_texture_path(filepath, &data);
+	validate_rgb_values(filepath, &data);
 	parse_map_grid(filepath, &data);
+
+	
 	if (find_player(&data) != 1)
 	{
 		DEBUG_free_textures(&data);
 		DEBUG_free_map_grid(&data);
 	}
-	else //only for testing, needs to be called at program exit. for both.
-	{
-		DEBUG_free_textures(&data);
-		DEBUG_free_map_grid(&data);
-	}
-
-
-	// DEBUG_print_map(&data);
-	// DEBUG_print_data_structs(&data);
+	// else //only for testing, needs to be called at program exit. for both.
+	// {
+	// 	DEBUG_free_textures(&data);
+	// 	DEBUG_free_map_grid(&data);
+	// }
+	DEBUG_print_map(&data);
+	DEBUG_print_data_structs(&data);
 
 	return (1);
 }
@@ -138,16 +234,6 @@ void parse_map_grid(char *filepath, t_data *data)
 
 }
 
-
-/**
- * @note simplified function call. remove main here before merging.
- */
-// int main(int argc, char *argv[])
-// {
-// 	handle_arguments(argc, argv);
-
-// 	return (0);
-// }
 
 /**
  * @todo No player found on map @note Completed by accident?
