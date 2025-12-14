@@ -10,11 +10,11 @@ void ft_hook(void *param)
 
     // Movement keyhooks: to change the player's coordinates WSAD
     if (mlx_is_key_down(data->mlx.mlx, MLX_KEY_W))
-        data->mlx.player.y -= data->mlx.player.speed;
+        data->mlx.player.start_y -= data->mlx.player.speed;
     if (mlx_is_key_down(data->mlx.mlx, MLX_KEY_S))
-        data->mlx.player.y += data->mlx.player.speed;
+        data->mlx.player.start_y += data->mlx.player.speed;
     if (mlx_is_key_down(data->mlx.mlx, MLX_KEY_A))
-        data->mlx.player.x -= data->mlx.player.speed;
+        data->mlx.player.start_x -= data->mlx.player.speed;
     if (mlx_is_key_down(data->mlx.mlx, MLX_KEY_D))
-        data->mlx.player.x += data->mlx.player.speed;
+        data->mlx.player.start_x += data->mlx.player.speed;
 }

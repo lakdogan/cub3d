@@ -4,8 +4,8 @@
 // player starting position and movement speed
 void	init_player(t_data *data)
 {
-	data->mlx.player.x = 0.0f;
-	data->mlx.player.y = 0.0f;
+	data->mlx.player.start_x = 0.0f;
+	data->mlx.player.start_y = 0.0f;
 	data->mlx.player.speed = 5.0f;
     data->mlx.player.size = 10.0f;
     data->mlx.player.color = ft_pixel(255, 0, 0, 255);

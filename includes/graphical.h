@@ -22,8 +22,8 @@ typedef struct s_player
 {
 	float				start_x;
 	float				start_y;
-	float				curr_x;
-	float				curr_y;
+	int				curr_x;
+	int				curr_y;
 	float				speed;
 	int					size;
 	uint32_t			color;
@@ -74,5 +74,5 @@ int32_t	init_mlx_image(t_data *data);
 int32_t place_image_on_window(t_data *data);
 
 void	get_fps_info(void);
-
+void	render_frame(t_data *data);
 #endif
