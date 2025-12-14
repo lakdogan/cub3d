@@ -1,11 +1,12 @@
-#include "graphical.h"
 #include "cub3d.h"
+#include "graphical.h"
 
-void    init_player(t_data *data)
+// player starting position and movement speed
+void	init_player(t_data *data)
 {
-    // player starting position
-    data->mlx.player.x = 100.0f;
-    data->mlx.player.y = 200.0f;
-    // movement speed
-    data->mlx.player.speed = 5.0f;
+	data->mlx.player.x = 0.0f;
+	data->mlx.player.y = 0.0f;
+	data->mlx.player.speed = 5.0f;
+    data->mlx.player.size = 10.0f;
+    data->mlx.player.color = ft_pixel(255, 0, 0, 255);
 }
