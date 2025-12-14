@@ -28,23 +28,34 @@ OBJS        = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
 LIBFT_FLAGS = -L$(LIBFT_DIR) -lft_ftpf_gnl
 
-all: mlx_build libft_build $(NAME)
+all: $(MLX_LIB) libft_build $(NAME)
 	@echo "Build complete."
 	@echo "Run with: ./cub3d <map file>"
 
-# Build MLX42 using CMake
-mlx_build:
-	@if [ ! -f "$(MLX_LIB)" ]; then \
-		cmake -S $(MLX_DIR) -B $(MLX_BUILD_DIR); \
-	fi
+# ---- MLX42 (auto-clone + build) ---------------------------------------------
+
+MLX_REPO_URL    = https://github.com/codam-coding-college/MLX42.git
+
+# Build the actual library file as a target
+$(MLX_LIB): $(MLX_DIR)/CMakeLists.txt
+	@cmake -S $(MLX_DIR) -B $(MLX_BUILD_DIR)
 	@cmake --build $(MLX_BUILD_DIR) -j4
+
+# If MLX42 isn't cloned yet, clone it (this creates $(MLX_DIR)/CMakeLists.txt)
+$(MLX_DIR)/CMakeLists.txt:
+	@echo "MLX42 not found -> cloning..."
+	@git clone $(MLX_REPO_URL) $(MLX_DIR)
+
+# Convenience target
+mlx_build: $(MLX_LIB)
+
 
 # Build libft
 libft_build:
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)
 
 # Link the final executable
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(MLX_LIB)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
 
 # Compile .c -> .o
@@ -67,7 +78,8 @@ fclean: clean
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean
 	@rm -f $(NAME)
 	# Uncomment if you want to remove MLX build as well:
-	# @rm -rf $(MLX_BUILD_DIR)
+	# @rm -rf $(MLX_DIR)
+
 
 # Full rebuild
 re: fclean all
