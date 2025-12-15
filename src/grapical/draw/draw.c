@@ -25,23 +25,24 @@ uint32_t	y_map_boundaries_exceeded(t_data *data, int *x, mlx_image_t *img)
 	return (0);
 }
 
-void    draw_player_curr_position(t_data *data, mlx_image_t *img)
+void	draw_player_curr_position(t_data *data, mlx_image_t *img)
 {
-    uint32_t *px = (uint32_t *)img->pixels;
-    px[(int)data->mlx.player.curr_y
-				* (int)img->width
-				+ (int)data->mlx.player.curr_x] = data->mlx.player.color;
+	uint32_t	*px;
+
+	px = (uint32_t *)img->pixels;
+	px[(int)data->mlx.player.curr_y * (int)img->width
+		+ (int)data->mlx.player.curr_x] = data->mlx.player.color;
 }
 
 void	draw_player(void *param)
 {
-	t_data	*data;
-	int	y;
-	int	x;
-    mlx_image_t *img;
+	t_data		*data;
+	int			y;
+	int			x;
+	mlx_image_t	*img;
 
 	data = param;
-    img = data->mlx.frame.img;
+	img = data->mlx.frame.img;
 	y = 0;
 	while (y < data->mlx.player.size)
 	{
