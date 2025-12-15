@@ -20,3 +20,13 @@ int32_t	place_image_on_window(t_data *data)
 	}
 	return (1);
 }
+
+void	put_pixel(mlx_image_t *img, int x, int y, uint32_t color)
+{
+	uint32_t	*px;
+
+	if (x < 0 || y < 0 || x >= (int)img->width || y >= (int)img->height)
+		return ;
+	px = (uint32_t *)img->pixels;
+	px[y * (int)img->width + x] = color;
+}

@@ -4,7 +4,8 @@
 // init mlx window
 int32_t	init_mlx_window(t_data *data)
 {
-	if (!(data->mlx.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true)))
+	data->mlx.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true);
+	if (!data->mlx.mlx)
 	{
 		printf("%s\n", mlx_strerror(mlx_errno));
 		return (INIT_FAILED);
@@ -15,7 +16,8 @@ int32_t	init_mlx_window(t_data *data)
 // init mlx img
 int32_t	init_mlx_image(t_data *data)
 {
-	if (!(data->mlx.frame.img = mlx_new_image(data->mlx.mlx, WIDTH, HEIGHT)))
+	data->mlx.frame.img = mlx_new_image(data->mlx.mlx, WIDTH, HEIGHT);
+	if (!data->mlx.frame.img)
 	{
 		mlx_close_window(data->mlx.mlx);
 		printf("%s\n", mlx_strerror(mlx_errno));
