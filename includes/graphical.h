@@ -16,6 +16,13 @@
 # define INIT_SUCCED 1
 # define INIT_FAILED 0
 
+# define BLOCK_SIZE 64
+
+# define NORTH 'N'
+# define EAST 'E'
+# define SOUTH 'S'
+# define WEST 'W'
+
 // player data
 typedef struct s_player
 {
@@ -25,7 +32,13 @@ typedef struct s_player
 	int					curr_y;
 	float				speed;
 	int					size;
+	int					already_initialized;
 	uint32_t			color;
+	float				view_direction_marker_x;
+	float				view_direction_marker_y;
+	uint32_t			marker_color;
+	int					marker_printed;
+	char				start_view_direction;
 }						t_player;
 
 // img / map data
@@ -60,7 +73,7 @@ int32_t					mlx_start(t_data *data);
 void					ft_hook(void *param);
 
 // draw player
-void					draw_player(void *param);
+void	draw_player(t_data *data);
 
 uint32_t				ft_pixel(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
 
@@ -77,4 +90,10 @@ int32_t					place_image_on_window(t_data *data);
 
 void					get_fps_info(void);
 void					render_frame(t_data *data);
+
+void	draw_player_curr_position(t_data *data, mlx_image_t *img);
+void    draw_scene(t_data *data);
+void	put_pixel(mlx_image_t *img, int x, int y, uint32_t color);
+
+void    draw_marker(t_data *data);
 #endif

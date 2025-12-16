@@ -31,6 +31,7 @@ static void	init_player_position(t_data *data, char c, int x, int y)
 		data->mlx.player.already_initialized = 1;
 		data->mlx.player.start_x = x * BLOCK_SIZE;
 		data->mlx.player.start_y = y * BLOCK_SIZE;
+		data->mlx.player.start_view_direction = c;
 	}
 }
 
