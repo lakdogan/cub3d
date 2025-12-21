@@ -34,6 +34,15 @@ typedef struct s_player
 	double				plane_x;
 	double				plane_y;
 	double				rotation_speed;
+	double				field_of_view;
+	double				ray_dir_x;
+	double				ray_dir_y;
+	double				pos_x;
+	double				pos_y;
+	// temp ray states
+	int map_x; // PLAYERS CURRENT TILE POSITION
+	int map_y; // PLAYERS CURRENT TILE POSITION
+	// end temp ray states
 	int					pixel_x;
 	int					pixel_y;
 	double				speed;
@@ -57,6 +66,40 @@ typedef struct s_img
 	double				posX;
 	double				posY;
 }						t_img;
+
+typedef struct s_ray
+{
+	double				pos_x;
+	double				pos_y;
+	double				ray_dir_x;
+	double				ray_dir_y;
+	double				delta_x;
+	double				delta_y;
+	double				side_x;
+	double				side_y;
+	int					map_x;
+	int					map_y;
+	int					step_x;
+	int					step_y;
+	int					side;
+	int					hit;
+}						t_ray;
+
+typedef struct s_line
+{
+	mlx_image_t			*img;
+	int					x0;
+	int					y0;
+	int					x1;
+	int					y1;
+	int					dx;
+	int					dy;
+	int					sx;
+	int					sy;
+	int					err;
+	int					e2;
+	uint32_t			col;
+}						t_line;
 
 // graphical env data;
 typedef struct s_mlx
@@ -119,4 +162,12 @@ void					rotate_left(t_data *data, double old_dir_x,
 void					rotate_right(t_data *data, double old_dir_x,
 							double old_plane_x, double rot);
 
+// ray
+void					draw_first_ray(t_data *data);
+double					cast_ray_dda(t_data *data, double ray_dir_x,
+							double ray_dir_y);
+void					draw_line_bresenham(t_line *l);
+
+void					ray_init(t_data *data, t_ray *r, double ray_dir_x,
+							double ray_dir_y);
 #endif

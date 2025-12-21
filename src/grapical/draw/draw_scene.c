@@ -49,8 +49,10 @@ static void	init_player_position(t_data *data, char c, int x, int y)
 		data->mlx.player.center_y = y * BLOCK_SIZE + BLOCK_SIZE / 2;
 		data->mlx.player.start_view_direction = c;
 		init_player_dir(data, c);
-		data->mlx.player.plane_x = -data->mlx.player.dir_y * 0.66;
-		data->mlx.player.plane_y = data->mlx.player.dir_x * 0.66;
+		data->mlx.player.plane_x = -data->mlx.player.dir_y
+			* data->mlx.player.field_of_view;
+		data->mlx.player.plane_y = data->mlx.player.dir_x
+			* data->mlx.player.field_of_view;
 		data->mlx.player.pixel_x = (int)data->mlx.player.center_x;
 		data->mlx.player.pixel_y = (int)data->mlx.player.center_y;
 	}
