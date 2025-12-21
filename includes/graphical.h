@@ -26,19 +26,26 @@
 // player data
 typedef struct s_player
 {
-	float				start_x;
-	float				start_y;
-	int					curr_x;
-	int					curr_y;
-	float				speed;
-	int					size;
+	double				center_x;
+	double				center_y;
+	double				dir_x;
+	double				dir_y;
+	double				angle;
+	double				plane_x;
+	double				plane_y;
+	double				rotation_speed;
+	int					pixel_x;
+	int					pixel_y;
+	double				speed;
 	int					already_initialized;
 	uint32_t			color;
-	float				view_direction_marker_x;
-	float				view_direction_marker_y;
+	double				view_direction_marker_x;
+	double				view_direction_marker_y;
 	uint32_t			marker_color;
 	int					marker_printed;
 	char				start_view_direction;
+	double				radius;
+	double				pi;
 }						t_player;
 
 // img / map data
@@ -47,8 +54,8 @@ typedef struct s_img
 	mlx_image_t			*img;
 	int					width;
 	int					height;
-	float				posX;
-	float				posY;
+	double				posX;
+	double				posY;
 }						t_img;
 
 // graphical env data;
@@ -59,6 +66,9 @@ typedef struct s_mlx
 	int					win_height;
 	t_player			player;
 	t_img				frame;
+	double				dx;
+	double				dy;
+	double				err;
 
 }						t_mlx;
 
@@ -73,7 +83,7 @@ int32_t					mlx_start(t_data *data);
 void					ft_hook(void *param);
 
 // draw player
-void	draw_player(t_data *data);
+void					draw_player(t_data *data);
 
 uint32_t				ft_pixel(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
 
@@ -91,9 +101,22 @@ int32_t					place_image_on_window(t_data *data);
 void					get_fps_info(void);
 void					render_frame(t_data *data);
 
-void	draw_player_curr_position(t_data *data, mlx_image_t *img);
-void    draw_scene(t_data *data);
-void	put_pixel(mlx_image_t *img, int x, int y, uint32_t color);
+void					draw_scene(t_data *data);
+void					put_pixel(mlx_image_t *img, int x, int y,
+							uint32_t color);
 
-void    draw_marker(t_data *data);
+// player movement calculations
+// moving player along the dir value
+void					move_forwards(t_data *data);
+void					move_backwards(t_data *data);
+// moving player along the plane value
+void					move_left_sideways(t_data *data);
+void					move_right_sideways(t_data *data);
+
+// player rotation calculations (changing dir and plane values)
+void					rotate_left(t_data *data, double old_dir_x,
+							double old_plane_x, double rot);
+void					rotate_right(t_data *data, double old_dir_x,
+							double old_plane_x, double rot);
+
 #endif

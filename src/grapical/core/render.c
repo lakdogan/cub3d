@@ -27,5 +27,4 @@ void	render_frame(t_data *data)
 	clear_image(data);
 	draw_scene(data);
 	draw_player(data);
-	draw_marker(data);
 }
