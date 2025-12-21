@@ -10,18 +10,20 @@
 # include <stdlib.h>
 
 // hardcoded width and height of the game window also used for the image
-# define WIDTH 512
-# define HEIGHT 512
+# define WIDTH 1920
+# define HEIGHT 1080
 
 # define INIT_SUCCED 1
 # define INIT_FAILED 0
 
-# define BLOCK_SIZE 64
+# define BLOCK_SIZE 32
 
 # define NORTH 'N'
 # define EAST 'E'
 # define SOUTH 'S'
 # define WEST 'W'
+
+# define OFFSET 20
 
 // player data
 typedef struct s_player
@@ -39,6 +41,7 @@ typedef struct s_player
 	double				ray_dir_y;
 	double				pos_x;
 	double				pos_y;
+
 	// temp ray states
 	int map_x; // PLAYERS CURRENT TILE POSITION
 	int map_y; // PLAYERS CURRENT TILE POSITION

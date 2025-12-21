@@ -27,14 +27,14 @@ void	draw_all_rays(t_data *data, mlx_image_t *img)
 	double	ray_dir_y;
 	double	dist;
 	int		skip;
-		double hit_x;
-		double hit_y;
-		int start_px;
-		int start_py;
-		int end_px;
-		int end_py;
-		t_line l;
-		uint32_t col;
+	double hit_x;
+	double hit_y;
+	int start_px;
+	int start_py;
+	int end_px;
+	int end_py;
+	t_line l;
+	uint32_t col;
 
 	skip = 1;
 	get_tile_pos(data);

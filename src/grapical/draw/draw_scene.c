@@ -11,10 +11,10 @@ static void	draw_tile(mlx_image_t *img, int tile_y, int tile_x, uint32_t color)
 	start_x = tile_x * BLOCK_SIZE;
 	start_y = tile_y * BLOCK_SIZE;
 	y = 0;
-	while (y < BLOCK_SIZE)
+	while (y < BLOCK_SIZE - 1)
 	{
 		x = 0;
-		while (x < BLOCK_SIZE)
+		while (x < BLOCK_SIZE - 1)
 		{
 			put_pixel(img, start_x + x, start_y + y, color);
 			x++;
