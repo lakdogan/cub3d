@@ -173,4 +173,5 @@ void					ray_init(t_data *data, t_ray *r, double ray_dir_x,
 
 int	in_bounds(t_data *data, int map_x, int map_y);
 int	is_wall_at(t_data *data, int map_x, int map_y);
+int	is_wall(t_data *data, double px, double py);
 #endif
