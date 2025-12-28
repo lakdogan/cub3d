@@ -164,6 +164,7 @@ void					rotate_right(t_data *data, double old_dir_x,
 
 // ray
 void					draw_first_ray(t_data *data);
+void					draw_img_ray(t_data *data);
 double					cast_ray_dda(t_data *data, double ray_dir_x,
 							double ray_dir_y, int *side);
 void					draw_line_bresenham(t_line *l);

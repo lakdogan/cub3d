@@ -25,6 +25,7 @@ void	clear_image(t_data *data)
 void	render_frame(t_data *data)
 {
 	clear_image(data);
+	draw_img_ray(data);
 	draw_scene(data);
 	draw_player(data);
 	draw_first_ray(data);
