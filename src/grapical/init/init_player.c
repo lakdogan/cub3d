@@ -7,13 +7,13 @@ void	init_player(t_data *data)
 {
 	data->mlx.player.center_x = 0.0;
 	data->mlx.player.center_y = 0.0;
-	data->mlx.player.speed = 1;
-	data->mlx.player.radius = BLOCK_SIZE * 0.15;
+	data->mlx.player.speed = 0.1;
+	data->mlx.player.radius = BLOCK_SIZE * 0.2;
 	data->mlx.player.color = ft_pixel(255, 0, 0, 255);
 	data->mlx.player.marker_color = ft_pixel(255, 255, 0, 255);
 	data->mlx.player.already_initialized = 0;
 	data->mlx.player.marker_printed = 0;
 	data->mlx.player.pi = acos(-1.0);
-	data->mlx.player.rotation_speed = 0.05;
+	data->mlx.player.rotation_speed = 0.01;
 	data->mlx.player.field_of_view = 0.66;
 }

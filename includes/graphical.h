@@ -136,10 +136,10 @@ void					game_loop(void *param);
 // redraws player depending on the movement control hooks
 
 int32_t					init_mlx_window(t_data *data);
-int32_t	init_mlx_minimap_image(t_data *data);
-int	init_mlx_world_image(t_data *data);
+int32_t					init_mlx_minimap_image(t_data *data);
+int						init_mlx_world_image(t_data *data);
 int32_t					place_minimap_on_window(t_data *data);
-int32_t	place_world_on_window(t_data *data);
+int32_t					place_world_on_window(t_data *data);
 
 void					get_fps_info(void);
 void					render_frame(t_data *data);
@@ -172,7 +172,7 @@ void					draw_line_bresenham(t_line *l);
 void					ray_init(t_data *data, t_ray *r, double ray_dir_x,
 							double ray_dir_y);
 
-int	in_bounds(t_data *data, int map_x, int map_y);
-int	is_wall_at(t_data *data, int map_x, int map_y);
-int	is_wall(t_data *data, double px, double py);
+int						in_bounds(t_data *data, int map_x, int map_y);
+int						is_wall_at(t_data *data, int map_x, int map_y);
+int						is_wall(t_data *data, double px, double py);
 #endif
