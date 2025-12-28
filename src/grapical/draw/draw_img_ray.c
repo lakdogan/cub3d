@@ -68,15 +68,15 @@ static uint32_t	get_wall_color(int side, double ray_dir_x, double ray_dir_y)
 static void	draw_ray_column(mlx_image_t *img, double dist, int x,
 		uint32_t color)
 {
-	int	line_height;
-	int	start;
-	int	end;
+	double	line_height;
+	int		start;
+	int		end;
 
 	if (dist <= 0.0)
 		return ;
-	line_height = (int)(HEIGHT / dist);
-	start = -line_height / 2 + HEIGHT / 2;
-	end = line_height / 2 + HEIGHT / 2;
+	line_height = (double)HEIGHT / dist;
+	start = (int)(-line_height / 2.0 + (double)HEIGHT / 2.0 + 0.5);
+	end = (int)(line_height / 2.0 + (double)HEIGHT / 2.0);
 	if (start < 0)
 		start = 0;
 	if (end >= HEIGHT)
