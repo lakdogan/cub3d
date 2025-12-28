@@ -1,5 +1,6 @@
 #include "cub3d.h"
 #include "graphical.h"
+#include <stdio.h>
 
 void	get_fps_info(void)
 {

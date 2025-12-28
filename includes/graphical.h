@@ -2,12 +2,7 @@
 # define GRAPHICAL_H
 
 # include "MLX42/MLX42.h"
-# include "garbage_collector.h"
-# include <math.h>
-# include <stdbool.h>
 # include <stdint.h>
-# include <stdio.h>
-# include <stdlib.h>
 
 // hardcoded width and height of the game window also used for the image
 # define WIDTH 1920
@@ -60,7 +55,6 @@ typedef struct s_player
 	double				pi;
 }						t_player;
 
-// img / map data
 typedef struct s_img
 {
 	mlx_image_t			*img;
@@ -111,7 +105,8 @@ typedef struct s_mlx
 	int					win_width;
 	int					win_height;
 	t_player			player;
-	t_img				frame;
+	t_img				minimap;
+	t_img				world;
 	double				dx;
 	double				dy;
 	double				err;
@@ -141,8 +136,10 @@ void					game_loop(void *param);
 // redraws player depending on the movement control hooks
 
 int32_t					init_mlx_window(t_data *data);
-int32_t					init_mlx_image(t_data *data);
-int32_t					place_image_on_window(t_data *data);
+int32_t	init_mlx_minimap_image(t_data *data);
+int	init_mlx_world_image(t_data *data);
+int32_t					place_minimap_on_window(t_data *data);
+int32_t	place_world_on_window(t_data *data);
 
 void					get_fps_info(void);
 void					render_frame(t_data *data);
@@ -168,7 +165,7 @@ void					rotate_right(t_data *data, double old_dir_x,
 // ray
 void					draw_first_ray(t_data *data);
 double					cast_ray_dda(t_data *data, double ray_dir_x,
-							double ray_dir_y);
+							double ray_dir_y, int *side);
 void					draw_line_bresenham(t_line *l);
 
 void					ray_init(t_data *data, t_ray *r, double ray_dir_x,

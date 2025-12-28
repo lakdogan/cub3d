@@ -65,7 +65,7 @@ void	draw_scene(t_data *data)
 	mlx_image_t	*img;
 	char		c;
 
-	img = data->mlx.frame.img;
+	img = data->mlx.minimap.img;
 	y = 0;
 	while (y < data->map.height)
 	{

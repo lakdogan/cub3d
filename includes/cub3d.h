@@ -13,13 +13,8 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "MLX42/MLX42.h"
 # include "garbage_collector.h"
 # include "graphical.h"
-# include <fcntl.h>
-# include <libft.h>
-# include <stdio.h>
-# include <stdlib.h>
 
 # define WIN_WIDTH 1600
 # define WIN_HEIGHT 900
@@ -44,7 +39,8 @@
 
 /**
 
-	* @note This version of @param s_textures is void because mlx needs to render as a void
+	* @note This version of @param s_textures is void because mlx needs to render
+	* as a void
 	*
  */
 typedef struct s_textures

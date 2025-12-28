@@ -1,5 +1,6 @@
 #include "cub3d.h"
 #include "graphical.h"
+#include <math.h>
 
 // player starting position and movement speed
 void	init_player(t_data *data)
@@ -15,5 +16,4 @@ void	init_player(t_data *data)
 	data->mlx.player.pi = acos(-1.0);
 	data->mlx.player.rotation_speed = 0.05;
 	data->mlx.player.field_of_view = 0.66;
-
 }

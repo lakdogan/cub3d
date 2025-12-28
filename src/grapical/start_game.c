@@ -3,9 +3,10 @@
 
 int32_t	mlx_start(t_data *data)
 {
-	if (!init_mlx_window(data) || !init_mlx_image(data))
+	if (!init_mlx_window(data) || !init_mlx_minimap_image(data)
+		|| !init_mlx_world_image(data))
 		return (ERROR);
-	if (!place_image_on_window(data))
+	if (!place_world_on_window(data) || !place_minimap_on_window(data))
 		return (ERROR);
 	init_player(data);
 	mlx_loop_hook(data->mlx.mlx, game_loop, data);

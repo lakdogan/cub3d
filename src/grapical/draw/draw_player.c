@@ -1,8 +1,6 @@
 #include "cub3d.h"
 #include "graphical.h"
 
-// TODO : MAP COLISION HANDLING
-
 void	print_player_pixel(t_data *data, mlx_image_t *img)
 {
 	if (data->mlx.player.pixel_x >= 0
@@ -21,7 +19,7 @@ void	draw_player(t_data *data)
 	int			offset_x;
 	mlx_image_t	*img;
 
-	img = data->mlx.frame.img;
+	img = data->mlx.minimap.img;
 	offset_y = -data->mlx.player.radius;
 	while (offset_y <= data->mlx.player.radius)
 	{

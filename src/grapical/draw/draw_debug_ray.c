@@ -1,14 +1,47 @@
 #include "cub3d.h"
 #include "graphical.h"
 
-void	draw_all_rays(t_data *data, mlx_image_t *img);
+void			draw_all_rays(t_data *data, mlx_image_t *minimap);
+
+static double	cast_single_ray(t_data *data, double ray_dir_x,
+		double ray_dir_y)
+{
+	int	side;
+
+	side = 0;
+	return (cast_ray_dda(data, ray_dir_x, ray_dir_y, &side));
+}
+
+static void	draw_single_ray(t_data *data, mlx_image_t *minimap,
+		double ray_dir_x, double ray_dir_y)
+{
+	double		dist;
+	double		hit_x;
+	double		hit_y;
+	t_line		line;
+	uint32_t	col;
+
+	dist = cast_single_ray(data, ray_dir_x, ray_dir_y);
+	if (dist <= 0.0)
+		return ;
+	hit_x = data->mlx.player.pos_x + ray_dir_x * dist;
+	hit_y = data->mlx.player.pos_y + ray_dir_y * dist;
+	col = ft_pixel(255, 255, 0, 255);
+	line.img = minimap;
+	line.x0 = (int)(data->mlx.player.pos_x * BLOCK_SIZE);
+	line.y0 = (int)(data->mlx.player.pos_y * BLOCK_SIZE);
+	line.x1 = (int)(hit_x * BLOCK_SIZE);
+	line.y1 = (int)(hit_y * BLOCK_SIZE);
+	line.col = col;
+	draw_line_bresenham(&line);
+}
 
 void	draw_first_ray(t_data *data)
 {
-	mlx_image_t	*img;
+	mlx_image_t	*minimap;
 
-	img = data->mlx.frame.img;
-	draw_all_rays(data, img);
+	minimap = data->mlx.minimap.img;
+	draw_all_rays(data, minimap);
 }
 
 void	get_tile_pos(t_data *data)
@@ -19,53 +52,23 @@ void	get_tile_pos(t_data *data)
 	data->mlx.player.map_y = (int)data->mlx.player.pos_y;
 }
 
-void	draw_all_rays(t_data *data, mlx_image_t *img)
+void	draw_all_rays(t_data *data, mlx_image_t *minimap)
 {
 	int		x;
 	double	camera_x;
 	double	ray_dir_x;
 	double	ray_dir_y;
-	double	dist;
-	int		skip;
-	double hit_x;
-	double hit_y;
-	int start_px;
-	int start_py;
-	int end_px;
-	int end_py;
-	t_line l;
-	uint32_t col;
 
-	skip = 1;
 	get_tile_pos(data);
 	x = 0;
-	while (x < (int)img->width)
+	while (x < (int)minimap->width)
 	{
-		camera_x = 2.0 * x / (double)img->width - 1.0;
+		camera_x = 2.0 * x / (double)minimap->width - 1.0;
 		ray_dir_x = data->mlx.player.dir_x + data->mlx.player.plane_x
 			* camera_x;
 		ray_dir_y = data->mlx.player.dir_y + data->mlx.player.plane_y
 			* camera_x;
-		dist = cast_ray_dda(data, ray_dir_x, ray_dir_y);
-		// for debug
-		col = ft_pixel(255, 255, 0, 255); // debug
-		if (dist > 0.0)
-		{
-			hit_x = data->mlx.player.pos_x + ray_dir_x * dist;
-			hit_y = data->mlx.player.pos_y + ray_dir_y * dist;
-			start_px = (int)(data->mlx.player.pos_x * BLOCK_SIZE);
-			start_py = (int)(data->mlx.player.pos_y * BLOCK_SIZE);
-			end_px = (int)(hit_x * BLOCK_SIZE);
-			end_py = (int)(hit_y * BLOCK_SIZE);
-			l.img = img;
-			l.x0 = (int)(data->mlx.player.pos_x * BLOCK_SIZE);
-			l.y0 = (int)(data->mlx.player.pos_y * BLOCK_SIZE);
-			l.x1 = end_px;
-			l.y1 = end_py;
-			l.col = col;
-			draw_line_bresenham(&l);
-		}
-		// debug-end
-		x += skip;
+		draw_single_ray(data, minimap, ray_dir_x, ray_dir_y);
+		x++;
 	}
 }

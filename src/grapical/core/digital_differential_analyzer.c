@@ -24,7 +24,7 @@ static double	ray_get_dist(t_ray *r)
 	return (r->side_y - r->delta_y);
 }
 
-double	cast_ray_dda(t_data *data, double ray_dir_x, double ray_dir_y)
+double	cast_ray_dda(t_data *data, double ray_dir_x, double ray_dir_y, int *side)
 {
 	t_ray	r;
 
@@ -37,5 +37,7 @@ double	cast_ray_dda(t_data *data, double ray_dir_x, double ray_dir_y)
 		if (is_wall_at(data, r.map_x, r.map_y))
 			r.hit = 1;
 	}
+	*side = r.side;
 	return (ray_get_dist(&r));
 }
+

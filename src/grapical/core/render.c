@@ -15,9 +15,9 @@ void	clear_image(t_data *data)
 	uint32_t	color;
 
 	color = ft_pixel(0, 0, 0, 255);
-	buf = (uint32_t *)data->mlx.frame.img->pixels;
+	buf = (uint32_t *)data->mlx.minimap.img->pixels;
 	i = 0;
-	while (i < data->mlx.frame.img->width * data->mlx.frame.img->height)
+	while (i < data->mlx.minimap.img->width * data->mlx.minimap.img->height)
 		buf[i++] = color;
 }
 
