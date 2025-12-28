@@ -23,13 +23,32 @@ void	clear_image(t_data *data)
 		buf[i++] = color;
 }
 
-// cleans previsous image and redraws scene & player
+// updates jump animation state
+static void	update_jump(t_data *data)
+{
+	if (!data->mlx.player.jumping)
+		return ;
+	data->mlx.player.jump_vel -= JUMP_GRAVITY;
+	data->mlx.player.jump_offset += data->mlx.player.jump_vel;
+	if (data->mlx.player.jump_offset > JUMP_MAX)
+	{
+		data->mlx.player.jump_offset = JUMP_MAX;
+		data->mlx.player.jump_vel = 0.0;
+	}
+	if (data->mlx.player.jump_offset <= 0.0)
+	{
+		data->mlx.player.jump_offset = 0.0;
+		data->mlx.player.jump_vel = 0.0;
+		data->mlx.player.jumping = 0;
+	}
+}
+
 // renders one frame of the game
 void	render_frame(t_data *data)
 {
 	clear_image(data);
+	update_jump(data);
 	draw_img_ray(data);
 	draw_minimap(data);
 	draw_player(data);
-	// draw_first_ray(data); // DEBUG ONLY
 }

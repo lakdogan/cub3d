@@ -16,6 +16,9 @@
 # define MINIMAP_BLOCK_SIZE (BLOCK_SIZE / MINIMAP_SCALE)
 # define MINIMAP_VIEW_WIDTH 320
 # define MINIMAP_VIEW_HEIGHT 240
+# define JUMP_VEL 6.0
+# define JUMP_GRAVITY 0.3
+# define JUMP_MAX (HEIGHT / 6.0)
 
 # define NORTH 'N'
 # define EAST 'E'
@@ -57,6 +60,10 @@ typedef struct s_player
 	char				start_view_direction;
 	double				radius;
 	double				pi;
+	double				jump_offset;
+	double				jump_vel;
+	int					jumping;
+	int					jump_pressed;
 }						t_player;
 
 typedef struct s_img
@@ -116,11 +123,14 @@ typedef struct s_vline
 
 typedef struct s_raycol
 {
+	mlx_image_t			*img;
+	int					x;
 	double				camera_x;
 	double				ray_dir_x;
 	double				ray_dir_y;
 	double				dist;
 	int					side;
+	int					jump_offset;
 	uint32_t			color;
 }						t_raycol;
 
