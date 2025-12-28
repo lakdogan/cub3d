@@ -1,6 +1,7 @@
 #include "cub3d.h"
 #include "graphical.h"
 
+// rotates the player view to the left
 void	rotate_left(t_data *data, double old_dir_x, double old_plane_x,
 		double rot)
 {
@@ -14,6 +15,7 @@ void	rotate_left(t_data *data, double old_dir_x, double old_plane_x,
 		+ data->mlx.player.plane_y * cos(-rot);
 }
 
+// rotates the player view to the right
 void	rotate_right(t_data *data, double old_dir_x, double old_plane_x,
 		double rot)
 {

@@ -1,6 +1,7 @@
 #include "cub3d.h"
 #include "graphical.h"
 
+// rotates player when left or right keys are pressed
 void	ft_rotate_player(t_data *data)
 {
 	double	old_dir_x;
@@ -16,6 +17,7 @@ void	ft_rotate_player(t_data *data)
 		rotate_right(data, old_dir_x, old_plane_x, rot);
 }
 
+// moves player based on movement keys
 void	ft_move_player(t_data *data)
 {
 	if (mlx_is_key_down(data->mlx.mlx, MLX_KEY_W))
@@ -28,12 +30,14 @@ void	ft_move_player(t_data *data)
 		move_right_sideways(data);
 }
 
+// handles misc mlx key events
 void	ft_mlx(t_data *data)
 {
 	if (mlx_is_key_down(data->mlx.mlx, MLX_KEY_ESCAPE))
 		mlx_close_window(data->mlx.mlx);
 }
 
+// per-frame hook for input and updates
 void	ft_hook(void *param)
 {
 	t_data	*data;

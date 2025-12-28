@@ -2,12 +2,14 @@
 #include "graphical.h"
 #include <stdio.h>
 
+// centers the minimap image in the window
 void	calculate_the_image_center_position(t_data *data)
 {
 	data->mlx.minimap.posX = (WIDTH - data->mlx.minimap.img->width) / 2;
 	data->mlx.minimap.posY = (HEIGHT - data->mlx.minimap.img->height) / 2;
 }
 
+// computes the minimap position at the top right
 static void	calc_minimap_top_right(t_data *data)
 {
 	int32_t	padding;
@@ -23,6 +25,7 @@ static void	calc_minimap_top_right(t_data *data)
 		data->mlx.minimap.posY = 0;
 }
 
+// places the minimap image on the window
 int32_t	place_minimap_on_window(t_data *data)
 {
 	calc_minimap_top_right(data);
@@ -36,6 +39,7 @@ int32_t	place_minimap_on_window(t_data *data)
 	return (1);
 }
 
+// places the world image on the window
 int32_t	place_world_on_window(t_data *data)
 {
 	calculate_the_image_center_position(data);
@@ -49,6 +53,7 @@ int32_t	place_world_on_window(t_data *data)
 	return (1);
 }
 
+// writes a pixel with bounds checking
 void	put_pixel(mlx_image_t *img, int x, int y, uint32_t color)
 {
 	uint32_t	*px;

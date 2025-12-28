@@ -1,6 +1,7 @@
 #include "cub3d.h"
 #include "graphical.h"
 
+// returns absolute value for int
 static int	ft_abs(int n)
 {
 	if (n < 0)
@@ -8,6 +9,7 @@ static int	ft_abs(int n)
 	return (n);
 }
 
+// draws a pixel if inside the image
 static void	put_pixel_safe(t_line *l)
 {
 	if (l->x0 < 0 || l->y0 < 0 || l->x0 >= (int)l->img->width
@@ -16,6 +18,7 @@ static void	put_pixel_safe(t_line *l)
 	mlx_put_pixel(l->img, l->x0, l->y0, l->col);
 }
 
+// initializes line drawing state
 static void	line_init(t_line *l)
 {
 	l->dx = ft_abs(l->x1 - l->x0);
@@ -29,6 +32,7 @@ static void	line_init(t_line *l)
 	l->err = l->dx - l->dy;
 }
 
+// steps one iteration in bresenham
 static void	line_step(t_line *l)
 {
 	l->e2 = 2 * l->err;
@@ -44,6 +48,7 @@ static void	line_step(t_line *l)
 	}
 }
 
+// draws a line using bresenham algorithm
 void	draw_line_bresenham(t_line *l)
 {
 	line_init(l);

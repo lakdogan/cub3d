@@ -105,6 +105,25 @@ typedef struct s_line
 	uint32_t			col;
 }						t_line;
 
+typedef struct s_vline
+{
+	mlx_image_t			*img;
+	int					x;
+	int					start;
+	int					end;
+	uint32_t			color;
+}						t_vline;
+
+typedef struct s_raycol
+{
+	double				camera_x;
+	double				ray_dir_x;
+	double				ray_dir_y;
+	double				dist;
+	int					side;
+	uint32_t			color;
+}						t_raycol;
+
 // graphical env data;
 typedef struct s_mlx
 {
@@ -123,63 +142,92 @@ typedef struct s_mlx
 // prototype of main data struct
 typedef struct s_data	t_data;
 
-// inits mlx, img, loads window, puts image, 	runs the loops
+// initializes mlx, images, and main loop
 int32_t					mlx_start(t_data *data);
 
 // control
-// movement hooks aswd
+// per-frame input hook
 void					ft_hook(void *param);
 
-// draw player
+// draws player on minimap
 void					draw_player(t_data *data);
 
+// packs rgba into one pixel
 uint32_t				ft_pixel(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
 
-// intis player starting location by x and y && movement speed
+// initializes player defaults
 void					init_player(t_data *data);
 
-// loop
+// main loop callback
 void					game_loop(void *param);
-// redraws player depending on the movement control hooks
 
+// initializes mlx window
 int32_t					init_mlx_window(t_data *data);
+// creates minimap image
 int32_t					init_mlx_minimap_image(t_data *data);
+// creates world image
 int						init_mlx_world_image(t_data *data);
+// places minimap image on window
 int32_t					place_minimap_on_window(t_data *data);
+// places world image on window
 int32_t					place_world_on_window(t_data *data);
 
+// prints fps once per second
 void					get_fps_info(void);
+// renders one frame
 void					render_frame(t_data *data);
 
-void					draw_scene(t_data *data);
+// draws the minimap
+void					draw_minimap(t_data *data);
+// updates minimap view offsets
+void					update_minimap_view(t_data *data);
+// initializes player if not set
+void					init_player_if_needed(t_data *data);
+// clears world image with floor and ceiling
+void					clear_world_image(t_data *data);
+// draws one ray column
+void					draw_column_at(t_data *data, mlx_image_t *img, int x);
+// sets one pixel with bounds check
 void					put_pixel(mlx_image_t *img, int x, int y,
 							uint32_t color);
 
 // player movement calculations
-// moving player along the dir value
+// moves player forward
 void					move_forwards(t_data *data);
+// moves player backward
 void					move_backwards(t_data *data);
-// moving player along the plane value
+// moves player left
 void					move_left_sideways(t_data *data);
+// moves player right
 void					move_right_sideways(t_data *data);
+// attempts a movement with collision checks
+void					try_move(t_data *data, double next_x, double next_y);
 
-// player rotation calculations (changing dir and plane values)
+// rotates player left
 void					rotate_left(t_data *data, double old_dir_x,
 							double old_plane_x, double rot);
+// rotates player right
 void					rotate_right(t_data *data, double old_dir_x,
 							double old_plane_x, double rot);
 
-// ray
+// draws debug rays
 void					draw_first_ray(t_data *data);
+// draws raycasted world
 void					draw_img_ray(t_data *data);
+// casts a ray with dda
 double					cast_ray_dda(t_data *data, double ray_dir_x,
 							double ray_dir_y, int *side);
+// draws a line with bresenham
 void					draw_line_bresenham(t_line *l);
 
+// initializes dda ray data
 void					ray_init(t_data *data, t_ray *r, double ray_dir_x,
 							double ray_dir_y);
 
+// checks bounds for map coordinates
 int						in_bounds(t_data *data, int map_x, int map_y);
+// checks a map cell for a wall
 int						is_wall_at(t_data *data, int map_x, int map_y);
+// checks if a world position hits a wall
 int						is_wall(t_data *data, double px, double py);
 #endif

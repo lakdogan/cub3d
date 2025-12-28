@@ -1,6 +1,8 @@
 #include "cub3d.h"
 #include "graphical.h"
+#include <math.h>
 
+// draws one player pixel if inside the minimap image
 void	print_player_pixel(t_data *data, mlx_image_t *img)
 {
 	if (data->mlx.player.pixel_x >= 0
@@ -13,45 +15,78 @@ void	print_player_pixel(t_data *data, mlx_image_t *img)
 	}
 }
 
-static void	draw_player_pixel_offset(t_data *data, int offset_x, int offset_y)
+// draws a filled circle for the player marker
+static void	draw_player_circle(t_data *data, int base_x, int base_y, int radius)
 {
-	double	pos_x;
-	double	pos_y;
+	int	x;
+	int	y;
 
-	pos_x = data->mlx.player.center_x / (double)BLOCK_SIZE;
-	pos_y = data->mlx.player.center_y / (double)BLOCK_SIZE;
-	data->mlx.player.pixel_x = (int)((pos_x - data->mlx.minimap.view_x)
-			* data->mlx.minimap.tile_size) + offset_x;
-	data->mlx.player.pixel_y = (int)((pos_y - data->mlx.minimap.view_y)
-			* data->mlx.minimap.tile_size) + offset_y;
-	print_player_pixel(data, data->mlx.minimap.img);
-}
-
-static void	draw_player_circle(t_data *data, int radius)
-{
-	int	offset_y;
-	int	offset_x;
-
-	offset_y = -radius;
-	while (offset_y <= radius)
+	y = -radius;
+	while (y <= radius)
 	{
-		offset_x = -radius;
-		while (offset_x <= radius)
+		x = -radius;
+		while (x <= radius)
 		{
-			if (offset_x * offset_x + offset_y
-				* offset_y <= radius * radius)
-				draw_player_pixel_offset(data, offset_x, offset_y);
-			offset_x++;
+			if (x * x + y * y <= radius * radius)
+			{
+				data->mlx.player.pixel_x = base_x + x;
+				data->mlx.player.pixel_y = base_y + y;
+				print_player_pixel(data, data->mlx.minimap.img);
+			}
+			x++;
 		}
-		offset_y++;
+		y++;
 	}
 }
 
+// draws a filled fov slice for direction
+static void	draw_player_fov(t_data *data, int base_x, int base_y, int radius)
+{
+	int		x;
+	int		y;
+	double	cos_limit;
+	double	dot;
+
+	cos_limit = cos(atan(data->mlx.player.field_of_view));
+	cos_limit *= cos_limit;
+	y = -radius;
+	while (y <= radius)
+	{
+		x = -radius;
+		while (x <= radius)
+		{
+			if (x * x + y * y <= radius * radius)
+			{
+				dot = data->mlx.player.dir_x * (double)x
+					+ data->mlx.player.dir_y * (double)y;
+				if (dot > 0.0 && dot * dot >= (x * x + y * y) * cos_limit)
+					put_pixel(data->mlx.minimap.img, base_x + x, base_y + y,
+						data->mlx.player.marker_color);
+			}
+			x++;
+		}
+		y++;
+	}
+}
+
+// draws the player and direction indicator on minimap
 void	draw_player(t_data *data)
 {
-	int	radius;
+	double	pos_x;
+	double	pos_y;
+	int		base_x;
+	int		base_y;
+	int		radius;
 
-	radius = (int)(data->mlx.player.radius
-			* data->mlx.minimap.tile_size / BLOCK_SIZE);
-	draw_player_circle(data, radius);
+	pos_x = data->mlx.player.center_x / (double)BLOCK_SIZE;
+	pos_y = data->mlx.player.center_y / (double)BLOCK_SIZE;
+	base_x = (int)((pos_x - data->mlx.minimap.view_x)
+			* data->mlx.minimap.tile_size);
+	base_y = (int)((pos_y - data->mlx.minimap.view_y)
+			* data->mlx.minimap.tile_size);
+	radius = (int)(data->mlx.player.radius * data->mlx.minimap.tile_size
+			/ BLOCK_SIZE);
+	draw_player_circle(data, base_x, base_y, radius);
+	radius = data->mlx.minimap.tile_size / 4;
+	draw_player_fov(data, base_x, base_y, radius);
 }

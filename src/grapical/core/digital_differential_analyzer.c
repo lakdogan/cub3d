@@ -1,6 +1,7 @@
 #include "cub3d.h"
 #include "graphical.h"
 
+// advances one dda step
 static void	ray_step(t_ray *r)
 {
 	if (r->side_x < r->side_y)
@@ -17,6 +18,7 @@ static void	ray_step(t_ray *r)
 	}
 }
 
+// computes perpendicular wall distance
 static double	ray_get_dist(t_ray *r)
 {
 	if (r->side == 0)
@@ -24,7 +26,9 @@ static double	ray_get_dist(t_ray *r)
 	return (r->side_y - r->delta_y);
 }
 
-double	cast_ray_dda(t_data *data, double ray_dir_x, double ray_dir_y, int *side)
+// casts a ray using dda and returns distance
+double	cast_ray_dda(t_data *data, double ray_dir_x, double ray_dir_y,
+		int *side)
 {
 	t_ray	r;
 
@@ -40,4 +44,3 @@ double	cast_ray_dda(t_data *data, double ray_dir_x, double ray_dir_y, int *side)
 	*side = r.side;
 	return (ray_get_dist(&r));
 }
-

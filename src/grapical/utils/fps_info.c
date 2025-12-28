@@ -2,6 +2,7 @@
 #include "graphical.h"
 #include <stdio.h>
 
+// prints fps once per second to stdout
 void	get_fps_info(void)
 {
 	static double	last_time = 0;

@@ -3,6 +3,7 @@
 #include <math.h>
 
 // player starting position and movement speed
+// initializes player defaults and movement parameters
 void	init_player(t_data *data)
 {
 	data->mlx.player.center_x = 0.0;

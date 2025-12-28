@@ -1,6 +1,7 @@
 #include "cub3d.h"
 #include "graphical.h"
 
+// computes delta distances for dda
 static void	ray_set_deltas(t_ray *r)
 {
 	r->delta_x = 1e30;
@@ -11,6 +12,7 @@ static void	ray_set_deltas(t_ray *r)
 		r->delta_y = fabs(1.0 / r->ray_dir_y);
 }
 
+// sets dda steps and initial side distances
 static void	ray_set_steps_and_sides(t_ray *r)
 {
 	if (r->ray_dir_x < 0.0)
@@ -35,6 +37,7 @@ static void	ray_set_steps_and_sides(t_ray *r)
 	}
 }
 
+// initializes ray values for dda traversal
 void	ray_init(t_data *data, t_ray *r, double ray_dir_x, double ray_dir_y)
 {
 	r->pos_x = data->mlx.player.pos_x;

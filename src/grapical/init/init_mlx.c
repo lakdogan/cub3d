@@ -3,6 +3,7 @@
 #include <stdio.h>
 
 // init mlx window
+// initializes mlx window
 int32_t	init_mlx_window(t_data *data)
 {
 	data->mlx.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true);
@@ -15,6 +16,7 @@ int32_t	init_mlx_window(t_data *data)
 }
 
 // init mlx img
+// creates the minimap image buffer
 int32_t	init_mlx_minimap_image(t_data *data)
 {
 	data->mlx.minimap.img = mlx_new_image(data->mlx.mlx, MINIMAP_VIEW_WIDTH,
@@ -28,6 +30,7 @@ int32_t	init_mlx_minimap_image(t_data *data)
 	return (INIT_SUCCED);
 }
 
+// creates the world image buffer
 int	init_mlx_world_image(t_data *data)
 {
 	data->mlx.world.img = mlx_new_image(data->mlx.mlx, WIDTH, HEIGHT);

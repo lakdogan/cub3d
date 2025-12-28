@@ -1,8 +1,10 @@
 #include "cub3d.h"
 #include "graphical.h"
 
+// draws all rays on the minimap
 void			draw_all_rays(t_data *data, mlx_image_t *minimap);
 
+// casts a single ray and returns distance
 static double	cast_single_ray(t_data *data, double ray_dir_x,
 		double ray_dir_y)
 {
@@ -12,6 +14,7 @@ static double	cast_single_ray(t_data *data, double ray_dir_x,
 	return (cast_ray_dda(data, ray_dir_x, ray_dir_y, &side));
 }
 
+// draws one ray on the minimap
 static void	draw_single_ray(t_data *data, mlx_image_t *minimap,
 		double ray_dir_x, double ray_dir_y)
 {
@@ -40,6 +43,7 @@ static void	draw_single_ray(t_data *data, mlx_image_t *minimap,
 	draw_line_bresenham(&line);
 }
 
+// draws the debug rays on the minimap
 void	draw_first_ray(t_data *data)
 {
 	mlx_image_t	*minimap;
@@ -48,6 +52,7 @@ void	draw_first_ray(t_data *data)
 	draw_all_rays(data, minimap);
 }
 
+// updates player tile position for ray drawing
 void	get_tile_pos(t_data *data)
 {
 	data->mlx.player.pos_x = data->mlx.player.center_x / (double)BLOCK_SIZE;
@@ -56,6 +61,7 @@ void	get_tile_pos(t_data *data)
 	data->mlx.player.map_y = (int)data->mlx.player.pos_y;
 }
 
+// iterates minimap columns and draws rays
 void	draw_all_rays(t_data *data, mlx_image_t *minimap)
 {
 	int		x;
