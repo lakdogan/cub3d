@@ -28,10 +28,14 @@ static void	draw_single_ray(t_data *data, mlx_image_t *minimap,
 	hit_y = data->mlx.player.pos_y + ray_dir_y * dist;
 	col = ft_pixel(255, 255, 0, 255);
 	line.img = minimap;
-	line.x0 = (int)(data->mlx.player.pos_x * BLOCK_SIZE);
-	line.y0 = (int)(data->mlx.player.pos_y * BLOCK_SIZE);
-	line.x1 = (int)(hit_x * BLOCK_SIZE);
-	line.y1 = (int)(hit_y * BLOCK_SIZE);
+	line.x0 = (int)((data->mlx.player.pos_x - data->mlx.minimap.view_x)
+			* data->mlx.minimap.tile_size);
+	line.y0 = (int)((data->mlx.player.pos_y - data->mlx.minimap.view_y)
+			* data->mlx.minimap.tile_size);
+	line.x1 = (int)((hit_x - data->mlx.minimap.view_x)
+			* data->mlx.minimap.tile_size);
+	line.y1 = (int)((hit_y - data->mlx.minimap.view_y)
+			* data->mlx.minimap.tile_size);
 	line.col = col;
 	draw_line_bresenham(&line);
 }

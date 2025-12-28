@@ -12,6 +12,10 @@
 # define INIT_FAILED 0
 
 # define BLOCK_SIZE 32
+# define MINIMAP_SCALE 1
+# define MINIMAP_BLOCK_SIZE (BLOCK_SIZE / MINIMAP_SCALE)
+# define MINIMAP_VIEW_WIDTH 320
+# define MINIMAP_VIEW_HEIGHT 240
 
 # define NORTH 'N'
 # define EAST 'E'
@@ -62,6 +66,9 @@ typedef struct s_img
 	int					height;
 	double				posX;
 	double				posY;
+	int					view_x;
+	int					view_y;
+	int					tile_size;
 }						t_img;
 
 typedef struct s_ray

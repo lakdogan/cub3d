@@ -17,8 +17,8 @@ int32_t	init_mlx_window(t_data *data)
 // init mlx img
 int32_t	init_mlx_minimap_image(t_data *data)
 {
-	data->mlx.minimap.img = mlx_new_image(data->mlx.mlx, data->map.width
-			* BLOCK_SIZE, data->map.height * BLOCK_SIZE);
+	data->mlx.minimap.img = mlx_new_image(data->mlx.mlx, MINIMAP_VIEW_WIDTH,
+			MINIMAP_VIEW_HEIGHT);
 	if (!data->mlx.minimap.img)
 	{
 		mlx_close_window(data->mlx.mlx);

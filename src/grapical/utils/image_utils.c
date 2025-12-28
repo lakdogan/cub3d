@@ -14,7 +14,7 @@ static void	calc_minimap_top_right(t_data *data)
 	int32_t	minimap_width;
 
 	padding = 20;
-	minimap_width = (int32_t)(data->map.width * BLOCK_SIZE);
+	minimap_width = (int32_t)data->mlx.minimap.img->width;
 	data->mlx.minimap.posX = (int32_t)WIDTH - minimap_width - padding;
 	data->mlx.minimap.posY = padding;
 	if (data->mlx.minimap.posX < 0)

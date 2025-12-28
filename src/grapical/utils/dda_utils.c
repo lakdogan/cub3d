@@ -3,6 +3,14 @@
 
 int	is_wall_at(t_data *data, int map_x, int map_y)
 {
+	if (!data->map.grid)
+		return (1);
+	if (map_x < 0 || map_y < 0)
+		return (1);
+	if (map_y >= data->map.height || map_x >= data->map.width)
+		return (1);
+	if (!data->map.grid[map_y] || !data->map.grid[map_y][map_x])
+		return (1);
 	return (data->map.grid[map_y][map_x] == '1');
 }
 
