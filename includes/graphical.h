@@ -19,13 +19,12 @@
 # define JUMP_VEL 6.0
 # define JUMP_GRAVITY 0.3
 # define JUMP_MAX (HEIGHT / 6.0)
+# define MOUSE_SENS 0.001
 
 # define NORTH 'N'
 # define EAST 'E'
 # define SOUTH 'S'
 # define WEST 'W'
-
-# define OFFSET 20
 
 // player data
 typedef struct s_player
@@ -39,8 +38,6 @@ typedef struct s_player
 	double				plane_y;
 	double				rotation_speed;
 	double				field_of_view;
-	double				ray_dir_x;
-	double				ray_dir_y;
 	double				pos_x;
 	double				pos_y;
 
@@ -53,10 +50,7 @@ typedef struct s_player
 	double				speed;
 	int					already_initialized;
 	uint32_t			color;
-	double				view_direction_marker_x;
-	double				view_direction_marker_y;
 	uint32_t			marker_color;
-	int					marker_printed;
 	char				start_view_direction;
 	double				radius;
 	double				pi;
@@ -64,13 +58,16 @@ typedef struct s_player
 	double				jump_vel;
 	int					jumping;
 	int					jump_pressed;
+	double				mouse_x;
+	double				mouse_y;
+	int					mouse_init;
+	int					mouse_locked;
+	int					mouse_toggle;
 }						t_player;
 
 typedef struct s_img
 {
 	mlx_image_t			*img;
-	int					width;
-	int					height;
 	double				posX;
 	double				posY;
 	int					view_x;
@@ -95,22 +92,6 @@ typedef struct s_ray
 	int					side;
 	int					hit;
 }						t_ray;
-
-typedef struct s_line
-{
-	mlx_image_t			*img;
-	int					x0;
-	int					y0;
-	int					x1;
-	int					y1;
-	int					dx;
-	int					dy;
-	int					sx;
-	int					sy;
-	int					err;
-	int					e2;
-	uint32_t			col;
-}						t_line;
 
 typedef struct s_vline
 {
@@ -143,9 +124,6 @@ typedef struct s_mlx
 	t_player			player;
 	t_img				minimap;
 	t_img				world;
-	double				dx;
-	double				dy;
-	double				err;
 
 }						t_mlx;
 
@@ -158,6 +136,14 @@ int32_t					mlx_start(t_data *data);
 // control
 // per-frame input hook
 void					ft_hook(void *param);
+// rotates player from key input
+void					ft_rotate_player(t_data *data);
+// moves player from key input
+void					ft_move_player(t_data *data);
+// handles misc key input
+void					ft_mlx(t_data *data);
+// initializes mouse look hooks
+void					init_mouse_hooks(t_data *data);
 
 // draws player on minimap
 void					draw_player(t_data *data);
@@ -220,15 +206,11 @@ void					rotate_left(t_data *data, double old_dir_x,
 void					rotate_right(t_data *data, double old_dir_x,
 							double old_plane_x, double rot);
 
-// draws debug rays
-void					draw_first_ray(t_data *data);
 // draws raycasted world
 void					draw_img_ray(t_data *data);
 // casts a ray with dda
 double					cast_ray_dda(t_data *data, double ray_dir_x,
 							double ray_dir_y, int *side);
-// draws a line with bresenham
-void					draw_line_bresenham(t_line *l);
 
 // initializes dda ray data
 void					ray_init(t_data *data, t_ray *r, double ray_dir_x,

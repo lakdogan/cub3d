@@ -10,6 +10,7 @@ int32_t	mlx_start(t_data *data)
 	if (!place_world_on_window(data) || !place_minimap_on_window(data))
 		return (ERROR);
 	init_player(data);
+	init_mouse_hooks(data);
 	mlx_loop_hook(data->mlx.mlx, game_loop, data);
 	mlx_loop(data->mlx.mlx);
 	mlx_terminate(data->mlx.mlx);

@@ -13,7 +13,6 @@ void	init_player(t_data *data)
 	data->mlx.player.color = ft_pixel(255, 0, 0, 255);
 	data->mlx.player.marker_color = ft_pixel(255, 255, 0, 255);
 	data->mlx.player.already_initialized = 0;
-	data->mlx.player.marker_printed = 0;
 	data->mlx.player.pi = acos(-1.0);
 	data->mlx.player.rotation_speed = 0.01;
 	data->mlx.player.field_of_view = 0.66;
@@ -21,4 +20,9 @@ void	init_player(t_data *data)
 	data->mlx.player.jump_vel = 0.0;
 	data->mlx.player.jumping = 0;
 	data->mlx.player.jump_pressed = 0;
+	data->mlx.player.mouse_x = 0.0;
+	data->mlx.player.mouse_y = 0.0;
+	data->mlx.player.mouse_init = 0;
+	data->mlx.player.mouse_locked = 1;
+	data->mlx.player.mouse_toggle = 0;
 }
