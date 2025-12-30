@@ -42,6 +42,8 @@ static void	set_cropped_minimap_view(t_data *data)
 	int	view_y;
 
 	tile_size = MINIMAP_BLOCK_SIZE;
+	if (tile_size < 1)
+		tile_size = 1;
 	view_w_tiles = (int)data->mlx.minimap.img->width / tile_size;
 	view_h_tiles = (int)data->mlx.minimap.img->height / tile_size;
 	view_x = data->mlx.player.map_x - view_w_tiles / 2;

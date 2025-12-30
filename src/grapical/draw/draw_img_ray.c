@@ -15,7 +15,13 @@ void	draw_img_ray(t_data *data)
 {
 	mlx_image_t	*img;
 	int			x;
+	int			split;
+	uint32_t	*buf;
 
+	if (!data->mlx.player.already_initialized)
+		init_player_if_needed(data);
+	if (!data->mlx.player.already_initialized)
+		return ;
 	update_player_pos(data);
 	img = data->mlx.world.img;
 	clear_world_image(data);
@@ -25,4 +31,7 @@ void	draw_img_ray(t_data *data)
 		draw_column_at(data, img, x);
 		x++;
 	}
+	split = get_horizon_split(data);
+	buf = (uint32_t *)img->pixels;
+	draw_floor_texture(data, buf, split);
 }

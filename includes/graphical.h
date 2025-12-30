@@ -11,15 +11,17 @@
 # define INIT_SUCCED 1
 # define INIT_FAILED 0
 
-# define BLOCK_SIZE 32
-# define MINIMAP_SCALE 1
+# define BLOCK_SIZE 16
+# define MINIMAP_SCALE 0.5
 # define MINIMAP_BLOCK_SIZE (BLOCK_SIZE / MINIMAP_SCALE)
-# define MINIMAP_VIEW_WIDTH 320
-# define MINIMAP_VIEW_HEIGHT 240
-# define JUMP_VEL 6.0
-# define JUMP_GRAVITY 0.3
-# define JUMP_MAX (HEIGHT / 6.0)
+# define MINIMAP_VIEW_WIDTH 256
+# define MINIMAP_VIEW_HEIGHT 256
+# define JUMP_VEL 12.0
+# define JUMP_GRAVITY 0.5
+# define JUMP_MAX (HEIGHT / 1.5)
 # define MOUSE_SENS 0.001
+# define FLOOR_TEX_REPEAT_X 1
+# define FLOOR_TEX_REPEAT_Y 1
 
 # define NORTH 'N'
 # define EAST 'E'
@@ -93,17 +95,12 @@ typedef struct s_ray
 	int					hit;
 }						t_ray;
 
-typedef struct s_vline
-{
-	mlx_image_t			*img;
-	int					x;
-	int					start;
-	int					end;
-	uint32_t			color;
-}						t_vline;
+// prototype of main data struct
+typedef struct s_data	t_data;
 
 typedef struct s_raycol
 {
+	t_data				*data;
 	mlx_image_t			*img;
 	int					x;
 	double				camera_x;
@@ -115,6 +112,37 @@ typedef struct s_raycol
 	uint32_t			color;
 }						t_raycol;
 
+typedef struct s_floorcast
+{
+	int					width;
+	int					height;
+	int					y;
+	int					split;
+	int					*wall_ends;
+	const uint8_t		*tex;
+	int					tex_w;
+	int					tex_h;
+	double				ray_x0;
+	double				ray_y0;
+	double				ray_x1;
+	double				ray_y1;
+	double				row_dist;
+	double				step_x;
+	double				step_y;
+	double				floor_x;
+	double				floor_y;
+}						t_floorcast;
+
+typedef struct s_walltex
+{
+	const uint8_t		*tex;
+	int					tex_w;
+	int					tex_h;
+	int					tex_x;
+	double				step;
+	double				tex_pos;
+}						t_walltex;
+
 // graphical env data;
 typedef struct s_mlx
 {
@@ -124,11 +152,14 @@ typedef struct s_mlx
 	t_player			player;
 	t_img				minimap;
 	t_img				world;
+	xpm_t				*north_xpm;
+	xpm_t				*south_xpm;
+	xpm_t				*west_xpm;
+	xpm_t				*east_xpm;
+	xpm_t				*floor_xpm;
+	int					*wall_ends;
 
 }						t_mlx;
-
-// prototype of main data struct
-typedef struct s_data	t_data;
 
 // initializes mlx, images, and main loop
 int32_t					mlx_start(t_data *data);
@@ -179,8 +210,15 @@ void					draw_minimap(t_data *data);
 void					update_minimap_view(t_data *data);
 // initializes player if not set
 void					init_player_if_needed(t_data *data);
-// clears world image with floor and ceiling
+// gets the horizon split for jump offset
+int						get_horizon_split(t_data *data);
+// clears world image and draws the sky
 void					clear_world_image(t_data *data);
+// draws textured floor with floor casting
+void					draw_floor_texture(t_data *data, uint32_t *buf,
+							int split);
+// returns texture color for current floor position
+uint32_t				floor_tex_color(t_floorcast *fc);
 // draws one ray column
 void					draw_column_at(t_data *data, mlx_image_t *img, int x);
 // sets one pixel with bounds check
