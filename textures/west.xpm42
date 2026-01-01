@@ -1,71 +1,72 @@
 !XPM42
-64 64 5 1 c
-. #7E7E7EFF
-o #5F5F5FFF
-O #9A9A9AFF
-+ #2E2E2EFF
-# #1A1A1AFF
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
-++++++++########++++++++########++++++++########++++++++########
-....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo
-.OOOO......oooo..OOOO......oooo..OOOO......oooo..OOOO......oooo.
-o..#....o..#....o..#....o..#....o..#....o..#....o..#....o..#....
-....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO
-++++++++########++++++++########++++++++########++++++++########
-########++++++++########++++++++########++++++++########++++++++
-OOOO....oooo....OOOO....oooo....OOOO....oooo....OOOO....oooo....
+64 64 6 1 c
+. #5A3C2AFF
+o #6E4A33FF
+O #8A5F42FF
++ #A37352FF
+# #3A261BFF
+* #4A2F21FF
+################################################################
+ooooooOooooooooO+oooooooOoooooooo+ooooooooOooooooo+OooooooooOooo
+oooOooo***ooOoo+oooooOo***ooooOo+oooooo***ooooooO+ooooo***oooooo
+Oooooo*****ooo+oooOooo*****Oooo+ooooOo*****ooOoo+ooooo*****ooooO
+oooooo*****oo+oOoooooo*****ooo+ooOoooo*****oooo+oooOoo*****oOooo
+oooOoo*****o+ooooooooO*****oo+Oooooooo*****ooo+oOooooo*****oooo+
+Ooooooo***o+ooooooOoooo***oO+oooooooOoo***ooo+ooooooooO***oooo+O
+ooooooOooo+ooooOooooooooOoo+oooooOooooooooOo+ooooooOooooooooO+oo
+################################################################
+......O........O+.......O........+........O.......+O........O...
+...O...***..O..+.....O.***....O.+......***......O+.....***......
+O.....*****...+...O...*****O...+....O.*****..O..+.....*****....O
+......*****..+.O......*****...+..O....*****....+...O..*****.O...
+...O..*****.+........O*****..+O.......*****...+.O.....*****....+
+O......***.+......O....***.O+.......O..***...+........O***....+O
+......O...+....O........O..+.....O........O.+......O........O+..
+################################################################
+ooooooOooooooooO+oooooooOoooooooo+ooooooooOooooooo+OooooooooOooo
+oooOooo***ooOoo+oooooOo***ooooOo+oooooo***ooooooO+ooooo***oooooo
+Oooooo*****ooo+oooOooo*****Oooo+ooooOo*****ooOoo+ooooo*****ooooO
+oooooo*****oo+oOoooooo*****ooo+ooOoooo*****oooo+oooOoo*****oOooo
+oooOoo*****o+ooooooooO*****oo+Oooooooo*****ooo+oOooooo*****oooo+
+Ooooooo***o+ooooooOoooo***oO+oooooooOoo***ooo+ooooooooO***oooo+O
+ooooooOooo+ooooOooooooooOoo+oooooOooooooooOo+ooooooOooooooooO+oo
+################################################################
+......O........O+.......O........+........O.......+O........O...
+...O...***..O..+.....O.***....O.+......***......O+.....***......
+O.....*****...+...O...*****O...+....O.*****..O..+.....*****....O
+......*****..+.O......*****...+..O....*****....+...O..*****.O...
+...O..*****.+........O*****..+O.......*****...+.O.....*****....+
+O......***.+......O....***.O+.......O..***...+........O***....+O
+......O...+....O........O..+.....O........O.+......O........O+..
+################################################################
+ooooooOooooooooO+oooooooOoooooooo+ooooooooOooooooo+OooooooooOooo
+oooOooo***ooOoo+oooooOo***ooooOo+oooooo***ooooooO+ooooo***oooooo
+Oooooo*****ooo+oooOooo*****Oooo+ooooOo*****ooOoo+ooooo*****ooooO
+oooooo*****oo+oOoooooo*****ooo+ooOoooo*****oooo+oooOoo*****oOooo
+oooOoo*****o+ooooooooO*****oo+Oooooooo*****ooo+oOooooo*****oooo+
+Ooooooo***o+ooooooOoooo***oO+oooooooOoo***ooo+ooooooooO***oooo+O
+ooooooOooo+ooooOooooooooOoo+oooooOooooooooOo+ooooooOooooooooO+oo
+################################################################
+......O........O+.......O........+........O.......+O........O...
+...O...***..O..+.....O.***....O.+......***......O+.....***......
+O.....*****...+...O...*****O...+....O.*****..O..+.....*****....O
+......*****..+.O......*****...+..O....*****....+...O..*****.O...
+...O..*****.+........O*****..+O.......*****...+.O.....*****....+
+O......***.+......O....***.O+.......O..***...+........O***....+O
+......O...+....O........O..+.....O........O.+......O........O+..
+################################################################
+ooooooOooooooooO+oooooooOoooooooo+ooooooooOooooooo+OooooooooOooo
+oooOooo***ooOoo+oooooOo***ooooOo+oooooo***ooooooO+ooooo***oooooo
+Oooooo*****ooo+oooOooo*****Oooo+ooooOo*****ooOoo+ooooo*****ooooO
+oooooo*****oo+oOoooooo*****ooo+ooOoooo*****oooo+oooOoo*****oOooo
+oooOoo*****o+ooooooooO*****oo+Oooooooo*****ooo+oOooooo*****oooo+
+Ooooooo***o+ooooooOoooo***oO+oooooooOoo***ooo+ooooooooO***oooo+O
+ooooooOooo+ooooOooooooooOoo+oooooOooooooooOo+ooooooOooooooooO+oo
+################################################################
+......O........O+.......O........+........O.......+O........O...
+...O...***..O..+.....O.***....O.+......***......O+.....***......
+O.....*****...+...O...*****O...+....O.*****..O..+.....*****....O
+......*****..+.O......*****...+..O....*****....+...O..*****.O...
+...O..*****.+........O*****..+O.......*****...+.O.....*****....+
+O......***.+......O....***.O+.......O..***...+........O***....+O
+......O...+....O........O..+.....O........O.+......O........O+..
