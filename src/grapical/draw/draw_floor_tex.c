@@ -7,10 +7,10 @@ static int	set_floor_row(t_data *data, t_floorcast *fc)
 	double	p;
 	double	pos_z;
 
-	p = (double)(fc->y - fc->height / 2 - data->mlx.player.jump_offset);
+	p = (double)(fc->y - fc->height / 2);
 	if (p == 0.0)
 		return (0);
-	pos_z = 0.5 * (double)fc->height;
+	pos_z = 0.5 * (double)fc->height + data->mlx.player.jump_offset;
 	fc->row_dist = pos_z / p;
 	fc->step_x = fc->row_dist * (fc->ray_x1 - fc->ray_x0) / (double)fc->width;
 	fc->step_y = fc->row_dist * (fc->ray_y1 - fc->ray_y0) / (double)fc->width;

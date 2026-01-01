@@ -7,7 +7,7 @@ static uint32_t	get_sky_color(void)
 	return (ft_pixel(135, 206, 235, 255));
 }
 
-static uint32_t	get_sky_tex_color(t_data *data, int x, int y, int split)
+static uint32_t	get_sky_tex_color(t_data *data, int x, int y)
 {
 	const uint8_t	*tex;
 	int				tx;
@@ -15,21 +15,20 @@ static uint32_t	get_sky_tex_color(t_data *data, int x, int y, int split)
 	int				idx;
 
 	tex = data->mlx.sky_xpm->texture.pixels;
-	tx = (x * (int)data->mlx.sky_xpm->texture.width)
-		/ (int)data->mlx.world.img->width;
-	ty = (y * (int)data->mlx.sky_xpm->texture.height) / split;
+	tx = x % (int)data->mlx.sky_xpm->texture.width;
+	ty = y % (int)data->mlx.sky_xpm->texture.height;
 	idx = (ty * (int)data->mlx.sky_xpm->texture.width + tx) * 4;
 	return (ft_pixel(tex[idx], tex[idx + 1], tex[idx + 2], tex[idx + 3]));
 }
 
-// computes the horizon split with jump offset
+// computes the horizon split
 int	get_horizon_split(t_data *data)
 {
 	int	split;
 	int	height;
 
 	height = (int)data->mlx.world.img->height;
-	split = (int)(height / 2 + data->mlx.player.jump_offset);
+	split = height / 2;
 	if (split < 0)
 		return (0);
 	if (split > height)
@@ -53,7 +52,7 @@ static void	fill_sky(t_data *data, uint32_t *buf, int split)
 		while (x < width)
 		{
 			if (data->mlx.sky_xpm)
-				color = get_sky_tex_color(data, x, y, split);
+				color = get_sky_tex_color(data, x, y);
 			else
 				color = get_sky_color();
 			buf[y * width + x] = color;

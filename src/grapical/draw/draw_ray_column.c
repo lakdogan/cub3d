@@ -31,6 +31,14 @@ static double	get_wall_x(t_data *data, int side, double dist,
 	return (wall_x);
 }
 
+// computes per-column jump offset based on distance
+static int	get_jump_offset(t_data *data, double dist)
+{
+	if (dist <= 0.0)
+		return (0);
+	return ((int)(data->mlx.player.jump_offset / dist));
+}
+
 // initializes wall texture sampling values
 static int	init_walltex(t_raycol *rc, int start, int end, t_walltex *wt)
 {
@@ -142,6 +150,6 @@ void	draw_column_at(t_data *data, mlx_image_t *img, int x)
 		* rc.camera_x;
 	rc.side = 0;
 	rc.dist = cast_ray_dda(data, rc.ray_dir_x, rc.ray_dir_y, &rc.side);
-	rc.jump_offset = (int)data->mlx.player.jump_offset;
+	rc.jump_offset = get_jump_offset(data, rc.dist);
 	draw_ray_column(&rc);
 }

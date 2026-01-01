@@ -211,7 +211,7 @@ void					draw_minimap(t_data *data);
 void					update_minimap_view(t_data *data);
 // initializes player if not set
 void					init_player_if_needed(t_data *data);
-// gets the horizon split for jump offset
+// gets the horizon split
 int						get_horizon_split(t_data *data);
 // clears world image and draws the sky
 void					clear_world_image(t_data *data);
