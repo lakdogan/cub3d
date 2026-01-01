@@ -195,6 +195,21 @@ int32_t					init_mlx_window(t_data *data);
 int32_t					init_mlx_minimap_image(t_data *data);
 // creates world image
 int						init_mlx_world_image(t_data *data);
+// loads floor texture
+int						load_floor_tex(t_data *data);
+// loads sky texture
+int						load_sky_tex(t_data *data);
+// frees wall textures
+void					cleanup_wall_tex(t_data *data);
+// frees world textures
+void					cleanup_world_tex(t_data *data);
+// loads one wall texture
+int						load_wall_tex(xpm_t **dst, const char *path,
+							const char *label);
+// loads all wall textures
+int						load_wall_textures(t_data *data);
+// allocates wall end buffer
+int						alloc_wall_ends(t_data *data);
 // places minimap image on window
 int32_t					place_minimap_on_window(t_data *data);
 // places world image on window
@@ -215,8 +230,19 @@ void					init_player_if_needed(t_data *data);
 int						get_horizon_split(t_data *data);
 // clears world image and draws the sky
 void					clear_world_image(t_data *data);
+// returns sky color
+uint32_t				get_sky_color(void);
+// returns sky texture color for given pixel
+uint32_t				get_sky_tex_color(t_data *data, int x, int y);
+// fills sky pixels above horizon
+void					fill_sky(t_data *data, uint32_t *buf, int split);
+// resets wall end markers for floor drawing
+void					reset_wall_ends(t_data *data);
 // draws textured floor with floor casting
 void					draw_floor_texture(t_data *data, uint32_t *buf,
+							int split);
+// draws solid floor when texture is missing
+void					draw_floor_fallback(t_data *data, uint32_t *buf,
 							int split);
 // returns texture color for current floor position
 uint32_t				floor_tex_color(t_floorcast *fc);
