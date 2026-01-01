@@ -157,6 +157,7 @@ typedef struct s_mlx
 	xpm_t				*west_xpm;
 	xpm_t				*east_xpm;
 	xpm_t				*floor_xpm;
+	xpm_t				*sky_xpm;
 	int					*wall_ends;
 
 }						t_mlx;
