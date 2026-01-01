@@ -19,6 +19,40 @@ static int	set_floor_row(t_data *data, t_floorcast *fc)
 	return (1);
 }
 
+// returns fallback floor color
+static uint32_t	get_floor_color(void)
+{
+	return (ft_pixel(80, 70, 60, 255));
+}
+
+// draws a solid floor when texture is missing
+static void	draw_floor_fallback(t_data *data, uint32_t *buf, int split)
+{
+	int			x;
+	int			y;
+	int			width;
+	int			*wall_ends;
+	uint32_t	color;
+
+	wall_ends = data->mlx.wall_ends;
+	if (!wall_ends)
+		return ;
+	width = (int)data->mlx.world.img->width;
+	color = get_floor_color();
+	y = split;
+	while (y < (int)data->mlx.world.img->height)
+	{
+		x = 0;
+		while (x < width)
+		{
+			if (y > wall_ends[x])
+				buf[y * width + x] = color;
+			x++;
+		}
+		y++;
+	}
+}
+
 // draws one floor row using the current floorcast values
 static void	draw_floor_row(t_floorcast *fc, uint32_t *buf)
 {
@@ -63,6 +97,11 @@ void	draw_floor_texture(t_data *data, uint32_t *buf, int split)
 {
 	t_floorcast	fc;
 
+	if (!data->mlx.floor_xpm)
+	{
+		draw_floor_fallback(data, buf, split);
+		return ;
+	}
 	init_floorcast(data, &fc, split);
 	while (fc.y < fc.height)
 	{

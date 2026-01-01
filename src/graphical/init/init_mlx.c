@@ -36,12 +36,7 @@ static int	load_floor_tex(t_data *data)
 {
 	data->mlx.floor_xpm = mlx_load_xpm42("textures/floor.xpm42");
 	if (!data->mlx.floor_xpm)
-	{
-		mlx_delete_image(data->mlx.mlx, data->mlx.world.img);
-		mlx_close_window(data->mlx.mlx);
 		printf("Floor: %s\n", mlx_strerror(mlx_errno));
-		return (INIT_FAILED);
-	}
 	return (INIT_SUCCED);
 }
 
@@ -49,13 +44,7 @@ static int	load_sky_tex(t_data *data)
 {
 	data->mlx.sky_xpm = mlx_load_xpm42("textures/ceiling.xpm42");
 	if (!data->mlx.sky_xpm)
-	{
-		mlx_delete_xpm42(data->mlx.floor_xpm);
-		mlx_delete_image(data->mlx.mlx, data->mlx.world.img);
-		mlx_close_window(data->mlx.mlx);
 		printf("Sky: %s\n", mlx_strerror(mlx_errno));
-		return (INIT_FAILED);
-	}
 	return (INIT_SUCCED);
 }
 
@@ -83,10 +72,7 @@ static int	load_wall_tex(xpm_t **dst, const char *path, const char *label)
 {
 	*dst = mlx_load_xpm42(path);
 	if (!*dst)
-	{
 		printf("%s: %s\n", label, mlx_strerror(mlx_errno));
-		return (INIT_FAILED);
-	}
 	return (INIT_SUCCED);
 }
 

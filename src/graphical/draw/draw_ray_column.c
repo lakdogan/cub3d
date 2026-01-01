@@ -31,6 +31,36 @@ static double	get_wall_x(t_data *data, int side, double dist,
 	return (wall_x);
 }
 
+// picks fallback wall color when texture is missing
+static uint32_t	get_wall_fallback_color(int side, double ray_dir_x,
+		double ray_dir_y)
+{
+	if (side == 0)
+	{
+		if (ray_dir_x > 0.0)
+			return (ft_pixel(200, 60, 60, 255));
+		return (ft_pixel(60, 200, 60, 255));
+	}
+	if (ray_dir_y > 0.0)
+		return (ft_pixel(60, 60, 200, 255));
+	return (ft_pixel(200, 200, 60, 255));
+}
+
+// draws a solid wall column
+static void	draw_fallback_column(t_raycol *rc, int start, int end)
+{
+	uint32_t	color;
+	int			y;
+
+	color = get_wall_fallback_color(rc->side, rc->ray_dir_x, rc->ray_dir_y);
+	y = start;
+	while (y <= end)
+	{
+		put_pixel(rc->img, rc->x, y, color);
+		y++;
+	}
+}
+
 // computes per-column jump offset based on distance
 static int	get_jump_offset(t_data *data, double dist)
 {
@@ -66,37 +96,45 @@ static int	init_walltex(t_raycol *rc, int start, int end, t_walltex *wt)
 	return (1);
 }
 
+// draws textured wall pixels
+static void	draw_tex_pixels(t_raycol *rc, t_walltex *wt, int start, int end)
+{
+	int			y;
+	int			ty;
+	int			idx;
+	double		raw_start;
+
+	raw_start = -((double)HEIGHT / rc->dist) / 2.0;
+	raw_start += (double)HEIGHT / 2.0 + 0.5 + rc->jump_offset;
+	wt->tex_pos = (start - raw_start) * wt->step;
+	y = start;
+	while (y <= end)
+	{
+		ty = (int)wt->tex_pos;
+		if (ty < 0)
+			ty = 0;
+		if (ty >= wt->tex_h)
+			ty = wt->tex_h - 1;
+		idx = (ty * wt->tex_w + wt->tex_x) * 4;
+		put_pixel(rc->img, rc->x, y, ft_pixel(wt->tex[idx],
+				wt->tex[idx + 1], wt->tex[idx + 2],
+				wt->tex[idx + 3]));
+		wt->tex_pos += wt->step;
+		y++;
+	}
+}
+
 // draws a textured wall slice
 static void	draw_tex_column(t_raycol *rc, int start, int end)
 {
 	t_walltex	wt;
-	int			y;
-	int			ty;
-	int			idx;
-	double		line_height;
-	double		raw_start;
 
 	if (!init_walltex(rc, start, end, &wt))
-		return ;
-	line_height = (double)HEIGHT / rc->dist;
-	raw_start = -line_height / 2.0 + (double)HEIGHT / 2.0 + 0.5;
-	raw_start += rc->jump_offset;
-	wt.tex_pos = (start - raw_start) * wt.step;
-	y = start;
-	while (y <= end)
 	{
-		ty = (int)wt.tex_pos;
-		if (ty < 0)
-			ty = 0;
-		if (ty >= wt.tex_h)
-			ty = wt.tex_h - 1;
-		idx = (ty * wt.tex_w + wt.tex_x) * 4;
-		put_pixel(rc->img, rc->x, y, ft_pixel(wt.tex[idx],
-				wt.tex[idx + 1], wt.tex[idx + 2],
-				wt.tex[idx + 3]));
-		wt.tex_pos += wt.step;
-		y++;
+		draw_fallback_column(rc, start, end);
+		return ;
 	}
+	draw_tex_pixels(rc, &wt, start, end);
 }
 
 // computes the screen slice limits for the ray
