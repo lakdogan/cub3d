@@ -19,9 +19,28 @@
 # define JUMP_VEL 24.0
 # define JUMP_GRAVITY 1
 # define JUMP_MAX (HEIGHT / 2)
-# define MOUSE_SENS 0.001
+# define MOUSE_SENS 0.0004
 # define FLOOR_TEX_REPEAT_X 1
 # define FLOOR_TEX_REPEAT_Y 1
+# define WEAPON_FRAMES 4
+# define DOOR_FRAMES 8
+# define DOOR_OVERLAYS 4
+# define DOOR_ANIM_DELAY 6
+# define DOOR_CLOSED '2'
+# define DOOR_OPENING '3'
+# define DOOR_LAST '9'
+# define DOOR_STATE_CLOSED 0
+# define DOOR_STATE_OPENING 1
+# define DOOR_STATE_OPEN 2
+# define DOOR_STATE_CLOSING 3
+# define DOOR_SPEED 0.04
+# define WEAPON_OFFSET_X 120
+# define WEAPON_OFFSET_Y 100
+# define WEAPON_SCALE 50
+# define WEAPON_SWING_FRAMES 8
+# define WEAPON_SWING_MAX_X -60
+# define WEAPON_SWING_MAX_Y -80
+# define WEAPON_IDLE_DELAY 8
 
 # define NORTH 'N'
 # define EAST 'E'
@@ -60,6 +79,12 @@ typedef struct s_player
 	double				jump_vel;
 	int					jumping;
 	int					jump_pressed;
+	int					swing_frame;
+	int					swinging;
+	int					swing_pressed;
+	int					idle_frame;
+	int					idle_tick;
+	int					door_pressed;
 	double				mouse_x;
 	double				mouse_y;
 	int					mouse_init;
@@ -110,6 +135,14 @@ typedef struct s_raycol
 	int					side;
 	int					jump_offset;
 	uint32_t			color;
+	int					skip_alpha;
+	int					map_x;
+	int					map_y;
+	int					door_count;
+	int					door_side_list[DOOR_OVERLAYS];
+	int					door_map_x_list[DOOR_OVERLAYS];
+	int					door_map_y_list[DOOR_OVERLAYS];
+	double				door_dist_list[DOOR_OVERLAYS];
 }						t_raycol;
 
 typedef struct s_floorcast
@@ -143,6 +176,16 @@ typedef struct s_walltex
 	double				tex_pos;
 }						t_walltex;
 
+typedef struct s_weapon_draw
+{
+	t_data				*data;
+	mlx_texture_t		*tex;
+	int					off_x;
+	int					off_y;
+	int					draw_w;
+	int					draw_h;
+}						t_weapon_draw;
+
 // graphical env data;
 typedef struct s_mlx
 {
@@ -158,7 +201,15 @@ typedef struct s_mlx
 	xpm_t				*east_xpm;
 	xpm_t				*floor_xpm;
 	xpm_t				*sky_xpm;
+	mlx_texture_t		*weapon_tex[WEAPON_FRAMES];
+	xpm_t				*door_xpm[DOOR_FRAMES];
 	int					*wall_ends;
+	int					*door_hits;
+	int					*door_side;
+	int					*door_map_x;
+	int					*door_map_y;
+	double				*door_dist;
+	int					door_anim_tick;
 
 }						t_mlx;
 
@@ -199,6 +250,10 @@ int						init_mlx_world_image(t_data *data);
 int						load_floor_tex(t_data *data);
 // loads sky texture
 int						load_sky_tex(t_data *data);
+// loads weapon texture
+int						load_weapon_tex(t_data *data);
+// loads door textures
+int						load_door_textures(t_data *data);
 // frees wall textures
 void					cleanup_wall_tex(t_data *data);
 // frees world textures
@@ -244,6 +299,26 @@ void					draw_floor_texture(t_data *data, uint32_t *buf,
 // draws solid floor when texture is missing
 void					draw_floor_fallback(t_data *data, uint32_t *buf,
 							int split);
+// draws weapon overlay
+void					draw_weapon(t_data *data);
+// draws open doors over the world
+void					draw_door_overlay(t_data *data);
+// initializes door state tables
+int						init_doors(t_data *data);
+// frees door state tables
+void					free_doors(t_data *data);
+// updates door animation frames
+void					update_doors(t_data *data);
+// returns door state at map cell
+int						door_state(t_data *data, int map_x, int map_y);
+// sets door state at map cell
+void					set_door_state(t_data *data, int map_x,
+							int map_y, int state);
+// returns door offset at map cell
+double					door_offset(t_data *data, int map_x, int map_y);
+// sets door offset at map cell
+void					set_door_offset(t_data *data, int map_x,
+							int map_y, double offset);
 // returns texture color for current floor position
 uint32_t				floor_tex_color(t_floorcast *fc);
 // draws one ray column
@@ -274,8 +349,7 @@ void					rotate_right(t_data *data, double old_dir_x,
 // draws raycasted world
 void					draw_img_ray(t_data *data);
 // casts a ray with dda
-double					cast_ray_dda(t_data *data, double ray_dir_x,
-							double ray_dir_y, int *side);
+double					cast_ray_dda(t_data *data, t_raycol *rc);
 
 // initializes dda ray data
 void					ray_init(t_data *data, t_ray *r, double ray_dir_x,

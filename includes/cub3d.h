@@ -62,6 +62,8 @@ typedef struct s_map
 	char		**grid;
 	int			width;
 	int			height;
+	char		*door_state;
+	double		*door_offset;
 }				t_map;
 
 typedef struct s_data
