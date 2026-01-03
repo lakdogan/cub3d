@@ -47,21 +47,56 @@ static void	draw_ray_column(t_raycol *rc)
 	draw_tex_column(rc, start, end);
 }
 
+static void	init_raycol(t_data *data, mlx_image_t *img, t_raycol *rc, int x)
+{
+	rc->data = data;
+	rc->img = img;
+	rc->x = x;
+	rc->camera_x = 2.0 * x / (double)img->width - 1.0;
+	rc->ray_dir_x = data->mlx.player.dir_x + data->mlx.player.plane_x
+		* rc->camera_x;
+	rc->ray_dir_y = data->mlx.player.dir_y + data->mlx.player.plane_y
+		* rc->camera_x;
+	rc->side = 0;
+	rc->map_x = -1;
+	rc->map_y = -1;
+	rc->door_count = 0;
+	rc->skip_alpha = 0;
+}
+
+static int	get_door_idx(int x, int i)
+{
+	return (x * DOOR_OVERLAYS + i);
+}
+
+static void	store_door_hits(t_data *data, t_raycol *rc, int x)
+{
+	int	i;
+	int	idx;
+
+	if (!data->mlx.door_hits)
+		return ;
+	data->mlx.door_hits[x] = rc->door_count;
+	i = 0;
+	while (i < rc->door_count)
+	{
+		idx = get_door_idx(x, i);
+		data->mlx.door_dist[idx] = rc->door_dist_list[i];
+		data->mlx.door_side[idx] = rc->door_side_list[i];
+		data->mlx.door_map_x[idx] = rc->door_map_x_list[i];
+		data->mlx.door_map_y[idx] = rc->door_map_y_list[i];
+		i++;
+	}
+}
+
 // casts a ray for one screen column
 void	draw_column_at(t_data *data, mlx_image_t *img, int x)
 {
 	t_raycol	rc;
 
-	rc.data = data;
-	rc.img = img;
-	rc.x = x;
-	rc.camera_x = 2.0 * x / (double)img->width - 1.0;
-	rc.ray_dir_x = data->mlx.player.dir_x + data->mlx.player.plane_x
-		* rc.camera_x;
-	rc.ray_dir_y = data->mlx.player.dir_y + data->mlx.player.plane_y
-		* rc.camera_x;
-	rc.side = 0;
-	rc.dist = cast_ray_dda(data, rc.ray_dir_x, rc.ray_dir_y, &rc.side);
+	init_raycol(data, img, &rc, x);
+	rc.dist = cast_ray_dda(data, &rc);
 	rc.jump_offset = get_jump_offset(data, rc.dist);
 	draw_ray_column(&rc);
+	store_door_hits(data, &rc, x);
 }

@@ -4,9 +4,28 @@
 
 void	draw_fallback_column(t_raycol *rc, int start, int end);
 
+static xpm_t	*pick_door_xpm(t_raycol *rc)
+{
+	char	c;
+
+	if (!rc->data->map.grid)
+		return (NULL);
+	if (!in_bounds(rc->data, rc->map_x, rc->map_y))
+		return (NULL);
+	c = rc->data->map.grid[rc->map_y][rc->map_x];
+	if (c != DOOR_CLOSED)
+		return (NULL);
+	return (rc->data->mlx.door_xpm[0]);
+}
+
 // picks the wall texture based on ray direction
 static xpm_t	*pick_wall_xpm(t_raycol *rc)
 {
+	xpm_t	*door;
+
+	door = pick_door_xpm(rc);
+	if (door)
+		return (door);
 	if (rc->side == 0)
 	{
 		if (rc->ray_dir_x > 0.0)
@@ -77,9 +96,10 @@ static void	draw_tex_pixels(t_raycol *rc, t_walltex *wt, int start, int end)
 		if (ty >= wt->tex_h)
 			ty = wt->tex_h - 1;
 		idx = (ty * wt->tex_w + wt->tex_x) * 4;
-		put_pixel(rc->img, rc->x, y, ft_pixel(wt->tex[idx],
-				wt->tex[idx + 1], wt->tex[idx + 2],
-				wt->tex[idx + 3]));
+		if (!rc->skip_alpha || wt->tex[idx + 3] != 0)
+			put_pixel(rc->img, rc->x, y, ft_pixel(wt->tex[idx],
+					wt->tex[idx + 1], wt->tex[idx + 2],
+					wt->tex[idx + 3]));
 		wt->tex_pos += wt->step;
 		y++;
 	}

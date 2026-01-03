@@ -41,6 +41,8 @@ static void	draw_minimap_row(t_data *data, int y)
 			+ y][data->mlx.minimap.view_x + x];
 		if (c == '1')
 			draw_tile(data, y, x, 0xFF555555);
+		else if (c == DOOR_CLOSED)
+			draw_tile(data, y, x, 0xFF7A4A2A);
 		else
 			draw_tile(data, y, x, 0xFF222222);
 		x++;

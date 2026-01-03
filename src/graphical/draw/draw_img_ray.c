@@ -34,4 +34,5 @@ void	draw_img_ray(t_data *data)
 	split = get_horizon_split(data);
 	buf = (uint32_t *)img->pixels;
 	draw_floor_texture(data, buf, split);
+	draw_door_overlay(data);
 }
