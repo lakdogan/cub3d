@@ -4,6 +4,8 @@
 // checks a map cell for a wall with bounds safety
 int	is_wall_at(t_data *data, int map_x, int map_y)
 {
+	char	c;
+
 	if (!data->map.grid)
 		return (1);
 	if (map_x < 0 || map_y < 0)
@@ -12,7 +14,13 @@ int	is_wall_at(t_data *data, int map_x, int map_y)
 		return (1);
 	if (!data->map.grid[map_y] || !data->map.grid[map_y][map_x])
 		return (1);
-	return (data->map.grid[map_y][map_x] == '1');
+	c = data->map.grid[map_y][map_x];
+	if (c == '1')
+		return (1);
+	if (c == DOOR_CLOSED
+		&& door_state(data, map_x, map_y) != DOOR_STATE_OPEN)
+		return (1);
+	return (0);
 }
 
 // verifies map coordinates are inside the grid

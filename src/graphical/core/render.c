@@ -43,12 +43,41 @@ static void	update_jump(t_data *data)
 	}
 }
 
+static void	update_weapon_swing(t_data *data)
+{
+	if (!data->mlx.player.swinging)
+		return ;
+	data->mlx.player.swing_frame++;
+	if (data->mlx.player.swing_frame >= WEAPON_SWING_FRAMES)
+	{
+		data->mlx.player.swing_frame = 0;
+		data->mlx.player.swinging = 0;
+	}
+}
+
+static void	update_weapon_idle(t_data *data)
+{
+	if (data->mlx.player.swinging)
+		return ;
+	data->mlx.player.idle_tick++;
+	if (data->mlx.player.idle_tick < WEAPON_IDLE_DELAY)
+		return ;
+	data->mlx.player.idle_tick = 0;
+	data->mlx.player.idle_frame++;
+	if (data->mlx.player.idle_frame >= WEAPON_FRAMES)
+		data->mlx.player.idle_frame = 0;
+}
+
 // renders one frame of the game
 void	render_frame(t_data *data)
 {
 	clear_image(data);
 	update_jump(data);
+	update_doors(data);
 	draw_img_ray(data);
+	draw_weapon(data);
+	update_weapon_swing(data);
+	update_weapon_idle(data);
 	draw_minimap(data);
 	draw_player(data);
 }
