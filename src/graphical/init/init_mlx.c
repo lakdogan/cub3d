@@ -1,3 +1,4 @@
+
 #include "cub3d.h"
 #include "graphical.h"
 #include <stdio.h>
@@ -30,6 +31,7 @@ int32_t	init_mlx_minimap_image(t_data *data)
 	return (INIT_SUCCED);
 }
 
+// init_world_textures
 static int	init_world_textures(t_data *data)
 {
 	data->mlx.floor_xpm = NULL;
@@ -40,6 +42,8 @@ static int	init_world_textures(t_data *data)
 	if (load_sky_tex(data) == INIT_FAILED)
 		return (INIT_FAILED);
 	if (load_weapon_tex(data) == INIT_FAILED)
+		return (INIT_FAILED);
+	if (load_zombie_textures(data) == INIT_FAILED)
 		return (INIT_FAILED);
 	if (load_door_textures(data) == INIT_FAILED)
 		return (INIT_FAILED);

@@ -1,0 +1,48 @@
+
+#include "cub3d.h"
+#include "graphical.h"
+
+// zombie_reset_motion
+static void	zombie_reset_motion(t_zombie *z)
+{
+	z->center_x = 0.0;
+	z->center_y = 0.0;
+	z->speed = ZOMBIE_SPEED;
+	z->radius = ZOMBIE_RADIUS;
+	z->bob_phase = 0.0;
+}
+
+// zombie_reset_state
+static void	zombie_reset_state(t_zombie *z)
+{
+	z->frame = 0;
+	z->anim_tick = 0;
+	z->dir = 0;
+	z->active = 0;
+	z->hits = 0;
+	z->dying = 0;
+	z->death_frame = 0;
+	z->death_tick = 0;
+	z->death_done = 0;
+}
+
+// zombie_reset_path
+static void	zombie_reset_path(t_zombie *z)
+{
+	z->path_tick = 0;
+	z->target_x = -1;
+	z->target_y = -1;
+	z->last_player_x = -1;
+	z->last_player_y = -1;
+	z->dist_size = 0;
+	z->dist = NULL;
+	z->queue = NULL;
+}
+
+// zombie_reset_all
+void	zombie_reset_all(t_zombie *z)
+{
+	zombie_reset_motion(z);
+	zombie_reset_state(z);
+	zombie_reset_path(z);
+}

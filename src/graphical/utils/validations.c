@@ -4,8 +4,8 @@
 // checks if a world position hits a wall tile
 int	is_wall(t_data *data, double px, double py)
 {
-	int	map_x;
-	int	map_y;
+	int		map_x;
+	int		map_y;
 	char	c;
 
 	map_x = (int)(px / (double)BLOCK_SIZE);
@@ -17,8 +17,7 @@ int	is_wall(t_data *data, double px, double py)
 	c = data->map.grid[map_y][map_x];
 	if (c == '1')
 		return (1);
-	if (c == DOOR_CLOSED
-		&& door_state(data, map_x, map_y) != DOOR_STATE_OPEN)
+	if (c == DOOR_CLOSED && door_state(data, map_x, map_y) != DOOR_STATE_OPEN)
 		return (1);
 	return (0);
 }
