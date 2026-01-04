@@ -1,0 +1,35 @@
+
+#include "cub3d.h"
+#include "graphical.h"
+#include <stdio.h>
+
+// load_wall_tex
+int	load_wall_tex(xpm_t **dst, const char *path, const char *label)
+{
+	*dst = mlx_load_xpm42(path);
+	if (!*dst)
+		printf("%s: %s\n", label, mlx_strerror(mlx_errno));
+	return (INIT_SUCCED);
+}
+
+// load_wall_textures
+int	load_wall_textures(t_data *data)
+{
+	data->mlx.north_xpm = NULL;
+	data->mlx.south_xpm = NULL;
+	data->mlx.west_xpm = NULL;
+	data->mlx.east_xpm = NULL;
+	if (load_wall_tex(&data->mlx.north_xpm,
+			data->mlx.north_xpm_path, "North") == INIT_FAILED)
+		return (INIT_FAILED);
+	if (load_wall_tex(&data->mlx.south_xpm,
+			data->mlx.south_xpm_path, "South") == INIT_FAILED)
+		return (INIT_FAILED);
+	if (load_wall_tex(&data->mlx.west_xpm,
+			data->mlx.west_xpm_path, "West") == INIT_FAILED)
+		return (INIT_FAILED);
+	if (load_wall_tex(&data->mlx.east_xpm,
+			data->mlx.east_xpm_path, "East") == INIT_FAILED)
+		return (INIT_FAILED);
+	return (INIT_SUCCED);
+}

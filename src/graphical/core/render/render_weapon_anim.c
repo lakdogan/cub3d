@@ -1,0 +1,30 @@
+
+#include "cub3d.h"
+#include "graphical.h"
+
+// update_weapon_swing
+void	update_weapon_swing(t_data *data)
+{
+	if (!data->mlx.player.swinging)
+		return ;
+	data->mlx.player.swing_frame++;
+	if (data->mlx.player.swing_frame >= WEAPON_SWING_FRAMES)
+	{
+		data->mlx.player.swing_frame = 0;
+		data->mlx.player.swinging = 0;
+	}
+}
+
+// update_weapon_idle
+void	update_weapon_idle(t_data *data)
+{
+	if (data->mlx.player.swinging)
+		return ;
+	data->mlx.player.idle_tick++;
+	if (data->mlx.player.idle_tick < WEAPON_IDLE_DELAY)
+		return ;
+	data->mlx.player.idle_tick = 0;
+	data->mlx.player.idle_frame++;
+	if (data->mlx.player.idle_frame >= WEAPON_FRAMES)
+		data->mlx.player.idle_frame = 0;
+}

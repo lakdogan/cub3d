@@ -1,0 +1,29 @@
+
+#include "cub3d.h"
+#include "graphical.h"
+#include <stdio.h>
+
+// load_door_frame
+static int	load_door_frame(t_data *data, int idx, const char *path)
+{
+	data->mlx.door_xpm[idx] = mlx_load_xpm42(path);
+	if (!data->mlx.door_xpm[idx])
+		printf("Door %d: %s\n", idx, mlx_strerror(mlx_errno));
+	return (INIT_SUCCED);
+}
+
+// load_door_textures
+int	load_door_textures(t_data *data)
+{
+	int			i;
+
+	i = 0;
+	while (i < DOOR_FRAMES)
+	{
+		data->mlx.door_xpm[i] = NULL;
+		i++;
+	}
+	if (load_door_frame(data, 0, "textures/door_0.xpm42") == INIT_FAILED)
+		return (INIT_FAILED);
+	return (INIT_SUCCED);
+}

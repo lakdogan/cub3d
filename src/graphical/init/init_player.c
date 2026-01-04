@@ -1,3 +1,4 @@
+
 #include "cub3d.h"
 #include "graphical.h"
 #include <math.h>

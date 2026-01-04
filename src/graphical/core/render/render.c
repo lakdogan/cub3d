@@ -1,0 +1,20 @@
+
+#include "cub3d.h"
+#include "graphical.h"
+
+// render_frame
+void	render_frame(t_data *data)
+{
+	clear_image(data);
+	update_jump(data);
+	update_doors(data);
+	update_zombie(data);
+	draw_img_ray(data);
+	draw_zombie_sprite(data);
+	draw_weapon(data);
+	update_weapon_swing(data);
+	update_weapon_idle(data);
+	draw_minimap(data);
+	draw_player(data);
+	draw_zombie_minimap(data);
+}
