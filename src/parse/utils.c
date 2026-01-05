@@ -1,4 +1,5 @@
 #include "cub3d.h"
+#include <libft.h>
 
 /**
  * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
@@ -15,10 +16,10 @@ void DEBUG_free_textures(t_data *data)
 		free(data->textures.east);
 	if (data->textures.west)
 		free(data->textures.west);
-	// if (data->textures.floor)
-	// 	free(data->textures.floor);
-	// if (data->textures.ceiling)
-	// 	free(data->textures.ceiling);
+	if (data->textures.floor)
+		free(data->textures.floor);
+	if (data->textures.ceiling)
+		free(data->textures.ceiling);
 }
 
 /**
@@ -48,9 +49,6 @@ void DEBUG_print_data_structs(t_data *data)
 	printf("Tile [3][3] is: [%c]\n", data->map.grid[3][3]);
 	printf("Tile [3][4] is: [%c]\n", data->map.grid[3][4]);
 	printf("Tile [3][5] is: [%c]\n", data->map.grid[3][5]);
-	printf("Player Location X Saved as: [%f]\n", data->player.x);
-	printf("Player Location Y Saved as: [%f]\n", data->player.y);
-	printf("Player Direction saved as: [%c]\n", data->player.direction);
 }
 
 void DEBUG_free_map_grid(t_data *data)
@@ -80,5 +78,5 @@ void DEBUG_print_map(t_data *data)
 		printf("[%d] %s\n", index, data->map.grid[index]);
 		index++;
 	}
-	printf("Floor test: %d\n", data->textures.floor);
+	// printf("Floor test: %d\n", data->textures.floor);
 }

@@ -1,4 +1,8 @@
 #include "cub3d.h"
+#include <fcntl.h>
+#include <libft.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 /**
  * count how many map lines exist. this gives us height.
@@ -75,10 +79,10 @@ int validate_texture_path(char *input, t_data *data)
             data->textures.east= ft_strtrim(line + 3, " \n");
         else if (ft_strncmp(line, "WE ", 3) == 0)
             data->textures.west = ft_strtrim(line + 3, " \n");
-        // else if (ft_strncmp(line, "F ", 2) == 0)
-        //     data->textures.floor = ft_strtrim(line + 2, " \n");
-        // else if (ft_strncmp(line, "C ", 2) == 0)
-        //     data->textures.ceiling = ft_strtrim(line + 2, " \n");
+        else if (ft_strncmp(line, "F ", 2) == 0)
+            data->textures.floor = ft_strtrim(line + 2, " \n");
+        else if (ft_strncmp(line, "C ", 2) == 0)
+            data->textures.ceiling = ft_strtrim(line + 2, " \n");
 		free(line);
 		line = get_next_line(fd);
     }

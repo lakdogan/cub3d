@@ -1,0 +1,16 @@
+
+#include "cub3d.h"
+#include "graphical.h"
+#include <math.h>
+
+// zombie_draw_size
+int	zombie_draw_size(t_zombie_draw *dr)
+{
+	dr->sprite_h = (int)fabs((double)HEIGHT / dr->transform_y);
+	dr->sprite_h = (int)(dr->sprite_h * ZOMBIE_SCALE);
+	dr->sprite_w = (int)((double)dr->sprite_h
+			* (double)dr->tex->width / (double)dr->tex->height);
+	if (dr->sprite_h <= 0 || dr->sprite_w <= 0)
+		return (0);
+	return (1);
+}

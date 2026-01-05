@@ -1,26 +1,43 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/03 16:05:04 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/09 17:13:05 by dabierma         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "cub3d.h"
 
-/**
- * @note simplified function call. remove main here before merging.
- */
-int main(int argc, char *argv[])
+// static void	load_test_map(t_data *data)
+// {
+// 	static char	*grid[] = {
+// 		"1111111111111111",
+// 		"1E00000000000001",
+// 		"1011111111111101",
+// 		"1000000000010001",
+// 		"1111111110111101",
+// 		"1000000010010001",
+// 		"1011111011110101",
+// 		"1010001000010101",
+// 		"1010111111010101",
+// 		"1010100001010101",
+// 		"1010101111010101",
+// 		"1010101000010101",
+// 		"1010111111110101",
+// 		"1000000000000001",
+// 		"1011111111111101",
+// 		"1111111111111111",
+// 		NULL
+// 	};
+
+// 	data->map.grid = grid;
+// 	data->map.height = 16;
+// 	data->map.width = 16;
+// }
+
+int	main(int argc, char **argv)
 {
-	// t_data	data;
-	
-	handle_arguments(argc, argv);
-	// mlx_start(&data);
+	t_data	data;
+
+	// (void)argc;
+	// (void)argv;
+	// load_test_map(&data);
+	handle_arguments(argc, argv, &data);
+	if (mlx_start(&data) == ERROR)
+		return (1);
 	return (0);
 }
 

@@ -24,3 +24,7 @@ libft_old/gc_test
 
 # macOS
 .DS_Store
+
+.pdf
+.gitignore
+.md

@@ -1,13 +1,12 @@
-NO ./textures/north.xpm
-SO ./textures/south.xpm
-EA ./textures/east.xpm
-WE ./textures/west.xpm
-
-F 220,100,0
-C 225,30,0
+NO ./textures/north.xpm42
+SO ./textures/south.xpm42
+EA ./textures/east.xpm42
+WE ./textures/west.xpm42
+F ./textures/floor.xpm42
+C ./textures/ceiling.xpm42
 
 111111
-100N01
+100S01
 100001
 100001
 111111

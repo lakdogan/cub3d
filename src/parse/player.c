@@ -13,21 +13,21 @@ int validate_spawn_count(int spawn_count)
 /**
  * Assign direction
  */
-void store_start_location(int x, int y, t_data *data)
-{
-	printf("Found Player start at : [%d][%d]\n", x, y);
+// void store_start_location(int x, int y, t_data *data)
+// {
+// 	printf("Found Player start at : [%d][%d]\n", x, y);
 
-	data->player.x = x;
-	data->player.y = y;
-	if (data->map.grid[x][y] == 'N')
-		data->player.direction = 'N';
-	else if (data->map.grid[x][y] == 'E')
-		data->player.direction = 'E';
-	else if (data->map.grid[x][y] == 'S')
-		data->player.direction = 'S';
-	else if (data->map.grid[x][y] == 'W')
-		data->player.direction = 'W';
-}
+// 	data->player.x = x;
+// 	data->player.y = y;
+// 	if (data->map.grid[x][y] == 'N')
+// 		data->player.direction = 'N';
+// 	else if (data->map.grid[x][y] == 'E')
+// 		data->player.direction = 'E';
+// 	else if (data->map.grid[x][y] == 'S')
+// 		data->player.direction = 'S';
+// 	else if (data->map.grid[x][y] == 'W')
+// 		data->player.direction = 'W';
+// }
 
 
 /**
@@ -52,7 +52,7 @@ int find_player(t_data *data)
 				data->map.grid[x][y] == 'W')
                 {
                     spawn_count++;
-					store_start_location(x, y, data);
+					// store_start_location(x, y, data);
                 }
 			y++;
 		}

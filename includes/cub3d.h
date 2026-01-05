@@ -6,19 +6,15 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2025/12/11 14:09:56 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/05 11:09:55 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "MLX42/MLX42.h"
 # include "garbage_collector.h"
-# include <fcntl.h>
-# include <libft.h>
-# include <stdio.h>
-# include <stdlib.h>
+# include "graphical.h"
 
 # define WIN_WIDTH 1600
 # define WIN_HEIGHT 900
@@ -45,18 +41,19 @@
 /**
  * double gives better tile movement compared to int. 
  */
-typedef struct s_player
-{
-	float x;
-	float y;
-	float speed;
-	char  direction;
-} t_player;
+// typedef struct s_player
+// {
+// 	float x;
+// 	float y;
+// 	float speed;
+// 	char  direction;
+// } t_player;
 
 # include "graphical.h"
 /**
 
-	* @note This version of @param s_textures is void because mlx needs to render as a void
+	* @note This version of @param s_textures is void because mlx needs to render
+	* as a void
 	*
  */
 typedef struct s_textures
@@ -65,8 +62,8 @@ typedef struct s_textures
 	void		*south;
 	void		*east;
 	void		*west;
-	int			floor;
-	int			ceiling;
+	void 		*floor;
+	void		*ceiling;
 }				t_textures;
 
 /**
@@ -78,12 +75,13 @@ typedef struct s_map
 	char		**grid;
 	int			width;
 	int			height;
+	char		*door_state;
+	double		*door_offset;
 }				t_map;
 
 typedef struct s_data
 {
-	void *mlx;
-	void *window;
+	t_mlx mlx;
 	t_textures textures;
 	t_player player;
 	t_map map;
@@ -92,7 +90,7 @@ typedef struct s_data
 /**
  * parsing.c - Handle argument parsing and error validation.
  */
-int 	handle_arguments(int argc, char *argv[]);
+int handle_arguments(int argc, char *argv[], t_data *data);
 int 	check_cub_extension(char *filepath);
 int 	check_argc(int argc);
 int		check_argv(char *filepath);
