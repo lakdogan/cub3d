@@ -14,7 +14,6 @@ int	count_lines(char *filepath)
 	int		count;
 	int		flag;
 
-	printf("Getting Map Height...\n");
 	fd = open_file_wrapper(filepath);
 	count = 0;
 	flag = 0;
@@ -36,7 +35,6 @@ int	count_lines(char *filepath)
 		free(line);
 		line = get_next_line(fd);
 	}
-	printf("Map is %d tiles high.\n", count);
 	close(fd);
 	return (count);
 }
@@ -57,15 +55,9 @@ int	is_map(char *line)
 	}
 	index = 0;
 	while (line[index] == ' ' || line[index] == '\t')
-	{
-		// printf("skipping whitespace.\n");
 		index++;
-	}
 	if (line[index] == '1' || line[index] == '0')
-	{
-		// printf("wall found\n");
 		return (1);
-	}
 	return (0);
 }
 
@@ -112,7 +104,6 @@ int	get_map_width(char **grid)
 
 	max = 0;
 	index = 0;
-	printf("Getting Map width...\n");
 	while (grid[index])
 	{
 		length = ft_strlen(grid[index]);
@@ -120,6 +111,5 @@ int	get_map_width(char **grid)
 			max = length;
 		index++;
 	}
-	printf("Map is %d tiles wide.\n", max);
 	return (max);
 }

@@ -41,8 +41,8 @@ void	print_map(t_data *data)
 	int	index;
 
 	index = 0;
-	printf("Grid Height from t_data: %d\n", data->map.height);
-	printf("Grid Width from t_data: %d\n", data->map.width);
+	printf("Height: %d\n", data->map.height);
+	printf("Width: %d\n", data->map.width);
 	while (data->map.grid[index])
 	{
 		printf("[%d] %s\n", index, data->map.grid[index]);

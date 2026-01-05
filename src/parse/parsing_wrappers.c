@@ -14,7 +14,6 @@ int	open_file_wrapper(char *filepath)
 		printf("ERROR: File not found, %s\n", filepath);
 		exit (EXIT_FAILURE);
 	}
-	printf("SUCCESS: File opened, %s\n", filepath);
 	return (fd);
 }
 

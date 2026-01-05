@@ -7,7 +7,7 @@
 /**
  * check if top bottom left right for void tiles.
  */
-int validate_tile(char **grid, int x, int y)
+int	validate_tile(char **grid, int x, int y)
 {
 	if (x == 0 || !grid[x - 1])
 	{
@@ -39,13 +39,13 @@ int validate_tile(char **grid, int x, int y)
 		printf("tile [%d][%d] is exposed to the void\n", x, y);
 		return (0);
 	}
-	return (1);
+	return (EXIT_SUCCESS);
 }
 
-void validate_map(t_data *data)
+int	validate_map(t_data *data)
 {
-	int x;
-	int y;
+	int	x;
+	int	y;
 
 	x = 0;
 	while (data->map.grid[x])
@@ -58,21 +58,24 @@ void validate_map(t_data *data)
 			data->map.grid[x][y] == 'S' ||
 			data->map.grid[x][y] == 'E' ||
 			data->map.grid[x][y] == 'W' ||
+			data->map.grid[x][y] == 'Z' ||
 			data->map.grid[x][y] == '2')
 			{
-				validate_tile(data->map.grid, x, y);
+				if (!validate_tile(data->map.grid, x, y))
+					return (EXIT_FAILURE);
 			}
 			y++;
 		}
 		x++;
 	}
+	return (EXIT_SUCCESS);
 }
 
 
-void validate_map2(t_data *data)
+int	validate_map2(t_data *data)
 {
-	int x;
-	int y;
+	int	x;
+	int	y;
 
 	x = 0;
 	while (data->map.grid[x])
@@ -88,12 +91,17 @@ void validate_map2(t_data *data)
 			data->map.grid[x][y] != '2' &&
 			data->map.grid[x][y] != '1' &&
 			data->map.grid[x][y] != ' ' &&
+			data->map.grid[x][y] != 'Z' &&
 			data->map.grid[x][y] != '\t')
+			{
 				printf("invalid character %c on tile [%d][%d]\n", data->map.grid[x][y], x, y);
+				return (EXIT_FAILURE);
+			}
 			y++;
 		}
 		x++;
 	}
+	return (EXIT_SUCCESS);
 }
 
 /**
@@ -116,12 +124,11 @@ int	handle_arguments(int argc, char *argv[], t_data *data)
 	validate_texture_path(filepath, data);
 	parse_map_grid(filepath, data);
 	print_map(data);
+	spawn_count = find_player(data);
 	validate_map(data);
 	validate_map2(data);
-	spawn_count = find_player(data);
 	if (spawn_count != 1)
 	{
-		printf("ERROR: Invalid spawn count: %d spawns found\n", spawn_count);
 		free_textures(data);
 		free_map_grid(data);
 		exit(EXIT_FAILURE);
@@ -137,7 +144,7 @@ int	check_argv(char *filepath)
 	extension_wrapper(filepath);
 	fd = open_file_wrapper(filepath);
 	close(fd);
-	return (1);
+	return (EXIT_SUCCESS);
 }
 
 int	check_argc(int argc)
@@ -147,7 +154,7 @@ int	check_argc(int argc)
 		printf("%s", "ERROR: Invalid argument count. \n");
 		exit (EXIT_FAILURE);
 	}
-	return (1);
+	return (EXIT_SUCCESS);
 }
 
 /**
@@ -163,9 +170,36 @@ int	check_cub_extension(char *filepath)
 		return (0);
 	if (ft_strncmp(filepath + length - 4, ".cub", 4) == 0)
 		return (1);
-	return (0);
+	return (EXIT_SUCCESS);
 }
+char *insert_spaces(char *str)
+{
+	int tabs;
+	int length;
+	int index;
+	int temp;
 
+	index = 0;
+	tabs = 0;
+	// loop thru string and count tabs
+	while (str[index] == '\t')
+		tabs++;
+	// length = ft_strlen()
+	// calculate len of string and add te tab count x 3
+	//malloc this size plus 1
+	//protect malloc
+	//make temp have four tabs hard coded.
+	// null term and return the result
+	while (str[index] == '\t')
+	{
+		if (str[index] == '\t')
+		{
+			str[index] = ' ';
+		}
+		index++;
+	}
+	return (str);
+}
 /**
  * count number of valid lines.
  * make an array fo the grid
@@ -187,7 +221,8 @@ void	parse_map_grid(char *filepath, t_data *data)
 	{
 		if (is_map(line))
 		{
-			data->map.grid[index] = ft_strtrim(line, "\n");
+			// replace  with spaces needs to be done.
+			data->map.grid[index] = insert_spaces(line);
 			index++;
 		}
 		free(line);

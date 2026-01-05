@@ -5,10 +5,10 @@ int	main(int argc, char **argv)
 	t_data	data;
 
 	handle_arguments(argc, argv, &data);
-	// if (mlx_start(&data) == ERROR)
-	// 	return (1);
-	free_textures(&data);
-	free_map_grid(&data);
+	if (mlx_start(&data) == ERROR)
+		return (1);
+	// free_textures(&data);
+	// free_map_grid(&data);
 	return (0);
 }
 
@@ -16,7 +16,7 @@ int	main(int argc, char **argv)
  * David:
  * @todo No player found on map @note Completed by accident?
  * @todo Too many players on map @note completed
- * @todo Map is empty
+ * @todo Map is empty @note completed
  * @todo Invalid map character, not 0 1 ' ' or NESW.
  * @todo Missing NO SO EA WE F C
  * @todo Duplicate NO SO EA WE F C
