@@ -2,58 +2,29 @@
 #include <libft.h>
 
 /**
- * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
- * oh my god its because when you change to RBG its an int, and we try to free the int here but before it was void.
- * for floor and ceiling.
+ * 
  */
-void DEBUG_free_textures(t_data *data)
+void	free_textures(t_data *data)
 {
-	if (data->textures.north)
-		free(data->textures.north);
-	if (data->textures.south)
-		free(data->textures.south);
-	if (data->textures.east)
-		free(data->textures.east);
-	if (data->textures.west)
-		free(data->textures.west);
-	if (data->textures.floor)
-		free(data->textures.floor);
-	if (data->textures.ceiling)
-		free(data->textures.ceiling);
+	if (data->mlx.north_xpm_path)
+		free(data->mlx.north_xpm_path);
+	if (data->mlx.south_xpm_path)
+		free(data->mlx.south_xpm_path);
+	if (data->mlx.east_xpm_path)
+		free(data->mlx.east_xpm_path);
+	if (data->mlx.west_xpm_path)
+		free(data->mlx.west_xpm_path);
+	if (data->mlx.floor_xpm_path)
+		free(data->mlx.floor_xpm_path);
+	if (data->mlx.sky_xpm_path)
+		free(data->mlx.sky_xpm_path);
 }
 
-/**
- * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
- */
-// void free_textures(t_data *data)
-// {
-// 	if (data->textures.north)
-// 		mlx_delete_image(data->mlx, data->textures.north);
-// 	if (data->textures.south)
-// 		mlx_delete_image(data->mlx, data->textures.south);
-// 	if (data->textures.east)
-// 		mlx_delete_image(data->mlx, data->textures.east);
-// 	if (data->textures.west)
-// 		mlx_delete_image(data->mlx, data->textures.west);
-// 	if (data->textures.floor)
-// 		mlx_delete_image(data->mlx, data->textures.floor);
-// 	if (data->textures.ceiling)
-// 		mlx_delete_image(data->mlx, data->textures.ceiling);
-// }
-
-void DEBUG_print_data_structs(t_data *data)
+void	free_map_grid(t_data *data)
 {
-	printf("Tile [3][0] is: [%c]\n", data->map.grid[3][0]);
-	printf("Tile [3][1] is: [%c]\n", data->map.grid[3][1]);
-	printf("Tile [3][2] is: [%c]\n", data->map.grid[3][2]);
-	printf("Tile [3][3] is: [%c]\n", data->map.grid[3][3]);
-	printf("Tile [3][4] is: [%c]\n", data->map.grid[3][4]);
-	printf("Tile [3][5] is: [%c]\n", data->map.grid[3][5]);
-}
+	int	index;
 
-void DEBUG_free_map_grid(t_data *data)
-{
-	int index = 0;
+	index = 0;
 	while (data->map.grid[index])
 	{
 		free(data->map.grid[index]);
@@ -65,12 +36,11 @@ void DEBUG_free_map_grid(t_data *data)
 /**
  * print the map after it was parsed.
  */
-void DEBUG_print_map(t_data *data)
+void	print_map(t_data *data)
 {
-	int index;
+	int	index;
 
 	index = 0;
-
 	printf("Grid Height from t_data: %d\n", data->map.height);
 	printf("Grid Width from t_data: %d\n", data->map.width);
 	while (data->map.grid[index])
@@ -78,5 +48,4 @@ void DEBUG_print_map(t_data *data)
 		printf("[%d] %s\n", index, data->map.grid[index]);
 		index++;
 	}
-	// printf("Floor test: %d\n", data->textures.floor);
 }

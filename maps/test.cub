@@ -5,8 +5,14 @@ WE ./textures/west.xpm42
 F ./textures/floor.xpm42
 C ./textures/ceiling.xpm42
 
-111111
-100S01
+111011
 100001
+ 0000S
 100001
-111111
+100000001
+ 10001
+1111001
+	 101
+	 1
+111112
+1KO

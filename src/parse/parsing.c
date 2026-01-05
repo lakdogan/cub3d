@@ -5,146 +5,133 @@
 #include <unistd.h>
 
 /**
- * store RGB strings as int in RGB format.
- * check for RBG within INT range 0-255.
- * compact the color to contain all three colors in one for mlx pixel put.
- * so @param color and bit shifts red into 16-23 green into 8-15 blue into 0-7.
+ * check if top bottom left right for void tiles.
  */
-// int parse_rgb(char *str)
-// {
-// 	int r;
-// 	int g;
-// 	int b;
-// 	char **split;
-// 	int color;
-
-// 	split = ft_split(str, ',');
-// 	if (!split || !split[0] || !split[1] || !split [2] || split [3])
-// 	{
-// 		ft_free_split(split);
-// 		return (-1);
-// 	}
-// 	r = ft_atoi(split[0]);
-// 	g = ft_atoi(split[1]);
-// 	b = ft_atoi(split[2]);
-// 	ft_free_split(split);
-// 	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
-// 	{
-// 		printf("ERROR: RGB values out of range 0-255.\n");
-// 		return (-1);
-// 	}
-// 	color = (r << 16) | (g << 8) | b;
-// 	return(color);
-// }
-
-// int is_color_valid(int fd, int color, char *line, char *format)
-// {
-// 	format = ft_strtrim(line + 2, "\n");
-// 	color = parse_rgb(format);
-// 	free(format);
-// 	if (color == -1)
-// 	{
-// 		close(fd);
-// 		free(line);
-// 		return (EXIT_FAILURE);
-// 	}
-// 	return (EXIT_SUCCESS);
-// }
-
-// int validate_rgb_values(char *filepath, t_data *data)
-// {
-// 	int fd;
-// 	int color;
-// 	char *line;
-// 	char *format;
-
-// 	fd = open_file_wrapper(filepath);
-// 	line = get_next_line(fd);
-// 	protect_line(line, fd);
-// 	while (line)
-// 	{
-// 		if (ft_strncmp(line, "F ", 2) == 0)
-// 		{
-// 			format = ft_strtrim(line + 2, "\n");
-// 			color = parse_rgb(format);
-// 			free(format);
-// 			if (color == -1)
-// 			{
-// 				close(fd);
-// 				free(line);
-// 				return (EXIT_FAILURE);
-// 			}
-// 			// is_color_valid(fd, color, line, format);
-// 			data->textures.floor = color;
-// 		}
-// 		else if (ft_strncmp(line, "C ", 2) == 0)
-// 		{
-// 			format = ft_strtrim(line + 2, "\n");
-// 			color = parse_rgb(format);
-// 			free(format);
-// 			if (color == -1)
-// 			{
-// 				close(fd);
-// 				free(line);
-// 				return (EXIT_FAILURE);
-// 			}
-// 			data->textures.ceiling = color;
-// 		}
-// 		free(line);
-// 		line = get_next_line(fd);
-// 	}
-// 	close(fd);
-// 	return (EXIT_SUCCESS);
-// }
-
-
-/**
- * this is a very very simple parser to prove that I can print lines from the file.
- * it doesnt do anything basically. What we DO need is an @param s_game so we can populate
- * specific game values like textures and locations. then you render these with the raycaster.
- * 
- * @note Will need to either return this as s_game or do a nested function call. former
- * seems way neater because it would look better in the main and be easier to talk to people
- * about. without having to go DEEP into funciton calls within functions. Which is ideal.
- * 
- * @note update this for later but basically i removed GNL since i dont need to check
- * here if the file is filled proper. just need to match the argv[] with the file name.
- * moved that logic to validate the map. so if map is found, we then go and check if 
- * the map is properly written and later add checks to make sure there are walls on all sides.
- */
-int handle_arguments(int argc, char *argv[], t_data *data)
+int validate_tile(char **grid, int x, int y)
 {
-	char *filepath;
-
-	filepath = argv[1];
-	// t_data data = {0};
-
-	check_argc(argc);
-	check_argv(filepath);
-	// validate_texture_path(filepath, &data);
-	// validate_rgb_values(filepath, &data);
-	parse_map_grid(filepath, data);
-
-	
-	if (find_player(data) != 1)
+	if (x == 0 || !grid[x - 1])
 	{
-		DEBUG_free_textures(data);
-		DEBUG_free_map_grid(data);
+		printf("tile [%d][%d] is exposed to the void\n", x, y);
+		return (0);
 	}
-	// else //only for testing, needs to be called at program exit. for both.
-	// {
-	// 	DEBUG_free_textures(&data);
-	// 	DEBUG_free_map_grid(&data);
-	// }
-	DEBUG_print_map(data);
-	// DEBUG_print_data_structs(&data);
-
+	if (!grid[x + 1])
+	{
+		printf("tile [%d][%d] is exposed to the void\n", x, y);
+		return (0);
+	}
+	if (y == 0 || !grid[x][y - 1] || grid[x][y - 1] == ' ')
+	{
+		printf("tile [%d][%d] is exposed to the void\n", x, y);
+		return (0);
+	}
+	if (!grid[x][y + 1] || grid [x][y + 1] == ' ')
+	{
+		printf("tile [%d][%d] is exposed to the void\n", x, y);
+		return (0);
+	}
+	if (y >= (int)ft_strlen(grid[x - 1]) || grid[x - 1][y] == ' ')
+	{
+		printf("tile [%d][%d] is exposed to the void\n", x, y);
+		return (0);
+	}
+	if (y >= (int)ft_strlen(grid[x + 1]) || grid[x + 1][y] == ' ')
+	{
+		printf("tile [%d][%d] is exposed to the void\n", x, y);
+		return (0);
+	}
 	return (1);
 }
 
-int check_argv(char *filepath)
+void validate_map(t_data *data)
 {
-	int fd;
+	int x;
+	int y;
+
+	x = 0;
+	while (data->map.grid[x])
+	{
+		y = 0;
+		while (data->map.grid[x][y])
+		{
+			if (data->map.grid[x][y] == '0' ||
+			data->map.grid[x][y] == 'N' ||
+			data->map.grid[x][y] == 'S' ||
+			data->map.grid[x][y] == 'E' ||
+			data->map.grid[x][y] == 'W' ||
+			data->map.grid[x][y] == '2')
+			{
+				validate_tile(data->map.grid, x, y);
+			}
+			y++;
+		}
+		x++;
+	}
+}
+
+
+void validate_map2(t_data *data)
+{
+	int x;
+	int y;
+
+	x = 0;
+	while (data->map.grid[x])
+	{
+		y = 0;
+		while (data->map.grid[x][y])
+		{
+			if (data->map.grid[x][y] != '0' &&
+			data->map.grid[x][y] != 'N' &&
+			data->map.grid[x][y] != 'S' &&
+			data->map.grid[x][y] != 'E' &&
+			data->map.grid[x][y] != 'W' &&
+			data->map.grid[x][y] != '2' &&
+			data->map.grid[x][y] != '1' &&
+			data->map.grid[x][y] != ' ' &&
+			data->map.grid[x][y] != '\t')
+				printf("invalid character %c on tile [%d][%d]\n", data->map.grid[x][y], x, y);
+			y++;
+		}
+		x++;
+	}
+}
+
+/**
+ * set data to 0 so we dont free garbage values on failure
+ * validate argc and argv
+ * load map grid
+ * print it for fun
+ * check the spawn count
+ * if it fails we free and exit.
+ */
+int	handle_arguments(int argc, char *argv[], t_data *data)
+{
+	char	*filepath;
+	int		spawn_count;
+
+	filepath = argv[1];
+	ft_memset(data, 0, sizeof(t_data));
+	check_argc(argc);
+	check_argv(filepath);
+	validate_texture_path(filepath, data);
+	parse_map_grid(filepath, data);
+	print_map(data);
+	validate_map(data);
+	validate_map2(data);
+	spawn_count = find_player(data);
+	if (spawn_count != 1)
+	{
+		printf("ERROR: Invalid spawn count: %d spawns found\n", spawn_count);
+		free_textures(data);
+		free_map_grid(data);
+		exit(EXIT_FAILURE);
+	}
+	return (EXIT_SUCCESS);
+}
+
+int	check_argv(char *filepath)
+{
+	int	fd;
 
 	filepath_wrapper(filepath);
 	extension_wrapper(filepath);
@@ -153,8 +140,7 @@ int check_argv(char *filepath)
 	return (1);
 }
 
-
-int check_argc(int argc)
+int	check_argc(int argc)
 {
 	if (argc != 2)
 	{
@@ -165,44 +151,19 @@ int check_argc(int argc)
 }
 
 /**
- * BUG: we are able to do ./cub3d maps* and it suceeds. so we need to make wrapper
  * for checking that the argument is actually .cub 
  * (Just in case user actually tries this)
  */
-int check_cub_extension(char *filepath)
+int	check_cub_extension(char *filepath)
 {
-    int length;
+	int	length;
 
-    length = ft_strlen(filepath);
-    if (length < 4)
-        return (0);
-    if (ft_strncmp(filepath + length - 4, ".cub", 4) == 0)
-        return (1);
-    return(0);
-}
-
-
-/**
- * get the longest line length for width for grid population
- */
-int get_max_width(char **grid)
-{
-    int max;
-    int length;
-    int index;
-
-    max = 0;
-    index = 0;
-	printf("Getting Map width...\n");
-    while (grid[index])
-    {
-        length = ft_strlen(grid[index]);
-        if (length > max)
-            max = length;
-        index++;
-    }
-    printf("Map is %d tiles wide.\n", max);
-    return (max);
+	length = ft_strlen(filepath);
+	if (length < 4)
+		return (0);
+	if (ft_strncmp(filepath + length - 4, ".cub", 4) == 0)
+		return (1);
+	return (0);
 }
 
 /**
@@ -211,11 +172,11 @@ int get_max_width(char **grid)
  * read the file and store the map lines.
  * get width and height. helper functions?
  */
-void parse_map_grid(char *filepath, t_data *data)
+void	parse_map_grid(char *filepath, t_data *data)
 {
-	int fd;
-	char *line;
-	int index;
+	int		fd;
+	char	*line;
+	int		index;
 
 	data->map.height = count_lines(filepath);
 	data->map.grid = malloc(sizeof(char *) * (data->map.height + 1));
@@ -234,36 +195,5 @@ void parse_map_grid(char *filepath, t_data *data)
 	}
 	data->map.grid[index] = NULL;
 	close(fd);
-	data->map.width = get_max_width(data->map.grid);
-
+	data->map.width = get_map_width(data->map.grid);
 }
-
-
-/**
- * @todo No player found on map @note Completed by accident?
- * @todo Too many players on map @note completed
- * @todo Map is empty
- * @todo Invalid map character, not 0 1 ' ' or NESW.
- * @todo Missing NO SO EA WE F C
- * @todo Duplicate NO SO EA WE F C
- * @todo Texture file doesnt exist.
- * @todo File is empty.
- * @todo Map is not enclosed
- * @todo Make sure texture is not added after the map. 
- * @todo Map is too early in file
- * @todo tabs + spaces in maps
- * @todo multiple blank lines in between map texture
- * @todo Map has no walkable tiles, and only spaces.
- * @todo Line says NO with nothing after, etc...
- */
-
-//  if map line 1 is not all 1s and last line is not all 1s. 
-//  also if 1.0 does not equal 1 and if end length -1 not 1 then map not closed.
-//  would still need to check for tabs and spaces i guess here.
-
-//  if map grid isnt 1, 0 or space. nuke it.
-//  if lines in beginning are NOT NO SO EA WE F C, then there is a problem
-//  if SO count etc > 1 nuke it.
-//  as we go through the lines. if there are spaces in middle somwhere, nuke it. 
-//  unless pos -1 and pos +1 is wall. IF SO, save them
-//  because we need to store temp grids to make sure that the top and bottom line from that pos is enclosed.

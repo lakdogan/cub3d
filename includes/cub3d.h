@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/05 11:09:55 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/05 12:18:27 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,12 @@
  */
 typedef struct s_textures
 {
-	void		*north;
-	void		*south;
-	void		*east;
-	void		*west;
-	void 		*floor;
-	void		*ceiling;
+	char		*north;
+	char		*south;
+	char		*east;
+	char		*west;
+	char 		*floor;
+	char		*ceiling;
 }				t_textures;
 
 /**
@@ -90,7 +90,7 @@ typedef struct s_data
 /**
  * parsing.c - Handle argument parsing and error validation.
  */
-int handle_arguments(int argc, char *argv[], t_data *data);
+int		handle_arguments(int argc, char *argv[], t_data *data);
 int 	check_cub_extension(char *filepath);
 int 	check_argc(int argc);
 int		check_argv(char *filepath);
@@ -109,6 +109,7 @@ int 	validate_texture_path(char *input, t_data *data);
 void 	validate_map_integrity(char *fd, t_data *data);
 int 	is_map(char *line); //test
 int 	count_lines(char *filepath); //test
+int		get_map_width(char **grid);
 
 /**
  * parsing_wrappers.c - just saving some lines by wrapping the exit logic.
@@ -124,10 +125,9 @@ int 	protect_line(char *line, int fd);
  * utils.c - Free functions for textures.
  */
 void	free_textures(t_data *data);
-void	DEBUG_free_textures(t_data *data);
-void 	DEBUG_print_data_structs(t_data *data);
-void 	DEBUG_free_map_grid(t_data *data);
-void	DEBUG_print_map(t_data *data);
+void 	print_data_structs(t_data *data);
+void 	free_map_grid(t_data *data);
+void	print_map(t_data *data);
 
 
 
