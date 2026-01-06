@@ -128,6 +128,84 @@ int	validate_wall_textures(int fd, t_data *data)
 	free(line);
 	return (EXIT_SUCCESS);
 }
+
+
+char	*get_other_paths(char *line, char *prefix, int fd)
+{
+	char	*filepath;
+	int		prefix_length;
+	int		length;
+
+	prefix_length = ft_strlen(prefix);
+
+	if (ft_strncmp(line, prefix, prefix_length) != 0)
+	{
+		printf("ERROR: Corrupted Map Texture missing %s\n", prefix);
+		free(line);
+		close(fd);
+		exit (EXIT_FAILURE);
+	}
+	filepath = ft_strtrim(line + prefix_length, " \n\t");
+	length = ft_strlen(filepath);
+	if (length < 6 || ft_strncmp(filepath + length - 6, ".xpm42", 6) != 0)
+	{
+		printf("ERROR: .xpm42 Extension Missing\n");
+		free(filepath);
+		free(line);
+		close(fd);
+		exit (EXIT_FAILURE);
+	}
+	does_file_exit(filepath, fd);
+	return (filepath);
+}
+
+// int switch_rgb_texture(char *line, char *prefix)
+// {
+// 	int	*result;
+// 	int	length;
+
+// 	length = ft_strlen(prefix);
+
+// }
+
+
+char	*skip_line(char *current, int fd)
+{
+	char	*line;
+
+	free(current);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	return (line);
+}
+
+int validate_other_textures(int fd, t_data *data)
+{
+	char	*line;
+
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	if (ft_strcmp(line, "\n") == 0)
+		line = skip_line(line, fd);
+	// if (switch_rgb_texture(line, "F "))
+	// 	printf("DEBUG: RGB USED\n");
+	// else
+	// {
+	data->mlx.floor_xpm_path = get_texture_path(line, "F ", fd);
+	free(line);
+	line = get_next_line(fd);
+	// }
+	// if (switch_rgb_texture(line, "C "))
+	// 	printf("DEBUG: RGB USED\n");
+	// else
+	// {
+	protect_line(line, fd);
+	data->mlx.sky_xpm_path = get_texture_path(line, "C ", fd);
+	free(line);
+	// }
+	return (EXIT_SUCCESS);
+}
+
 /**
  * converted this to handler for parsing the map file for textures specifically.
  */
@@ -137,8 +215,7 @@ int	validate_texture_path(char *filepath, t_data *data)
 
 	fd = open_file_wrapper(filepath);
 	validate_wall_textures(fd, data);
-	// validate_other_textures(fd);
-	// load_textures()
+	validate_other_textures(fd, data);
 	return (EXIT_SUCCESS);
 }
 

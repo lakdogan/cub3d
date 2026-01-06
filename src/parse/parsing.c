@@ -173,24 +173,31 @@ int	check_cub_extension(char *filepath)
 	return (EXIT_SUCCESS);
 }
 
+int	tab_count(char *str)
+{
+	int	index;
+	int	count;
+
+	index = 0;
+	count = 0;
+	while (str[index])
+	{
+		if (str[index] == '\t')
+			count++;
+		index++;
+	}
+	return (count);
+}
+
 char *insert_spaces(char *line)
 {
-	char *trim;
-	char *expand;
-	int i;
-	int j;
-	int count;
+	char	*trim;
+	char	*expand;
+	int		i;
+	int		j;
 
 	trim = ft_strtrim(line, "\n");
-	i = 0;
-	count = 0;
-	while (trim[i])
-	{
-		if (trim[i] == '\t')
-			count++;
-		i++;
-	}
-	expand = malloc(ft_strlen(trim) + (count * 3) + 1);
+	expand = malloc(ft_strlen(trim) + (tab_count(trim) * 3) + 1);
 	i = 0;
 	j = 0;
 	while (trim[i])
