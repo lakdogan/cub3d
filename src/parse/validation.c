@@ -12,26 +12,22 @@ int	count_lines(char *filepath)
 	int		fd;
 	char	*line;
 	int		count;
-	int		flag;
+	int		index;
 
 	fd = open_file_wrapper(filepath);
+	index = 0;
 	count = 0;
-	flag = 0;
+	while (index < 8)
+	{
+		line = get_next_line(fd);
+		free(line);
+		index++;
+	}
 	line = get_next_line(fd);
 	while (line)
 	{
 		if (is_map(line))
-		{
 			count++;
-			flag = 1;
-		}
-		else if (flag && line[0] != '\0')
-		{
-			printf("bro added an empty line in the map\n");
-			free(line);
-			close(fd);
-			exit(EXIT_FAILURE);
-		}
 		free(line);
 		line = get_next_line(fd);
 	}
@@ -61,35 +57,88 @@ int	is_map(char *line)
 	return (0);
 }
 
-/**
- * 
- */
-int	validate_texture_path(char *input, t_data *data)
+int	does_file_exit(char *filepath, int fd)
 {
-	int		fd;
+	int	file;
+
+	if (!filepath)
+		return (0);
+	file = open(filepath, O_RDONLY);
+	if (file < 0)
+	{
+		printf("Filepath cannot be found: %s\n", filepath);
+		close(fd);
+		return (0);
+	}
+	else
+		printf("Filepath found: %s, Loading Texture...\n", filepath);
+	close (file);
+	return (1);
+}
+
+char	*get_texture_path(char *line, char *prefix, int fd)
+{
+	char	*filepath;
+	int		prefix_length;
+	int		length;
+
+	prefix_length = ft_strlen(prefix);
+
+	if (ft_strncmp(line, prefix, prefix_length) != 0)
+	{
+		printf("ERROR: Corrupted Map Texture missing %s\n", prefix);
+		free(line);
+		close(fd);
+		exit (EXIT_FAILURE);
+	}
+	filepath = ft_strtrim(line + prefix_length, " \n\t");
+	length = ft_strlen(filepath);
+	if (length < 6 || ft_strncmp(filepath + length - 6, ".xpm42", 6) != 0)
+	{
+		printf("ERROR: .xpm42 Extension Missing\n");
+		free(filepath);
+		free(line);
+		close(fd);
+		exit (EXIT_FAILURE);
+	}
+	does_file_exit(filepath, fd);
+	return (filepath);
+}
+
+
+int	validate_wall_textures(int fd, t_data *data)
+{
 	char	*line;
 
-	fd = open_file_wrapper(input);
 	line = get_next_line(fd);
 	protect_line(line, fd);
-	while (line)
-	{
-		if (ft_strncmp(line, "NO ", 3) == 0)
-			data->mlx.north_xpm_path = ft_strtrim(line + 3, " \n");
-		else if (ft_strncmp(line, "SO ", 3) == 0)
-			data->mlx.south_xpm_path = ft_strtrim(line + 3, " \n");
-		else if (ft_strncmp(line, "EA ", 3) == 0)
-			data->mlx.east_xpm_path = ft_strtrim(line + 3, " \n");
-		else if (ft_strncmp(line, "WE ", 3) == 0)
-			data->mlx.west_xpm_path = ft_strtrim(line + 3, " \n");
-		else if (ft_strncmp(line, "F ", 2) == 0)
-			data->mlx.floor_xpm_path = ft_strtrim(line + 2, " \n");
-		else if (ft_strncmp(line, "C ", 2) == 0)
-			data->mlx.sky_xpm_path = ft_strtrim(line + 2, " \n");
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
+	data->mlx.north_xpm_path = get_texture_path(line, "NO ", fd);
+	free(line);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	data->mlx.south_xpm_path = get_texture_path(line, "SO ", fd);
+	free(line);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	data->mlx.east_xpm_path = get_texture_path(line, "EA ", fd);
+	free(line);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	data->mlx.west_xpm_path = get_texture_path(line, "WE ", fd);
+	free(line);
+	return (EXIT_SUCCESS);
+}
+/**
+ * converted this to handler for parsing the map file for textures specifically.
+ */
+int	validate_texture_path(char *filepath, t_data *data)
+{
+	int	fd;
+
+	fd = open_file_wrapper(filepath);
+	validate_wall_textures(fd, data);
+	// validate_other_textures(fd);
+	// load_textures()
 	return (EXIT_SUCCESS);
 }
 

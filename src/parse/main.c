@@ -5,8 +5,8 @@ int	main(int argc, char **argv)
 	t_data	data;
 
 	handle_arguments(argc, argv, &data);
-	if (mlx_start(&data) == ERROR)
-		return (1);
+	// if (mlx_start(&data) == ERROR)
+	// 	return (1);
 	// free_textures(&data);
 	// free_map_grid(&data);
 	return (0);

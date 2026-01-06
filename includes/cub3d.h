@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/05 12:18:27 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/06 16:47:59 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ int find_player(t_data *data);
 /**
  * validate.c - Check if map has correct bounds and formatting.
  */
-int 	validate_texture_path(char *input, t_data *data);
+int 	validate_texture_path(char *filepath, t_data *data);
 void 	validate_map_integrity(char *fd, t_data *data);
 int 	is_map(char *line); //test
 int 	count_lines(char *filepath); //test
@@ -129,6 +129,8 @@ void 	print_data_structs(t_data *data);
 void 	free_map_grid(t_data *data);
 void	print_map(t_data *data);
 
+int	validate_texture_path(char *filepath, t_data *data);
+int	validate_wall_textures(int fd, t_data *data);
 
 
 #endif

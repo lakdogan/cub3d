@@ -123,7 +123,7 @@ int	handle_arguments(int argc, char *argv[], t_data *data)
 	check_argv(filepath);
 	validate_texture_path(filepath, data);
 	parse_map_grid(filepath, data);
-	print_map(data);
+	// print_map(data);
 	spawn_count = find_player(data);
 	validate_map(data);
 	validate_map2(data);
@@ -172,33 +172,43 @@ int	check_cub_extension(char *filepath)
 		return (1);
 	return (EXIT_SUCCESS);
 }
-char *insert_spaces(char *str)
-{
-	int tabs;
-	int length;
-	int index;
-	int temp;
 
-	index = 0;
-	tabs = 0;
-	// loop thru string and count tabs
-	while (str[index] == '\t')
-		tabs++;
-	// length = ft_strlen()
-	// calculate len of string and add te tab count x 3
-	//malloc this size plus 1
-	//protect malloc
-	//make temp have four tabs hard coded.
-	// null term and return the result
-	while (str[index] == '\t')
+char *insert_spaces(char *line)
+{
+	char *trim;
+	char *expand;
+	int i;
+	int j;
+	int count;
+
+	trim = ft_strtrim(line, "\n");
+	i = 0;
+	count = 0;
+	while (trim[i])
 	{
-		if (str[index] == '\t')
-		{
-			str[index] = ' ';
-		}
-		index++;
+		if (trim[i] == '\t')
+			count++;
+		i++;
 	}
-	return (str);
+	expand = malloc(ft_strlen(trim) + (count * 3) + 1);
+	i = 0;
+	j = 0;
+	while (trim[i])
+	{
+		if (trim[i] == '\t')
+		{
+			expand[j++] = ' ';
+			expand[j++] = ' ';
+			expand[j++] = ' ';
+			expand[j++] = ' ';
+		}
+		else
+			expand[j++] = trim[i];
+		i++;
+	}
+	expand[j] = '\0';
+	free(trim);
+	return (expand);
 }
 /**
  * count number of valid lines.
@@ -221,7 +231,6 @@ void	parse_map_grid(char *filepath, t_data *data)
 	{
 		if (is_map(line))
 		{
-			// replace  with spaces needs to be done.
 			data->map.grid[index] = insert_spaces(line);
 			index++;
 		}

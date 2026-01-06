@@ -42,7 +42,7 @@ int	protect_line(char *line, int fd)
 	if (!line)
 	{
 		close(fd);
-		printf("ERROR: Mapfile is empty.\n");
+		printf("ERROR: Mapfile is corrupted.\n");
 		exit (EXIT_FAILURE);
 	}
 	return (EXIT_SUCCESS);
