@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/08 16:41:25 by dabierma          #+#    #+#             */
+/*   Updated: 2026/01/08 16:41:28 by dabierma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 int	main(int argc, char **argv)
@@ -5,8 +17,8 @@ int	main(int argc, char **argv)
 	t_data	data;
 
 	handle_arguments(argc, argv, &data);
-	// if (mlx_start(&data) == ERROR)
-	// 	return (1);
+	if (mlx_start(&data) == ERROR)
+		return (1);
 	free_textures(&data);
 	free_map_grid(&data);
 	return (0);

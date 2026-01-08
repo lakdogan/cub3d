@@ -1,87 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/08 16:41:44 by dabierma          #+#    #+#             */
+/*   Updated: 2026/01/08 17:11:52 by dabierma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 #include <fcntl.h>
 #include <libft.h>
 #include <stdio.h>
 #include <unistd.h>
-
-/**
- * check if top bottom left right for void tiles.
- */
-int	validate_tile(char **grid, int x, int y)
-{
-	if (x == 0 || !grid[x - 1])
-		return (EXIT_SUCCESS);
-	if (!grid[x + 1])
-		return (EXIT_SUCCESS);
-	if (y == 0 || !grid[x][y - 1] || grid[x][y - 1] == ' ')
-		return (EXIT_SUCCESS);
-	if (!grid[x][y + 1] || grid [x][y + 1] == ' ')
-		return (EXIT_SUCCESS);
-	if (y >= (int)ft_strlen(grid[x - 1]) || grid[x - 1][y] == ' ')
-		return (EXIT_SUCCESS);
-	if (y >= (int)ft_strlen(grid[x + 1]) || grid[x + 1][y] == ' ')
-		return (EXIT_SUCCESS);
-	return (EXIT_FAILURE);
-}
-
-
-int	validate_map(t_data *data)
-{
-	int	x;
-	int	y;
-
-	x = 0;
-	while (data->map.grid[x])
-	{
-		y = 0;
-		while (data->map.grid[x][y])
-		{
-			if (data->map.grid[x][y] == '0' ||
-			data->map.grid[x][y] == 'N' ||
-			data->map.grid[x][y] == 'S' ||
-			data->map.grid[x][y] == 'E' ||
-			data->map.grid[x][y] == 'W' ||
-			data->map.grid[x][y] == 'Z' ||
-			data->map.grid[x][y] == '2')
-			{
-				if (!validate_tile(data->map.grid, x, y))
-					return (EXIT_FAILURE);
-			}
-			y++;
-		}
-		x++;
-	}
-	return (EXIT_SUCCESS);
-}
-
-int	validate_map2(t_data *data)
-{
-	int	x;
-	int	y;
-
-	x = 0;
-	while (data->map.grid[x])
-	{
-		y = 0;
-		while (data->map.grid[x][y])
-		{
-			if (data->map.grid[x][y] != '0' &&
-			data->map.grid[x][y] != 'N' &&
-			data->map.grid[x][y] != 'S' &&
-			data->map.grid[x][y] != 'E' &&
-			data->map.grid[x][y] != 'W' &&
-			data->map.grid[x][y] != '2' &&
-			data->map.grid[x][y] != '1' &&
-			data->map.grid[x][y] != ' ' &&
-			data->map.grid[x][y] != 'Z' &&
-			data->map.grid[x][y] != '\t')
-				return (EXIT_FAILURE);
-			y++;
-		}
-		x++;
-	}
-	return (EXIT_SUCCESS);
-}
 
 /**
  * set data to 0 so we dont free garbage values on failure
@@ -102,46 +35,11 @@ int	handle_arguments(int argc, char *argv[], t_data *data)
 	check_argv(filepath);
 	validate_texture_path(filepath, data);
 	parse_map_grid(filepath, data);
-	// print_map(data);
 	spawn_count = find_player(data);
-	if (validate_map(data) == EXIT_FAILURE ||
-		validate_map2(data) == EXIT_FAILURE ||
-		spawn_count != 1)
-	{
-		printf("nuked\n");
-		free_textures(data);
-		free_map_grid(data);
-		exit(EXIT_FAILURE);
-	}
-		// validate_map(data);
-	// validate_map2(data);
-	// if (spawn_count != 1)
-	// {
-	// 	free_textures(data);
-	// 	free_map_grid(data);
-	// 	exit(EXIT_FAILURE);
-	// }
-	return (EXIT_SUCCESS);
-}
-
-int	check_argv(char *filepath)
-{
-	int	fd;
-
-	filepath_wrapper(filepath);
-	extension_wrapper(filepath);
-	fd = open_file_wrapper(filepath);
-	close(fd);
-	return (EXIT_SUCCESS);
-}
-
-int	check_argc(int argc)
-{
-	if (argc != 2)
-	{
-		printf("%s", "ERROR: Invalid argument count. \n");
-		exit (EXIT_FAILURE);
-	}
+	if (validate_map(data) == EXIT_FAILURE
+		|| check_tile_is_valid(data) == EXIT_FAILURE
+		|| spawn_count != 1)
+		free_mlx_data(data);
 	return (EXIT_SUCCESS);
 }
 
@@ -161,23 +59,7 @@ int	check_cub_extension(char *filepath)
 	return (EXIT_SUCCESS);
 }
 
-int	tab_count(char *str)
-{
-	int	index;
-	int	count;
-
-	index = 0;
-	count = 0;
-	while (str[index])
-	{
-		if (str[index] == '\t')
-			count++;
-		index++;
-	}
-	return (count);
-}
-
-char *insert_spaces(char *line)
+char	*insert_spaces(char *line)
 {
 	char	*trim;
 	char	*expand;
@@ -205,6 +87,27 @@ char *insert_spaces(char *line)
 	free(trim);
 	return (expand);
 }
+
+/**
+ * skip line wrapper, used twice to specifically
+ * jump ahead exactly where the map must start.
+ * we use this to help us ensure the .cub has the map
+ * AFTER the textures.
+ */
+void	skip_lines_wrapper(int fd)
+{
+	int		lines_to_skip;
+	char	*line;
+
+	lines_to_skip = 0;
+	while (lines_to_skip < 8)
+	{
+		line = get_next_line(fd);
+		free(line);
+		lines_to_skip++;
+	}
+}
+
 /**
  * count number of valid lines.
  * make an array fo the grid
@@ -216,27 +119,17 @@ void	parse_map_grid(char *filepath, t_data *data)
 	int		fd;
 	char	*line;
 	int		index;
-	int		skip;
 
-	data->map.height = count_lines(filepath);
+	index = 0;
+	data->map.height = get_map_height(filepath);
 	data->map.grid = malloc(sizeof(char *) * (data->map.height + 1));
 	fd = open_file_wrapper(filepath);
-	skip = 0;
-	while (skip < 8)
-	{
-		line = get_next_line(fd);
-		free(line);
-		skip++;
-	}
-	index = 0;
+	skip_lines_wrapper(fd);
 	line = get_next_line(fd);
 	while (line)
 	{
 		if (is_map(line))
-		{
-			data->map.grid[index] = insert_spaces(line);
-			index++;
-		}
+			data->map.grid[index++] = insert_spaces(line);
 		free(line);
 		line = get_next_line(fd);
 	}

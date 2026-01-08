@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing_wrappers.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/08 16:41:38 by dabierma          #+#    #+#             */
+/*   Updated: 2026/01/08 16:41:39 by dabierma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 /**
@@ -37,13 +49,29 @@ int	extension_wrapper(char *filepath)
 	return (EXIT_SUCCESS);
 }
 
-int	protect_line(char *line, int fd)
+/**
+ * Wrapper function to safely check that the argument count.
+ */
+int	check_argc(int argc)
 {
-	if (!line)
+	if (argc != 2)
 	{
-		close(fd);
-		printf("ERROR: Mapfile is corrupted.\n");
+		printf("%s", "ERROR: Invalid argument count. \n");
 		exit (EXIT_FAILURE);
 	}
+	return (EXIT_SUCCESS);
+}
+
+/**
+ * Wrapper function to safely open .cub file
+ */
+int	check_argv(char *filepath)
+{
+	int	fd;
+
+	filepath_wrapper(filepath);
+	extension_wrapper(filepath);
+	fd = open_file_wrapper(filepath);
+	close(fd);
 	return (EXIT_SUCCESS);
 }

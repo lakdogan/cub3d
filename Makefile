@@ -16,8 +16,13 @@ SRCS = src/parse/main.c \
        src/parse/player.c \
        src/parse/parsing.c \
        src/parse/parsing_wrappers.c \
+       src/parse/parsing_utils.c \
        src/parse/utils.c \
        src/parse/validation.c \
+	   src/parse/validation_utils.c \
+	   src/parse/texture.c \
+	   src/parse/rgb.c \
+	   src/parse/error_wrappers.c \
        src/graphical/calculations/player_blocked.c \
        src/graphical/calculations/player_move_actions.c \
        src/graphical/calculations/player_rotate.c \

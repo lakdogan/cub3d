@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/08 16:42:06 by dabierma          #+#    #+#             */
+/*   Updated: 2026/01/08 16:42:10 by dabierma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 #include <libft.h>
 
@@ -48,4 +60,25 @@ void	print_map(t_data *data)
 		printf("[%d] %s\n", index, data->map.grid[index]);
 		index++;
 	}
+}
+
+char	*skip_line(char *current, int fd)
+{
+	char	*line;
+
+	free(current);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	return (line);
+}
+
+int	protect_line(char *line, int fd)
+{
+	if (!line)
+	{
+		close(fd);
+		printf("ERROR: Mapfile is corrupted.\n");
+		exit (EXIT_FAILURE);
+	}
+	return (EXIT_SUCCESS);
 }
