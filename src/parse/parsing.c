@@ -10,37 +10,20 @@
 int	validate_tile(char **grid, int x, int y)
 {
 	if (x == 0 || !grid[x - 1])
-	{
-		printf("tile [%d][%d] is exposed to the void\n", x, y);
-		return (0);
-	}
+		return (EXIT_SUCCESS);
 	if (!grid[x + 1])
-	{
-		printf("tile [%d][%d] is exposed to the void\n", x, y);
-		return (0);
-	}
+		return (EXIT_SUCCESS);
 	if (y == 0 || !grid[x][y - 1] || grid[x][y - 1] == ' ')
-	{
-		printf("tile [%d][%d] is exposed to the void\n", x, y);
-		return (0);
-	}
+		return (EXIT_SUCCESS);
 	if (!grid[x][y + 1] || grid [x][y + 1] == ' ')
-	{
-		printf("tile [%d][%d] is exposed to the void\n", x, y);
-		return (0);
-	}
+		return (EXIT_SUCCESS);
 	if (y >= (int)ft_strlen(grid[x - 1]) || grid[x - 1][y] == ' ')
-	{
-		printf("tile [%d][%d] is exposed to the void\n", x, y);
-		return (0);
-	}
+		return (EXIT_SUCCESS);
 	if (y >= (int)ft_strlen(grid[x + 1]) || grid[x + 1][y] == ' ')
-	{
-		printf("tile [%d][%d] is exposed to the void\n", x, y);
-		return (0);
-	}
-	return (EXIT_SUCCESS);
+		return (EXIT_SUCCESS);
+	return (EXIT_FAILURE);
 }
+
 
 int	validate_map(t_data *data)
 {
@@ -71,7 +54,6 @@ int	validate_map(t_data *data)
 	return (EXIT_SUCCESS);
 }
 
-
 int	validate_map2(t_data *data)
 {
 	int	x;
@@ -93,10 +75,7 @@ int	validate_map2(t_data *data)
 			data->map.grid[x][y] != ' ' &&
 			data->map.grid[x][y] != 'Z' &&
 			data->map.grid[x][y] != '\t')
-			{
-				printf("invalid character %c on tile [%d][%d]\n", data->map.grid[x][y], x, y);
 				return (EXIT_FAILURE);
-			}
 			y++;
 		}
 		x++;
@@ -125,14 +104,23 @@ int	handle_arguments(int argc, char *argv[], t_data *data)
 	parse_map_grid(filepath, data);
 	// print_map(data);
 	spawn_count = find_player(data);
-	validate_map(data);
-	validate_map2(data);
-	if (spawn_count != 1)
+	if (validate_map(data) == EXIT_FAILURE ||
+		validate_map2(data) == EXIT_FAILURE ||
+		spawn_count != 1)
 	{
+		printf("nuked\n");
 		free_textures(data);
 		free_map_grid(data);
 		exit(EXIT_FAILURE);
 	}
+		// validate_map(data);
+	// validate_map2(data);
+	// if (spawn_count != 1)
+	// {
+	// 	free_textures(data);
+	// 	free_map_grid(data);
+	// 	exit(EXIT_FAILURE);
+	// }
 	return (EXIT_SUCCESS);
 }
 
@@ -228,10 +216,18 @@ void	parse_map_grid(char *filepath, t_data *data)
 	int		fd;
 	char	*line;
 	int		index;
+	int		skip;
 
 	data->map.height = count_lines(filepath);
 	data->map.grid = malloc(sizeof(char *) * (data->map.height + 1));
 	fd = open_file_wrapper(filepath);
+	skip = 0;
+	while (skip < 8)
+	{
+		line = get_next_line(fd);
+		free(line);
+		skip++;
+	}
 	index = 0;
 	line = get_next_line(fd);
 	while (line)

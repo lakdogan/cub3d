@@ -101,7 +101,13 @@ char	*get_texture_path(char *line, char *prefix, int fd)
 		close(fd);
 		exit (EXIT_FAILURE);
 	}
-	does_file_exit(filepath, fd);
+	if (!does_file_exit(filepath, fd))
+	{
+		free(filepath);
+		free(line);
+		close(fd);
+		exit(EXIT_FAILURE);
+	}
 	return (filepath);
 }
 
@@ -140,7 +146,6 @@ char	*get_other_paths(char *line, char *prefix, int fd)
 
 	if (ft_strncmp(line, prefix, prefix_length) != 0)
 	{
-		printf("ERROR: Corrupted Map Texture missing %s\n", prefix);
 		free(line);
 		close(fd);
 		exit (EXIT_FAILURE);
@@ -149,7 +154,6 @@ char	*get_other_paths(char *line, char *prefix, int fd)
 	length = ft_strlen(filepath);
 	if (length < 6 || ft_strncmp(filepath + length - 6, ".xpm42", 6) != 0)
 	{
-		printf("ERROR: .xpm42 Extension Missing\n");
 		free(filepath);
 		free(line);
 		close(fd);
@@ -212,10 +216,19 @@ int validate_other_textures(int fd, t_data *data)
 int	validate_texture_path(char *filepath, t_data *data)
 {
 	int	fd;
+	char	*line;
 
 	fd = open_file_wrapper(filepath);
 	validate_wall_textures(fd, data);
 	validate_other_textures(fd, data);
+	while (1)
+	{
+		line = get_next_line(fd);
+		if (!line)
+			break ;
+		free(line);
+	}
+	close(fd);
 	return (EXIT_SUCCESS);
 }
 
