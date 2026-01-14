@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/14 20:15:18 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 20:22:13 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ typedef struct s_map
 	char		**grid;
 	int			width;
 	int			height;
+	char		*door_state;
+	double		*door_offset;
 }				t_map;
 
 typedef struct s_data
