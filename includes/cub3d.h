@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/14 20:08:52 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 20:15:18 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,23 +38,8 @@
 # define CASE_VALIDATION_PASSED 0
 # define VALID 2
 
-/**
- * double gives better tile movement compared to int. 
- */
-// typedef struct s_player
-// {
-// 	float x;
-// 	float y;
-// 	float speed;
-// 	char  direction;
-// } t_player;
-
 # include "graphical.h"
-/**
 
-	* @note This version of @param s_textures is void because mlx needs to render as a void
-	*
- */
 typedef struct s_textures
 {
 	char		*north;
