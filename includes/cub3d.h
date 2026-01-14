@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/14 14:18:23 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 19:59:32 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,6 +123,8 @@ int			find_player(t_data *data);
 int			validate_map(t_data *data);
 int			is_tile_enclosed(char **grid, int x, int y);
 int			check_tile_is_valid(t_data *data);
+void		free_line_gnl_fd(char *line, int fd);
+void		free_tex_exit(t_data *data);
 
 /**
  * validation_utils.c - just saving some lines by wrapping the exit logic.

@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:42:22 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/08 16:42:23 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 19:59:14 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,4 +92,17 @@ int	check_tile_is_valid(t_data *data)
 		x++;
 	}
 	return (EXIT_SUCCESS);
+}
+
+void	free_line_gnl_fd(char *line, int fd)
+{	
+	printf("ERROR: Map Anomoly detected, exiting program...\n");
+	free(line);
+	free_gnl_close_fd(fd);
+}
+
+void	free_tex_exit(t_data *data)
+{
+	free_textures(data);
+	exit(EXIT_SUCCESS);
 }

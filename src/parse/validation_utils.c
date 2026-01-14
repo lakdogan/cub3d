@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:42:15 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/08 17:14:37 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 19:48:01 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,11 @@ int	get_map_height(char *filepath)
 	{
 		if (is_map(line))
 			count++;
+		else
+		{
+			free_line_gnl_fd(line, fd);
+			return (-1);
+		}
 		free(line);
 		line = get_next_line(fd);
 	}

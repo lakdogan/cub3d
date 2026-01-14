@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:41:44 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/14 14:16:42 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 20:00:06 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,6 +133,8 @@ void	parse_map_grid(char *filepath, t_data *data)
 
 	index = 0;
 	data->map.height = get_map_height(filepath);
+	if (data->map.height == -1)
+		free_tex_exit(data);
 	data->map.grid = malloc(sizeof(char *) * (data->map.height + 1));
 	fd = open_file_wrapper(filepath);
 	skip_lines_wrapper(fd);
