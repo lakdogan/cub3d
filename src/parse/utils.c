@@ -1,61 +1,41 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/08 16:42:06 by dabierma          #+#    #+#             */
+/*   Updated: 2026/01/14 20:11:28 by dabierma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 /**
- * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
- * oh my god its because when you change to RBG its an int, and we try to free the int here but before it was void.
- * for floor and ceiling.
+ * 
  */
-void DEBUG_free_textures(t_data *data)
+void	free_textures(t_data *data)
 {
-	if (data->textures.north)
-		free(data->textures.north);
-	if (data->textures.south)
-		free(data->textures.south);
-	if (data->textures.east)
-		free(data->textures.east);
-	if (data->textures.west)
-		free(data->textures.west);
-	// if (data->textures.floor)
-	// 	free(data->textures.floor);
-	// if (data->textures.ceiling)
-	// 	free(data->textures.ceiling);
+	if (data->mlx.north_xpm_path)
+		free(data->mlx.north_xpm_path);
+	if (data->mlx.south_xpm_path)
+		free(data->mlx.south_xpm_path);
+	if (data->mlx.east_xpm_path)
+		free(data->mlx.east_xpm_path);
+	if (data->mlx.west_xpm_path)
+		free(data->mlx.west_xpm_path);
+	if (data->mlx.floor_xpm_path)
+		free(data->mlx.floor_xpm_path);
+	if (data->mlx.sky_xpm_path)
+		free(data->mlx.sky_xpm_path);
 }
 
-/**
- * If using with mlx, you would free this with mlx_delete_image(data->mlx, data->textures.north);
- */
-// void free_textures(t_data *data)
-// {
-// 	if (data->textures.north)
-// 		mlx_delete_image(data->mlx, data->textures.north);
-// 	if (data->textures.south)
-// 		mlx_delete_image(data->mlx, data->textures.south);
-// 	if (data->textures.east)
-// 		mlx_delete_image(data->mlx, data->textures.east);
-// 	if (data->textures.west)
-// 		mlx_delete_image(data->mlx, data->textures.west);
-// 	if (data->textures.floor)
-// 		mlx_delete_image(data->mlx, data->textures.floor);
-// 	if (data->textures.ceiling)
-// 		mlx_delete_image(data->mlx, data->textures.ceiling);
-// }
-
-void DEBUG_print_data_structs(t_data *data)
+void	free_map_grid(t_data *data)
 {
-	printf("Tile [3][0] is: [%c]\n", data->map.grid[3][0]);
-	printf("Tile [3][1] is: [%c]\n", data->map.grid[3][1]);
-	printf("Tile [3][2] is: [%c]\n", data->map.grid[3][2]);
-	printf("Tile [3][3] is: [%c]\n", data->map.grid[3][3]);
-	printf("Tile [3][4] is: [%c]\n", data->map.grid[3][4]);
-	printf("Tile [3][5] is: [%c]\n", data->map.grid[3][5]);
-	printf("Player Location X Saved as: [%f]\n", data->player.x);
-	printf("Player Location Y Saved as: [%f]\n", data->player.y);
-	printf("Player Direction saved as: [%c]\n", data->player.direction);
-}
+	int	index;
 
-void DEBUG_free_map_grid(t_data *data)
-{
-	int index = 0;
+	index = 0;
 	while (data->map.grid[index])
 	{
 		free(data->map.grid[index]);
@@ -65,20 +45,42 @@ void DEBUG_free_map_grid(t_data *data)
 }
 
 /**
- * print the map after it was parsed.
+ * skip line wrapper, used twice to specifically
+ * jump ahead exactly where the map must start.
+ * we use this to help us ensure the .cub has the map
+ * AFTER the textures.
  */
-void DEBUG_print_map(t_data *data)
+void	skip_lines_wrapper(int fd)
 {
-	int index;
+	int		lines_to_skip;
+	char	*line;
 
-	index = 0;
-
-	printf("Grid Height from t_data: %d\n", data->map.height);
-	printf("Grid Width from t_data: %d\n", data->map.width);
-	while (data->map.grid[index])
+	lines_to_skip = 0;
+	while (lines_to_skip < 8)
 	{
-		printf("[%d] %s\n", index, data->map.grid[index]);
-		index++;
+		line = get_next_line(fd);
+		free(line);
+		lines_to_skip++;
 	}
-	printf("Floor test: %d\n", data->textures.floor);
+}
+
+char	*skip_line(char *current, int fd)
+{
+	char	*line;
+
+	free(current);
+	line = get_next_line(fd);
+	protect_line(line, fd);
+	return (line);
+}
+
+int	protect_line(char *line, int fd)
+{
+	if (!line)
+	{
+		close(fd);
+		printf("ERROR: Mapfile is corrupted.\n");
+		exit (EXIT_FAILURE);
+	}
+	return (EXIT_SUCCESS);
 }

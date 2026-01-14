@@ -1,88 +1,104 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validation.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/08 16:42:22 by dabierma          #+#    #+#             */
+/*   Updated: 2026/01/14 20:11:54 by dabierma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
-/**
- * count how many map lines exist. this gives us height.
- */
-int count_lines(char *filepath)
+int	validate_map(t_data *data)
 {
-    int fd;
-    char *line;
-    int count;
+	int	x;
+	int	y;
 
-    printf("Getting Map Height...\n");
-
-    fd = open_file_wrapper(filepath);
-    count = 0;
-    line = get_next_line(fd);
-    while(line)
-    {
-        if (is_map(line))
-            count++;
-        free(line);
-        line = get_next_line(fd);
-    }
-    printf("Map is %d tiles high.\n", count);
-    close(fd);
-    return (count);
+	x = 0;
+	while (data->map.grid[x])
+	{
+		y = 0;
+		while (data->map.grid[x][y])
+		{
+			if (data->map.grid[x][y] == '0' ||
+			data->map.grid[x][y] == 'N' ||
+			data->map.grid[x][y] == 'S' ||
+			data->map.grid[x][y] == 'E' ||
+			data->map.grid[x][y] == 'W' ||
+			data->map.grid[x][y] == 'Z' ||
+			data->map.grid[x][y] == '2')
+			{
+				if (!is_tile_enclosed(data->map.grid, x, y))
+					return (EXIT_FAILURE);
+			}
+			y++;
+		}
+		x++;
+	}
+	return (EXIT_SUCCESS);
 }
 
 /**
- * validate in the file if the line is a map line or not.
- * all maps need to start with 1 0 or space. OR a spawn which
- * i havent gotten to yet @todo
+ * check if top bottom left right for void tiles.
  */
-int is_map(char *line)
+int	is_tile_enclosed(char **grid, int x, int y)
 {
-	int index;
-
-	if (!line || !line[0])
-	{
-		printf("debug line issue: %s\n", line);
-		return (0);
-	}
-	index = 0;
-	while (line[index] == ' ')
-	{
-		printf("skipping whitespace.\n");
-		index++;
-	}
-	if (line[index] == '1' || line[index] == '0')
-	{
-		printf("wall found\n");
-		return (1);
-	}
-	return (0);
+	if (x == 0 || !grid[x - 1])
+		return (EXIT_SUCCESS);
+	if (!grid[x + 1])
+		return (EXIT_SUCCESS);
+	if (y == 0 || !grid[x][y - 1] || grid[x][y - 1] == ' ')
+		return (EXIT_SUCCESS);
+	if (!grid[x][y + 1] || grid [x][y + 1] == ' ')
+		return (EXIT_SUCCESS);
+	if (y >= (int)ft_strlen(grid[x - 1]) || grid[x - 1][y] == ' ')
+		return (EXIT_SUCCESS);
+	if (y >= (int)ft_strlen(grid[x + 1]) || grid[x + 1][y] == ' ')
+		return (EXIT_SUCCESS);
+	return (EXIT_FAILURE);
 }
 
-/**
- * 
- */
-int validate_texture_path(char *input, t_data *data)
+int	check_tile_is_valid(t_data *data)
 {
-	int fd;
-	char *line;
+	int	x;
+	int	y;
 
-	fd = open_file_wrapper(input);
-	line = get_next_line(fd);
-    protect_line(line, fd);
-	while (line)
+	x = 0;
+	while (data->map.grid[x])
 	{
-		if (ft_strncmp(line, "NO ", 3) == 0)
-			data->textures.north = ft_strtrim(line + 3, " \n");
-        else if (ft_strncmp(line, "SO ", 3) == 0)
-            data->textures.south = ft_strtrim(line + 3, " \n");
-        else if (ft_strncmp(line, "EA ", 3) == 0)
-            data->textures.east= ft_strtrim(line + 3, " \n");
-        else if (ft_strncmp(line, "WE ", 3) == 0)
-            data->textures.west = ft_strtrim(line + 3, " \n");
-        // else if (ft_strncmp(line, "F ", 2) == 0)
-        //     data->textures.floor = ft_strtrim(line + 2, " \n");
-        // else if (ft_strncmp(line, "C ", 2) == 0)
-        //     data->textures.ceiling = ft_strtrim(line + 2, " \n");
-		free(line);
-		line = get_next_line(fd);
-    }
-	close(fd);
-    return(EXIT_SUCCESS);
+		y = 0;
+		while (data->map.grid[x][y])
+		{
+			if (data->map.grid[x][y] != '0' &&
+			data->map.grid[x][y] != 'N' &&
+			data->map.grid[x][y] != 'S' &&
+			data->map.grid[x][y] != 'E' &&
+			data->map.grid[x][y] != 'W' &&
+			data->map.grid[x][y] != '2' &&
+			data->map.grid[x][y] != '1' &&
+			data->map.grid[x][y] != ' ' &&
+			data->map.grid[x][y] != 'Z' &&
+			data->map.grid[x][y] != '\t')
+				return (EXIT_FAILURE);
+			y++;
+		}
+		x++;
+	}
+	return (EXIT_SUCCESS);
 }
 
+void	free_line_gnl_fd(char *line, int fd)
+{	
+	printf("ERROR: Map Anomoly detected, exiting program...\n");
+	free(line);
+	free_gnl_close_fd(fd);
+}
+
+void	free_tex_exit(t_data *data)
+{
+	free_textures(data);
+	exit(EXIT_SUCCESS);
+}
