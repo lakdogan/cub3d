@@ -6,11 +6,38 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:59:27 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/08 17:13:04 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:19:00 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+void	free_gnl_close_fd(int fd)
+{
+	char	*line;
+
+	while (1)
+	{
+		line = get_next_line(fd);
+		if (!line)
+			break ;
+		free(line);
+	}
+	close(fd);
+}
+
+void	free_gnl(int fd)
+{
+	char	*line;
+
+	while (1)
+	{
+		line = get_next_line(fd);
+		if (!line)
+			break ;
+		free(line);
+	}
+}
 
 void	free_mlx_data(t_data *data)
 {
@@ -20,19 +47,23 @@ void	free_mlx_data(t_data *data)
 	exit(EXIT_SUCCESS);
 }
 
-void	free_line_close_fd(char *line, int fd)
+void	free_line_close_fd(char *line, int fd, t_data *data)
 {
 	printf("ERROR: Map Anomoly detected, exiting program...\n");
 	free(line);
+	free_gnl(fd);
 	close(fd);
+	free_textures(data);
 	exit (EXIT_SUCCESS);
 }
 
-void	free_filepath_line_fd(char *filepath, char *line, int fd)
+void	free_filepath_line_fd(char *path, char *line, int fd, t_data *data)
 {
 	printf("ERROR: Map Anomoly detected, exiting program...\n");
-	free(filepath);
+	free(path);
 	free(line);
+	free_gnl(fd);
 	close(fd);
+	free_textures(data);
 	exit (EXIT_SUCCESS);
 }

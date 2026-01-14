@@ -1,7 +1,7 @@
-NO ./textures/door_4.xpm42
-SO ./textures/door_3.xpm42
-EA ./textures/door_6.xpm42
-WE ./textures/door_5.xpm42
+NO ./textures/north.xpm42
+SO ./textures/north.xpm42
+EA ./textures/west.xpm42
+WE ./textures/west.xpm42
 
 F ./textures/floor.xpm42
 C ./textures/ceiling.xpm42
@@ -16,5 +16,5 @@ C ./textures/ceiling.xpm42
  10101111111111001   101
  10000000000000001   121
  11111111111111001111101
-               12000Z0011
+               12000Z001
 				1111111

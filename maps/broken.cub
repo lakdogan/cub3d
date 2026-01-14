@@ -4,10 +4,10 @@ EA ./textures/east.xpm42
 WE ./textures/west.xpm42
 
 F ./textures/floor.xpm42
-C ./textures/ceiling.xpm42
+C 225,30,0
 
- 111
+ 101
 10001
 10001
-10001
+10N01
  111

@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:41:44 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/08 17:11:52 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:16:42 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,10 @@ int	check_cub_extension(char *filepath)
 	return (EXIT_SUCCESS);
 }
 
+/**
+ * edge case for tabs. Hard coded spaces inserted
+ * so map ligns up correctly
+ */
 char	*insert_spaces(char *line)
 {
 	char	*trim;
@@ -89,22 +93,29 @@ char	*insert_spaces(char *line)
 }
 
 /**
- * skip line wrapper, used twice to specifically
- * jump ahead exactly where the map must start.
- * we use this to help us ensure the .cub has the map
- * AFTER the textures.
+ * Graphic portion needs us to flood fill the maps 
+ * uninitialized parts with spces to match the length.
  */
-void	skip_lines_wrapper(int fd)
+void	fill_spaces(t_data *data)
 {
-	int		lines_to_skip;
-	char	*line;
+	char	*fill;
+	int		index;
+	int		length;
 
-	lines_to_skip = 0;
-	while (lines_to_skip < 8)
+	index = 0;
+	while (data->map.grid[index])
 	{
-		line = get_next_line(fd);
-		free(line);
-		lines_to_skip++;
+		length = ft_strlen(data->map.grid[index]);
+		if (length < data->map.width)
+		{
+			fill = malloc(data->map.width + 1);
+			ft_memcpy(fill, data->map.grid[index], length);
+			ft_memset(fill + length, ' ', data->map.width - length);
+			fill[data->map.width] = '\0';
+			free(data->map.grid[index]);
+			data->map.grid[index] = fill;
+		}
+		index++;
 	}
 }
 
@@ -136,4 +147,5 @@ void	parse_map_grid(char *filepath, t_data *data)
 	data->map.grid[index] = NULL;
 	close(fd);
 	data->map.width = get_map_width(data->map.grid);
+	fill_spaces(data);
 }

@@ -20,7 +20,7 @@ void	init_tex_paths(t_data *data)
 // sets up mlx and enters the main loop
 int32_t	mlx_start(t_data *data)
 {
-	init_tex_paths(data); // this tex_paths should get initialized from the parser and that function should be deleted after
+	// init_tex_paths(data); // this tex_paths should get initialized from the parser and that function should be deleted after
 	if (init_doors(data) == INIT_FAILED)
 		return (ERROR);
 	if (!init_mlx_window(data) || !init_mlx_minimap_image(data)

@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:42:06 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/08 16:42:10 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:17:00 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,19 +46,22 @@ void	free_map_grid(t_data *data)
 }
 
 /**
- * print the map after it was parsed.
+ * skip line wrapper, used twice to specifically
+ * jump ahead exactly where the map must start.
+ * we use this to help us ensure the .cub has the map
+ * AFTER the textures.
  */
-void	print_map(t_data *data)
+void	skip_lines_wrapper(int fd)
 {
-	int	index;
+	int		lines_to_skip;
+	char	*line;
 
-	index = 0;
-	printf("Height: %d\n", data->map.height);
-	printf("Width: %d\n", data->map.width);
-	while (data->map.grid[index])
+	lines_to_skip = 0;
+	while (lines_to_skip < 8)
 	{
-		printf("[%d] %s\n", index, data->map.grid[index]);
-		index++;
+		line = get_next_line(fd);
+		free(line);
+		lines_to_skip++;
 	}
 }
 
