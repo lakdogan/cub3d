@@ -16,7 +16,6 @@ SRCS = src/parse/main.c \
        src/parse/player.c \
        src/parse/parsing.c \
        src/parse/parsing_wrappers.c \
-       src/parse/parsing_utils.c \
        src/parse/utils.c \
        src/parse/validation.c \
 	   src/parse/validation_utils.c \
