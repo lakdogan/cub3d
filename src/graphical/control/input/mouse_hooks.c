@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
 
 // applies mouse delta to player rotation
 static void	apply_mouse_rotation(t_data *data, double dx)

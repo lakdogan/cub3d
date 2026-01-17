@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
 
 // zombie_bfs_reset
 static void	zombie_bfs_reset(t_zombie_bfs *b)

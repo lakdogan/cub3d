@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../../includes/cub3d.h"
+#include "../../../../../includes/graphical.h"
 
 void	draw_fallback_column(t_raycol *rc, int start, int end);
 int		ray_walltex_init(t_raycol *rc, int start, int end, t_walltex *wt);

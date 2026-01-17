@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../../includes/cub3d.h"
+#include "../../../../../includes/graphical.h"
 
 void	draw_tex_column(t_raycol *rc, int start, int end);
 

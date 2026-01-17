@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../../includes/cub3d.h"
+#include "../../../../../includes/graphical.h"
 
 // draw_column_at
 void	draw_column_at(t_data *data, mlx_image_t *img, int x)

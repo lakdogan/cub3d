@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
 
 // handle_exit
 void	handle_exit(t_data *data)

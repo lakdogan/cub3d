@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
 
 // ft_pixel
 uint32_t	ft_pixel(uint8_t r, uint8_t g, uint8_t b, uint8_t a)

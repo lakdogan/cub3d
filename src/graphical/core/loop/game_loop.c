@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
 
 // main game loop function
 void	game_loop(void *param)

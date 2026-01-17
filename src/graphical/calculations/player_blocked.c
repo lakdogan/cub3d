@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../includes/cub3d.h"
+#include "../../../includes/graphical.h"
 
 // player_is_zombie_blocking
 static int	player_is_zombie_blocking(t_data *data, double x, double y)

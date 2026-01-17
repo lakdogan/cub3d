@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../includes/cub3d.h"
+#include "../../../includes/graphical.h"
 
 // try_move
 void	try_move(t_data *data, double next_x, double next_y)

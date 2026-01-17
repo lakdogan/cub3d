@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../includes/cub3d.h"
+#include "../../includes/graphical.h"
 
 // sets up mlx and enters the main loop
 int32_t	mlx_start(t_data *data)

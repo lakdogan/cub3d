@@ -12,6 +12,7 @@ LIBFT_DIR       = libft
 LIBFT_REPO_URL  = https://github.com/lakdogan/libft.git
 LIBFT_LIB       = $(LIBFT_DIR)/libft_ftpf_gnl.a
 GARBAGE_INC_DIR = $(LIBFT_DIR)/garbage_collector/inc
+INCLUDES = -I$(INC_DIR) -I$(MLX_INC) -I$(LIBFT_DIR)/inc -I$(GARBAGE_INC_DIR)
 
 
 SRCS = src/parse/main.c \
@@ -126,6 +127,13 @@ SRCS = src/parse/main.c \
 
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+
+
 MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
 LIBFT_FLAGS = $(LIBFT_LIB)
 
@@ -164,15 +172,6 @@ libft_build: $(LIBFT_LIB)
 # Link the final executable
 $(NAME): $(OBJS) $(MLX_LIB) $(LIBFT_LIB)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
-
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
-	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) \
-		-I$(INC_DIR) \
-		-I$(MLX_INC) \
-		-I$(LIBFT_DIR)/inc \
-		-I$(GARBAGE_INC_DIR) \
-		-c $< -o $@
 
 clean:
 	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) --no-print-directory -C $(LIBFT_DIR) clean; fi

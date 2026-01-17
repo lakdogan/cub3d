@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../../includes/cub3d.h"
+#include "../../../../../includes/graphical.h"
 
 // picks fallback wall color when texture is missing
 static uint32_t	get_wall_fallback_color(t_raycol *rc)

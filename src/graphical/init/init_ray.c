@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../includes/cub3d.h"
+#include "../../../includes/graphical.h"
 
 // computes delta distances for dda
 static void	ray_set_deltas(t_ray *r)

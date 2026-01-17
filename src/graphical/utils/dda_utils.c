@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../includes/cub3d.h"
+#include "../../../includes/graphical.h"
 
 // checks a map cell for a wall with bounds safety
 int	is_wall_at(t_data *data, int map_x, int map_y)

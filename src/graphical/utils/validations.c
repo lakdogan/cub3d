@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../includes/cub3d.h"
+#include "../../../includes/graphical.h"
 
 // checks if a world position hits a wall tile
 int	is_wall(t_data *data, double px, double py)

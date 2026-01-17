@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../../includes/cub3d.h"
+#include "../../../../../includes/graphical.h"
 
 // ray_store_depth_buffer
 void	ray_store_depth_buffer(t_data *data, t_raycol *rc, int x)

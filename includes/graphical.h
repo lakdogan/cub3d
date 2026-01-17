@@ -6,14 +6,14 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 14:22:32 by lakdogan          #+#    #+#             */
-/*   Updated: 2026/01/17 16:25:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2026/01/17 17:19:11 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GRAPHICAL_H
 # define GRAPHICAL_H
 
-# include "MLX42/MLX42.h"
+# include "../MLX42/include/MLX42/MLX42.h"
 # include <stdint.h>
 
 // hardcoded width and height of the game window also used for the image

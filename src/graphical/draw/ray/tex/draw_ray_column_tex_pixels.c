@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../../includes/cub3d.h"
+#include "../../../../../includes/graphical.h"
 
 // ray_draw_tex_pixels
 void	ray_draw_tex_pixels(t_raycol *rc, t_walltex *wt, int start, int end)

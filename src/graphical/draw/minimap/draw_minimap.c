@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "graphical.h"
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
 
 // draws one tile on the minimap
 static void	draw_tile(t_data *data, int tile_y, int tile_x, uint32_t color)

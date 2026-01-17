@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 16:05:33 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/14 20:22:13 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/17 17:18:57 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "MLX42/MLX42.h"
-# include "garbage_collector.h"
+# include "../MLX42/include/MLX42/MLX42.h"
+# include "../libft/garbage_collector/inc/garbage_collector.h"
 # include "graphical.h"
 
 # define WIN_WIDTH 1600
