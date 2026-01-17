@@ -8,9 +8,11 @@ MLX_DIR         = MLX42
 MLX_BUILD_DIR   = $(MLX_DIR)/build
 MLX_INC         = $(MLX_DIR)/include
 MLX_LIB         = $(MLX_BUILD_DIR)/libmlx42.a
-LIBFT_DIR       = libft_old
+LIBFT_DIR       = libft
+LIBFT_REPO_URL  = https://github.com/lakdogan/libft.git
 LIBFT_LIB       = $(LIBFT_DIR)/libft_ftpf_gnl.a
 GARBAGE_INC_DIR = $(LIBFT_DIR)/garbage_collector/inc
+
 
 SRCS = src/parse/main.c \
        src/parse/player.c \
@@ -125,7 +127,7 @@ SRCS = src/parse/main.c \
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
-LIBFT_FLAGS = -L$(LIBFT_DIR) -lft_ftpf_gnl
+LIBFT_FLAGS = $(LIBFT_LIB)
 
 all: mlx_build libft_build $(NAME)
 	@echo "Build complete."
@@ -148,13 +150,19 @@ $(MLX_DIR)/CMakeLists.txt:
 # Convenience target
 mlx_build: $(MLX_LIB)
 
+# ---- LIBFT (auto-clone + build) ---------------------------------------------
 
-# Build libft
-libft_build:
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) > /dev/null 2>&1
+$(LIBFT_LIB): $(LIBFT_DIR)/Makefile
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)
+
+$(LIBFT_DIR)/Makefile:
+	@echo "libft not found -> cloning..."
+	@git clone $(LIBFT_REPO_URL) $(LIBFT_DIR)
+
+libft_build: $(LIBFT_LIB)
 
 # Link the final executable
-$(NAME): $(OBJS) $(MLX_LIB)
+$(NAME): $(OBJS) $(MLX_LIB) $(LIBFT_LIB)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
@@ -167,14 +175,13 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 		-c $< -o $@
 
 clean:
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) clean
+	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) --no-print-directory -C $(LIBFT_DIR) clean; fi
 	@rm -rf $(OBJ_DIR)
 
 fclean: clean
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean
+	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean; fi
 	@rm -f $(NAME)
-	# Uncomment if you want to remove MLX build as well:
-	# @rm -rf $(MLX_DIR)
+	@rm -rf $(MLX_DIR) $(LIBFT_DIR)
 
 
 re: fclean all
