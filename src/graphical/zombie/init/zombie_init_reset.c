@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 16:10:51 by lakdogan          #+#    #+#             */
-/*   Updated: 2026/01/17 16:10:52 by lakdogan         ###   ########.fr       */
+/*   Updated: 2026/01/17 16:24:04 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	zombie_reset_motion(t_zombie *z)
 	z->center_x = 0.0;
 	z->center_y = 0.0;
 	z->speed = ZOMBIE_SPEED;
-	z->radius = ZOMBIE_RADIUS;
+	z->radius = BLOCK_SIZE * 0.2;
 	z->bob_phase = 0.0;
 }
 

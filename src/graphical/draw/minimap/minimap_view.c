@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 16:15:40 by lakdogan          #+#    #+#             */
-/*   Updated: 2026/01/17 16:15:42 by lakdogan         ###   ########.fr       */
+/*   Updated: 2026/01/17 16:21:50 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static void	set_cropped_minimap_view(t_data *data)
 	int	view_x;
 	int	view_y;
 
-	tile_size = MINIMAP_BLOCK_SIZE;
+	tile_size = BLOCK_SIZE / MINIMAP_SCALE;
 	if (tile_size < 1)
 		tile_size = 1;
 	view_w_tiles = (int)data->mlx.minimap.img->width / tile_size;

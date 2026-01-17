@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 16:11:38 by lakdogan          #+#    #+#             */
-/*   Updated: 2026/01/17 16:11:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2026/01/17 16:23:33 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,9 @@ static int	zombie_hit_in_range(t_data *data, t_zombie *z, t_zombie_hit *h)
 	h->dx = z->center_x - data->mlx.player.center_x;
 	h->dy = z->center_y - data->mlx.player.center_y;
 	h->dist2 = h->dx * h->dx + h->dy * h->dy;
-	if (WEAPON_HIT_RANGE <= 0.0)
+	if ((BLOCK_SIZE * 0.8) <= 0.0)
 		return (0);
-	if (h->dist2 > WEAPON_HIT_RANGE * WEAPON_HIT_RANGE)
+	if (h->dist2 > (BLOCK_SIZE * 0.8) * (BLOCK_SIZE * 0.8))
 		return (0);
 	return (1);
 }

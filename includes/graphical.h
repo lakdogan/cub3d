@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 14:22:32 by lakdogan          #+#    #+#             */
-/*   Updated: 2026/01/17 16:09:39 by lakdogan         ###   ########.fr       */
+/*   Updated: 2026/01/17 16:25:52 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,10 @@
 
 # define BLOCK_SIZE 16
 # define MINIMAP_SCALE 0.5
-# define MINIMAP_BLOCK_SIZE (BLOCK_SIZE / MINIMAP_SCALE)
 # define MINIMAP_VIEW_WIDTH 256
 # define MINIMAP_VIEW_HEIGHT 256
 # define JUMP_VEL 24.0
 # define JUMP_GRAVITY 1
-# define JUMP_MAX (HEIGHT / 2)
 # define MOUSE_SENS 0.0004
 # define FLOOR_TEX_REPEAT_X 1
 # define FLOOR_TEX_REPEAT_Y 1
@@ -53,7 +51,6 @@
 # define WEAPON_SWING_MAX_X -60
 # define WEAPON_SWING_MAX_Y -80
 # define WEAPON_IDLE_DELAY 8
-# define WEAPON_HIT_RANGE (BLOCK_SIZE * 0.8)
 # define WEAPON_HIT_DOT_MIN 0.5
 # define ZOMBIE_FRAMES 8
 # define ZOMBIE_DIRS 8
@@ -61,7 +58,6 @@
 # define ZOMBIE_PATH_DELAY 8
 # define ZOMBIE_SPEED 0.45
 # define ZOMBIE_SCALE 0.8
-# define ZOMBIE_RADIUS (BLOCK_SIZE * 0.2)
 # define ZOMBIE_KNOCKBACK_TILES 1.0
 # define ZOMBIE_HITS_TO_KILL 3
 # define ZOMBIE_DEATH_FRAMES 5
@@ -91,11 +87,8 @@ typedef struct s_player
 	double				field_of_view;
 	double				pos_x;
 	double				pos_y;
-
-	// temp ray states
-	int map_x; // PLAYERS CURRENT TILE POSITION
-	int map_y; // PLAYERS CURRENT TILE POSITION
-	// end temp ray states
+	int					map_x;
+	int					map_y;
 	int					pixel_x;
 	int					pixel_y;
 	double				speed;
@@ -125,8 +118,8 @@ typedef struct s_player
 typedef struct s_img
 {
 	mlx_image_t			*img;
-	double				posX;
-	double				posY;
+	double				posx;
+	double				posy;
 	int					view_x;
 	int					view_y;
 	int					tile_size;

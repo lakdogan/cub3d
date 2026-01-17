@@ -6,7 +6,7 @@
 /*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 16:16:50 by lakdogan          #+#    #+#             */
-/*   Updated: 2026/01/17 16:16:51 by lakdogan         ###   ########.fr       */
+/*   Updated: 2026/01/17 16:22:36 by lakdogan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ void	update_jump(t_data *data)
 		return ;
 	data->mlx.player.jump_vel -= JUMP_GRAVITY;
 	data->mlx.player.jump_offset += data->mlx.player.jump_vel;
-	if (data->mlx.player.jump_offset > JUMP_MAX)
+	if (data->mlx.player.jump_offset > (HEIGHT / 2))
 	{
-		data->mlx.player.jump_offset = JUMP_MAX;
+		data->mlx.player.jump_offset = (HEIGHT / 2);
 		data->mlx.player.jump_vel = 0.0;
 	}
 	if (data->mlx.player.jump_offset <= 0.0)
