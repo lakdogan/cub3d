@@ -1,0 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   dda_finish.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/17 16:17:16 by lakdogan          #+#    #+#             */
+/*   Updated: 2026/01/17 16:17:16 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
+
+// ray_finish
+double	ray_finish(t_raycol *rc, t_ray *r)
+{
+	rc->side = r->side;
+	return (ray_dist(r));
+}

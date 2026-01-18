@@ -1,138 +1,195 @@
 NAME        = cub3d
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
-SRC_DIR     = src
-OBJ_DIR     = obj
-INC_DIR     = includes
-MLX_DIR         = MLX42
-MLX_BUILD_DIR   = $(MLX_DIR)/build
-MLX_INC         = $(MLX_DIR)/include
-MLX_LIB         = $(MLX_BUILD_DIR)/libmlx42.a
+
+MANDATORY_DIR     = mandatory
+BONUS_DIR         = bonus
+MANDATORY_SRC_DIR = $(MANDATORY_DIR)/src
+BONUS_SRC_DIR     = $(BONUS_DIR)/src
+MANDATORY_INC_DIR = $(MANDATORY_DIR)/includes
+BONUS_INC_DIR     = $(BONUS_DIR)/includes
+
+OBJ_DIR       = obj
+OBJ_BONUS_DIR = obj_bonus
+
+MLX_DIR       = MLX42
+MLX_BUILD_DIR = $(MLX_DIR)/build
+MLX_INC       = $(MLX_DIR)/include
+MLX_LIB       = $(MLX_BUILD_DIR)/libmlx42.a
+
 LIBFT_DIR       = libft
 LIBFT_REPO_URL  = https://github.com/lakdogan/libft.git
 LIBFT_LIB       = $(LIBFT_DIR)/libft_ftpf_gnl.a
 GARBAGE_INC_DIR = $(LIBFT_DIR)/garbage_collector/inc
-INCLUDES = -I$(INC_DIR) -I$(MLX_INC) -I$(LIBFT_DIR)/inc -I$(GARBAGE_INC_DIR)
 
+INCLUDES_MANDATORY = -I$(MANDATORY_INC_DIR) -I$(MLX_INC) -I$(LIBFT_DIR)/inc \
+	-I$(GARBAGE_INC_DIR)
+INCLUDES_BONUS = -I$(BONUS_INC_DIR) -I$(MLX_INC) -I$(LIBFT_DIR)/inc \
+	-I$(GARBAGE_INC_DIR)
 
-SRCS = src/parse/main.c \
-       src/parse/player.c \
-       src/parse/parsing.c \
-       src/parse/parsing_wrappers.c \
-       src/parse/utils.c \
-       src/parse/validation.c \
-	src/parse/validation_utils.c \
-	src/parse/texture.c \
-	src/parse/rgb.c \
-	src/parse/error_wrappers.c \
-       src/graphical/calculations/player_blocked.c \
-       src/graphical/calculations/player_move_actions.c \
-       src/graphical/calculations/player_rotate.c \
-       src/graphical/calculations/player_try_move.c \
-       src/graphical/control/hooks/hooks.c \
-       src/graphical/control/hooks/misc_hooks.c \
-       src/graphical/control/input/mouse_hooks.c \
-       src/graphical/control/input/move_hooks.c \
-       src/graphical/control/input/rotate_hooks.c \
-       src/graphical/control/misc/misc_door.c \
-       src/graphical/control/misc/misc_exit.c \
-       src/graphical/control/misc/misc_jump.c \
-       src/graphical/control/misc/misc_mouse_toggle.c \
-       src/graphical/control/misc/misc_swing.c \
-       src/graphical/core/dda/dda_dist.c \
-       src/graphical/core/dda/dda_finish.c \
-       src/graphical/core/dda/dda_step.c \
-       src/graphical/core/dda/digital_differential_analyzer.c \
-       src/graphical/core/loop/game_loop.c \
-       src/graphical/core/render/render.c \
-       src/graphical/core/render/render_clear.c \
-       src/graphical/core/render/render_jump.c \
-       src/graphical/core/render/render_pixel.c \
-       src/graphical/core/render/render_weapon_anim.c \
-       src/graphical/draw/door/draw_door_overlay.c \
-       src/graphical/draw/door/draw_door_overlay_column.c \
-       src/graphical/draw/door/draw_door_overlay_init.c \
-       src/graphical/draw/door/draw_door_overlay_slice.c \
-       src/graphical/draw/floor/draw_floor_fallback.c \
-       src/graphical/draw/floor/draw_floor_tex.c \
-       src/graphical/draw/floor/draw_floor_tex_utils.c \
-       src/graphical/draw/minimap/draw_minimap.c \
-       src/graphical/draw/minimap/draw_player.c \
-       src/graphical/draw/minimap/minimap_player.c \
-       src/graphical/draw/minimap/minimap_view.c \
-       src/graphical/draw/ray/column/draw_ray_column.c \
-       src/graphical/draw/ray/column/draw_ray_column_depth.c \
-       src/graphical/draw/ray/column/draw_ray_column_doors.c \
-       src/graphical/draw/ray/column/draw_ray_column_init.c \
-       src/graphical/draw/ray/column/draw_ray_column_jump.c \
-       src/graphical/draw/ray/column/draw_ray_column_slice.c \
-       src/graphical/draw/ray/draw_img_ray.c \
-       src/graphical/draw/ray/tex/draw_ray_column_fallback.c \
-       src/graphical/draw/ray/tex/draw_ray_column_tex.c \
-       src/graphical/draw/ray/tex/draw_ray_column_tex_init.c \
-       src/graphical/draw/ray/tex/draw_ray_column_tex_pixels.c \
-       src/graphical/draw/weapon/draw_weapon.c \
-       src/graphical/draw/weapon/draw_weapon_frame.c \
-       src/graphical/draw/weapon/draw_weapon_offsets.c \
-       src/graphical/draw/weapon/draw_weapon_pixels.c \
-       src/graphical/draw/world/draw_world_bg.c \
-       src/graphical/draw/world/draw_world_bg_utils.c \
-       src/graphical/init/cleanup_textures.c \
-       src/graphical/init/door_buffers.c \
-       src/graphical/init/init_mlx.c \
-       src/graphical/init/init_mlx_cleanup.c \
-       src/graphical/init/init_mlx_door.c \
-       src/graphical/init/init_mlx_floor.c \
-       src/graphical/init/init_mlx_sky.c \
-       src/graphical/init/init_mlx_wall.c \
-       src/graphical/init/init_mlx_weapon.c \
-       src/graphical/init/init_player.c \
-       src/graphical/init/init_ray.c \
-       src/graphical/start_game.c \
-       src/graphical/utils/dda_utils.c \
-       src/graphical/utils/door_init.c \
-       src/graphical/utils/door_offset.c \
-       src/graphical/utils/door_state.c \
-       src/graphical/utils/door_update.c \
-       src/graphical/utils/fps_info.c \
-       src/graphical/utils/image_utils.c \
-       src/graphical/utils/validations.c \
-       src/graphical/zombie/draw/zombie_draw.c \
-       src/graphical/zombie/draw/zombie_draw_column.c \
-       src/graphical/zombie/draw/zombie_draw_limits.c \
-       src/graphical/zombie/draw/zombie_draw_offsets.c \
-       src/graphical/zombie/draw/zombie_draw_project.c \
-       src/graphical/zombie/draw/zombie_draw_size.c \
-       src/graphical/zombie/draw/zombie_draw_stripes.c \
-       src/graphical/zombie/draw/zombie_draw_texture.c \
-       src/graphical/zombie/init/zombie_buffers.c \
-       src/graphical/zombie/init/zombie_init.c \
-       src/graphical/zombie/init/zombie_init_reset.c \
-       src/graphical/zombie/init/zombie_spawn.c \
-       src/graphical/zombie/minimap/zombie_minimap.c \
-       src/graphical/zombie/move/zombie_blocked.c \
-       src/graphical/zombie/move/zombie_knockback.c \
-       src/graphical/zombie/move/zombie_move_step.c \
-       src/graphical/zombie/path/zombie_bfs.c \
-       src/graphical/zombie/path/zombie_pick.c \
-       src/graphical/zombie/path/zombie_tile.c \
-       src/graphical/zombie/state/zombie_hit.c \
-       src/graphical/zombie/state/zombie_state.c \
-       src/graphical/zombie/state/zombie_update.c \
-       src/graphical/zombie/textures/zombie_textures_cleanup.c \
-       src/graphical/zombie/textures/zombie_textures_clear.c \
-       src/graphical/zombie/textures/zombie_textures_load.c \
-       src/graphical/zombie/textures/zombie_textures_paths.c
-	   
+MANDATORY_SRCS = $(MANDATORY_SRC_DIR)/parse/main.c \
+	$(MANDATORY_SRC_DIR)/parse/player.c \
+	$(MANDATORY_SRC_DIR)/parse/parsing.c \
+	$(MANDATORY_SRC_DIR)/parse/parsing_wrappers.c \
+	$(MANDATORY_SRC_DIR)/parse/utils.c \
+	$(MANDATORY_SRC_DIR)/parse/validation.c \
+	$(MANDATORY_SRC_DIR)/parse/validation_utils.c \
+	$(MANDATORY_SRC_DIR)/parse/texture.c \
+	$(MANDATORY_SRC_DIR)/parse/rgb.c \
+	$(MANDATORY_SRC_DIR)/parse/error_wrappers.c \
+	$(MANDATORY_SRC_DIR)/graphical/calculations/player_move_actions.c \
+	$(MANDATORY_SRC_DIR)/graphical/calculations/player_rotate.c \
+	$(MANDATORY_SRC_DIR)/graphical/calculations/player_try_move.c \
+	$(MANDATORY_SRC_DIR)/graphical/control/hooks/hooks.c \
+	$(MANDATORY_SRC_DIR)/graphical/control/hooks/misc_hooks.c \
+	$(MANDATORY_SRC_DIR)/graphical/control/input/move_hooks.c \
+	$(MANDATORY_SRC_DIR)/graphical/control/input/rotate_hooks.c \
+	$(MANDATORY_SRC_DIR)/graphical/control/misc/misc_exit.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/dda/dda_dist.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/dda/dda_finish.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/dda/dda_step.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/dda/digital_differential_analyzer.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/loop/game_loop.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/render/render.c \
+	$(MANDATORY_SRC_DIR)/graphical/core/render/render_pixel.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/column/draw_ray_column.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_init.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_slice.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/tex/draw_ray_column_tex.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/tex/draw_ray_column_tex_init.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/tex/draw_ray_column_tex_pixels.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/ray/draw_img_ray.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/world/draw_world_bg.c \
+	$(MANDATORY_SRC_DIR)/graphical/draw/world/draw_world_bg_utils.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/cleanup_textures.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/init_mlx.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/init_mlx_cleanup.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/init_mlx_wall.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/init_player.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/init_player_spawn.c \
+	$(MANDATORY_SRC_DIR)/graphical/init/init_ray.c \
+	$(MANDATORY_SRC_DIR)/graphical/start_game.c \
+	$(MANDATORY_SRC_DIR)/graphical/utils/dda_utils.c \
+	$(MANDATORY_SRC_DIR)/graphical/utils/image_utils.c \
+	$(MANDATORY_SRC_DIR)/graphical/utils/validations.c
 
-OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+BONUS_SRCS = $(BONUS_SRC_DIR)/parse/main_bonus.c \
+	$(BONUS_SRC_DIR)/parse/player_bonus.c \
+	$(BONUS_SRC_DIR)/parse/parsing_bonus.c \
+	$(BONUS_SRC_DIR)/parse/parsing_wrappers_bonus.c \
+	$(BONUS_SRC_DIR)/parse/utils_bonus.c \
+	$(BONUS_SRC_DIR)/parse/validation_bonus.c \
+	$(BONUS_SRC_DIR)/parse/validation_utils_bonus.c \
+	$(BONUS_SRC_DIR)/parse/texture_bonus.c \
+	$(BONUS_SRC_DIR)/parse/rgb_bonus.c \
+	$(BONUS_SRC_DIR)/parse/error_wrappers_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/calculations/player_blocked_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/calculations/player_move_actions_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/calculations/player_rotate_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/calculations/player_try_move_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/hooks/hooks_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/hooks/misc_hooks_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/input/mouse_hooks_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/input/move_hooks_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/input/rotate_hooks_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/misc/misc_door_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/misc/misc_exit_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/misc/misc_jump_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/misc/misc_mouse_toggle_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/control/misc/misc_swing_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/dda/dda_dist_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/dda/dda_finish_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/dda/dda_step_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/dda/digital_differential_analyzer_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/loop/game_loop_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/render/render_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/render/render_clear_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/render/render_jump_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/render/render_pixel_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/core/render/render_weapon_anim_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/door/draw_door_overlay_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/door/draw_door_overlay_column_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/door/draw_door_overlay_init_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/door/draw_door_overlay_slice_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/floor/draw_floor_tex_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/floor/draw_floor_tex_utils_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/minimap/draw_minimap_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/minimap/draw_player_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/minimap/minimap_player_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/minimap/minimap_view_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_depth_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_doors_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_init_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_jump_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/column/draw_ray_column_slice_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/draw_img_ray_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/tex/draw_ray_column_tex_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/tex/draw_ray_column_tex_init_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/ray/tex/draw_ray_column_tex_pixels_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/weapon/draw_weapon_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/weapon/draw_weapon_frame_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/weapon/draw_weapon_offsets_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/weapon/draw_weapon_pixels_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/world/draw_world_bg_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/draw/world/draw_world_bg_utils_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/cleanup_textures_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/door_buffers_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_cleanup_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_door_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_floor_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_sky_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_wall_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_mlx_weapon_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_player_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/init/init_ray_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/start_game_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/dda_utils_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/door_init_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/door_offset_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/door_state_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/door_update_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/fps_info_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/image_utils_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/utils/validations_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_column_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_limits_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_offsets_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_project_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_size_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_stripes_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/draw/zombie_draw_texture_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/init/zombie_buffers_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/init/zombie_init_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/init/zombie_init_reset_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/init/zombie_spawn_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/minimap/zombie_minimap_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/move/zombie_blocked_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/move/zombie_knockback_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/move/zombie_move_step_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/path/zombie_bfs_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/path/zombie_pick_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/path/zombie_tile_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/state/zombie_hit_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/state/zombie_state_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/state/zombie_update_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/textures/zombie_textures_cleanup_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/textures/zombie_textures_clear_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/textures/zombie_textures_load_bonus.c \
+	$(BONUS_SRC_DIR)/graphical/zombie/textures/zombie_textures_paths_bonus.c
 
+MANDATORY_OBJS = $(MANDATORY_SRCS:$(MANDATORY_SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+BONUS_OBJS = $(BONUS_SRCS:$(BONUS_SRC_DIR)/%.c=$(OBJ_BONUS_DIR)/%.o)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+$(OBJ_DIR)/%.o: $(MANDATORY_SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES_MANDATORY) -c $< -o $@
 
-
+$(OBJ_BONUS_DIR)/%.o: $(BONUS_SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) $(INCLUDES_BONUS) -c $< -o $@
 
 MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
 LIBFT_FLAGS = $(LIBFT_LIB)
@@ -140,6 +197,13 @@ LIBFT_FLAGS = $(LIBFT_LIB)
 all: mlx_build libft_build $(NAME)
 	@echo "Build complete."
 	@echo "Run with: ./cub3d <map file>"
+
+$(NAME): $(MANDATORY_OBJS) $(MLX_LIB) $(LIBFT_LIB)
+	@$(CC) $(CFLAGS) $(MANDATORY_OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
+
+bonus: mlx_build libft_build $(BONUS_OBJS)
+	@$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
+	@echo "Bonus build complete."
 
 # ---- MLX42 (auto-clone + build) ---------------------------------------------
 
@@ -169,20 +233,17 @@ $(LIBFT_DIR)/Makefile:
 
 libft_build: $(LIBFT_LIB)
 
-# Link the final executable
-$(NAME): $(OBJS) $(MLX_LIB) $(LIBFT_LIB)
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
-
 clean:
 	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) --no-print-directory -C $(LIBFT_DIR) clean; fi
-	@rm -rf $(OBJ_DIR)
+	@rm -rf $(OBJ_DIR) $(OBJ_BONUS_DIR)
 
 fclean: clean
 	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean; fi
 	@rm -f $(NAME)
 	@rm -rf $(MLX_DIR) $(LIBFT_DIR)
 
-
 re: fclean all
 
-.PHONY: all clean fclean re mlx_build libft_build
+bonusre: fclean bonus
+
+.PHONY: all clean fclean re bonus mlx_build libft_build bonusre

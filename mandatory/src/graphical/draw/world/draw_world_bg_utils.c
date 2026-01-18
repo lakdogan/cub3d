@@ -1,0 +1,60 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   draw_world_bg_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lakdogan <lakdogan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/17 16:14:09 by lakdogan          #+#    #+#             */
+/*   Updated: 2026/01/17 16:14:09 by lakdogan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../../includes/cub3d.h"
+#include "../../../../includes/graphical.h"
+
+// get_sky_color
+uint32_t	get_sky_color(t_data *data)
+{
+	return (data->mlx.ceiling_colour);
+}
+
+// fills sky color above the horizon
+void	fill_sky(t_data *data, uint32_t *buf, int split)
+{
+	int			x;
+	int			y;
+	int			width;
+	uint32_t	color;
+
+	width = (int)data->mlx.world.img->width;
+	y = 0;
+	while (y < split)
+	{
+		x = 0;
+		while (x < width)
+		{
+			color = get_sky_color(data);
+			buf[y * width + x] = color;
+			x++;
+		}
+		y++;
+	}
+}
+
+// resets wall end markers for floor drawing
+void	reset_wall_ends(t_data *data)
+{
+	int	x;
+	int	width;
+
+	if (!data->mlx.wall_ends)
+		return ;
+	width = (int)data->mlx.world.img->width;
+	x = 0;
+	while (x < width)
+	{
+		data->mlx.wall_ends[x] = -1;
+		x++;
+	}
+}
