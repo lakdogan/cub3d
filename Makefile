@@ -195,9 +195,19 @@ MLX_FLAGS   = $(MLX_LIB) -ldl -lglfw -pthread -lm
 LIBFT_FLAGS = $(LIBFT_LIB)
 
 all: mlx_build libft_build $(NAME)
-	@echo "Build complete."
-	@echo "Run with: ./cub3d <map file>"
-
+	@echo "                      ░██         ░██████         ░██ "
+	@echo "                      ░██        ░██   ░██        ░██ "
+	@echo " ░███████  ░██    ░██ ░████████        ░██  ░████████ "
+	@echo "░██    ░██ ░██    ░██ ░██    ░██   ░█████  ░██    ░██ "
+	@echo "░██        ░██    ░██ ░██    ░██       ░██ ░██    ░██ "
+	@echo "░██    ░██ ░██   ░███ ░███   ░██ ░██   ░██ ░██   ░███ "
+	@echo " ░███████   ░█████░██ ░██░█████   ░██████   ░█████░██ "
+	@echo "              A 42 project by @lakdogan and @dabierma."
+	@echo ""
+	@echo "Instructions:"
+	@echo "Run with: ./cub3d <maps/filepath>"
+	@echo "Bonus: recompile with <make bonus> to test all features"
+                                                              
 $(NAME): $(MANDATORY_OBJS) $(MLX_LIB) $(LIBFT_LIB)
 	@$(CC) $(CFLAGS) $(MANDATORY_OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
 

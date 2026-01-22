@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 16:42:15 by dabierma          #+#    #+#             */
-/*   Updated: 2026/01/14 19:48:01 by dabierma         ###   ########.fr       */
+/*   Updated: 2026/01/20 10:56:39 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,8 @@ int	get_map_height(char *filepath)
 	int		fd;
 	char	*line;
 	int		count;
-	int		index;
 
 	fd = open_file_wrapper(filepath);
-	index = 0;
 	count = 0;
 	skip_lines_wrapper(fd);
 	line = get_next_line(fd);
