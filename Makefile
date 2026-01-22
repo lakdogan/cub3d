@@ -214,6 +214,17 @@ $(NAME): $(MANDATORY_OBJS) $(MLX_LIB) $(LIBFT_LIB)
 bonus: mlx_build libft_build $(BONUS_OBJS)
 	@$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT_FLAGS) $(MLX_FLAGS) -o $(NAME)
 	@echo "Bonus build complete."
+	@echo "                      ░██         ░██████         ░██ "
+	@echo "                      ░██        ░██   ░██        ░██ "
+	@echo " ░███████  ░██    ░██ ░████████        ░██  ░████████ "
+	@echo "░██    ░██ ░██    ░██ ░██    ░██   ░█████  ░██    ░██ "
+	@echo "░██        ░██    ░██ ░██    ░██       ░██ ░██    ░██ "
+	@echo "░██    ░██ ░██   ░███ ░███   ░██ ░██   ░██ ░██   ░███ "
+	@echo " ░███████   ░█████░██ ░██░█████   ░██████   ░█████░██ "
+	@echo "              A 42 project by @lakdogan and @dabierma."
+	@echo ""
+	@echo "Instructions:"
+	@echo "Run with: ./cub3d <maps/filepath>"
 
 # ---- MLX42 (auto-clone + build) ---------------------------------------------
 
